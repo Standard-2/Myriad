@@ -5,7 +5,7 @@ return {
 	global = "isparallel",
 	dependencies = {
 		globals = {
-			{ name = "run_on_actor", message = "Dependency 'run_on_actor' not found" },
+			"run_on_actor",
 		},
 	},
 	cases = {

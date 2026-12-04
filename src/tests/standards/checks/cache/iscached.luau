@@ -5,7 +5,7 @@ return {
 	global = "cache.iscached",
 	dependencies = {
 		globals = {
-			{ name = "cache.invalidate", message = "Dependency 'cache.invalidate' missing" },
+			"cache.invalidate",
 		},
 	},
 	cases = {

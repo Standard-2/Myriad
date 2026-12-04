@@ -5,7 +5,7 @@ return {
 	global = "debug.getupvalue",
 	dependencies = {
 		globals = {
-			{ name = "loadstring", message = "Dependency 'loadstring' not found" },
+			"loadstring",
 		},
 	},
 	aliases = {

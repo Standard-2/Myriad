@@ -5,8 +5,8 @@ return {
 	global = "makefolder",
 	dependencies = {
 		globals = {
-			{ name = "delfolder", message = "Dependency 'delfolder' not found" },
-			{ name = "isfolder", message = "Dependency 'isfolder' not found" },
+			"delfolder",
+			"isfolder",
 		},
 	},
 	cases = {

@@ -5,7 +5,7 @@ return {
 	global = "compareinstances",
 	dependencies = {
 		globals = {
-			{ name = "cloneref", message = "'cloneref' needed to test this reliably" },
+			"cloneref",
 		},
 	},
 	cases = {

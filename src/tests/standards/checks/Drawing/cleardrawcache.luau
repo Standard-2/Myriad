@@ -5,7 +5,7 @@ return {
 	global = "cleardrawcache",
 	dependencies = {
 		globals = {
-			{ name = "Drawing.new", message = "Drawing library needed to test this" },
+			"Drawing.new",
 		},
 	},
 	cases = {

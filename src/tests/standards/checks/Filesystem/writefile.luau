@@ -5,10 +5,10 @@ return {
 	global = "writefile",
 	dependencies = {
 		globals = {
-			{ name = "delfile", message = "Dependency 'delfile' not found" },
-			{ name = "readfile", message = "Dependency 'readfile' not found" },
-			{ name = "isfolder", message = "Dependency 'isfolder' not found" },
-			{ name = "delfolder", message = "Dependency 'delfolder' not found" },
+			"delfile",
+			"readfile",
+			"isfolder",
+			"delfolder",
 		},
 	},
 	cases = {

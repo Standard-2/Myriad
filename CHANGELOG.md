@@ -2,6 +2,12 @@
 
 # Changelog
 
+## [2.3.0] - `UNRELEASED`
+
+### Changed
+
+- [Standards] Standardized various tests messages for a missing dependency.
+
 ## [2.2.1] - `HOTFIX`
 
 ### Fixed

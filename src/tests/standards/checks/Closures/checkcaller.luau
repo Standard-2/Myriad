@@ -5,7 +5,7 @@ return {
 	global = "checkcaller",
 	dependencies = {
 		globals = {
-			{ name = "hookmetamethod", message = "Dependency 'hookmetamethod' missing" },
+			"hookmetamethod",
 		},
 	},
 	cases = {

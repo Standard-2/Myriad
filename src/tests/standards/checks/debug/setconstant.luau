@@ -62,7 +62,7 @@ return {
 	dependencies = {
 		globals = {
 			"debug.getconstant",
-			{ name = "loadstring", message = "Dependency 'loadstring' not found" },
+			"loadstring",
 		},
 	},
 	aliases = {

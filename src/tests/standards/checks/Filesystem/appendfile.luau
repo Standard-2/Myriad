@@ -5,9 +5,9 @@ return {
 	global = "appendfile",
 	dependencies = {
 		checks = {
-			{ id = "Filesystem.writefile", message = "Dependency 'writefile' dosen't work properly." },
-			{ id = "Filesystem.readfile", message = "Dependency 'readfile' dosen't work properly." },
-			{ id = "Filesystem.delfile", message = "Dependency 'delfile' dosen't work properly." },
+			"Filesystem.writefile",
+			"Filesystem.readfile",
+			"Filesystem.delfile",
 		},
 	},
 	cases = {

@@ -5,10 +5,7 @@ return {
 	global = "isfunctionhooked",
 	dependencies = {
 		checks = {
-			{
-				id = "Closures.hookfunction",
-				message = "Dependency 'hookfunction' not found, or doesn't work properly.",
-			},
+			"Closures.hookfunction",
 		},
 	},
 	cases = {

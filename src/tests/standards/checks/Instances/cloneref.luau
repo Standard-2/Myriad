@@ -19,7 +19,7 @@ return {
 	global = "cloneref",
 	dependencies = {
 		checks = {
-			{ id = "Metatable.setrawmetatable", message = "Dependency 'setrawmetatable' dosen't work properly." },
+			"Metatable.setrawmetatable",
 		},
 	},
 	aliases = {

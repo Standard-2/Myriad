@@ -5,8 +5,8 @@ return {
 	global = "isfile",
 	dependencies = {
 		globals = {
-			{ name = "writefile", message = "Dependency 'writefile' not found" },
-			{ name = "delfile", message = "Dependency 'delfile' not found" },
+			"writefile",
+			"delfile",
 		},
 	},
 	cases = {

@@ -5,8 +5,8 @@ return {
 	global = "create_comm_channel",
 	dependencies = {
 		globals = {
-			{ name = "run_on_actor", message = "Dependency 'run_on_actor' not found" },
-			{ name = "get_comm_channel", message = "Dependency 'get_comm_channel' not found" },
+			"run_on_actor",
+			"get_comm_channel",
 		},
 	},
 	cases = {

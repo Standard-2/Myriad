@@ -5,7 +5,7 @@ return {
 	global = "setrawmetatable",
 	dependencies = {
 		checks = {
-			{ id = "Metatable.getrawmetatable", message = "Dependency 'getrawmetatable' dosen't work properly." },
+			"Metatable.getrawmetatable",
 		},
 	},
 	cases = {

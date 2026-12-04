@@ -5,8 +5,8 @@ return {
 	global = "getcallingscript",
 	dependencies = {
 		globals = {
-			{ name = "checkcaller", message = "Dependency 'checkcaller' not found" },
-			{ name = "hookmetamethod", message = "Dependency 'hookmetamethod' not found" },
+			"checkcaller",
+			"hookmetamethod",
 		},
 	},
 	cases = {
