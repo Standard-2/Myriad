@@ -9,10 +9,10 @@ local FILTERS = {
 			return true
 		end },
 		{ label = "Failed", match = function(entry)
-			return entry.status ~= 200
+			return entry.status ~= 200 and entry.status ~= 201
 		end },
 		{ label = "Pass", match = function(entry)
-			return entry.status == 200
+			return entry.status == 200 or entry.status == 201
 		end },
 		{ label = "Ambiguous", match = function(entry)
 			return entry.status == 0
@@ -29,22 +29,28 @@ local FILTERS = {
 		{ label = "Alias", match = function(entry)
 			return entry.status == 501
 		end },
+		{ label = "Warning", match = function(entry)
+			return entry.status == 201
+		end },
 	},
 	vulnerabilities = {
 		{ label = "All", match = function()
 			return true
 		end },
 		{ label = "Problems", match = function(entry)
-			return entry.status ~= 200
+			return entry.status ~= 200 and entry.status ~= 201
 		end },
 		{ label = "Secured", match = function(entry)
-			return entry.status == 200
+			return entry.status == 200 or entry.status == 201
 		end },
 		{ label = "Vulnerable", match = function(entry)
 			return entry.status == 400
 		end },
 		{ label = "Ambiguous", match = function(entry)
 			return entry.status == 404
+		end },
+		{ label = "Warning", match = function(entry)
+			return entry.status == 201
 		end },
 	},
 }
@@ -59,7 +65,7 @@ end
 local function entryTone(status: number): string
 	if status == 200 then
 		return "pass"
-	elseif status == 0 or status == 404 then
+	elseif status == 201 or status == 0 or status == 404 then
 		return "warn"
 	end
 	return "fail"
@@ -158,7 +164,7 @@ return function(self, properties: any)
 				if caseCount > 0 then
 					for _, caseResult in sourceCases do
 						caseTotal += 1
-						if caseResult.status == 200 then
+						if caseResult.status == 200 or caseResult.status == 201 then
 							casePassed += 1
 						end
 					end
@@ -201,7 +207,7 @@ return function(self, properties: any)
 					continue
 				end
 
-				if entry.status == 200 then
+				if entry.status == 200 or entry.status == 201 then
 					passed += 1
 				end
 

@@ -49,10 +49,6 @@ local function globalOk(name, expected)
 	return value ~= nil and value ~= false
 end
 
-local function globalPresent(name)
-	return globalOk(name, nil)
-end
-
 local function describeGlobal(entry, fallbackType)
 	local name = entry
 	local expected = nil
@@ -129,15 +125,28 @@ local function headline(row)
 	return message
 end
 
+local function countsAsPass(status)
+	return status == 200 or status == 201
+end
+
 local function finish(rows)
 	local status = 200
 	local message = "Passed"
+	local warning = nil
 	for _, row in rows do
-		if row.status ~= 200 then
+		if not countsAsPass(row.status) then
 			status = row.status
 			message = headline(row)
+			warning = nil
 			break
 		end
+		if row.status == 201 and warning == nil then
+			warning = row
+		end
+	end
+	if status == 200 and warning ~= nil then
+		status = 201
+		message = headline(warning)
 	end
 
 	local result = {
@@ -203,7 +212,7 @@ local function runSpec(spec)
 				end
 
 				local depResult = framework.dependency(depId)
-				if type(depResult) ~= "table" or depResult.status ~= 200 then
+				if type(depResult) ~= "table" or not countsAsPass(depResult.status) then
 					if type(depResult) == "table" and depResult.message == "Dependency cycle" then
 						return {
 							status = 401,

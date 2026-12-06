@@ -8,6 +8,14 @@ function result.secured(message, details)
 	}
 end
 
+function result.warning(message, details)
+	return {
+		status = 201,
+		message = message,
+		details = details,
+	}
+end
+
 function result.vulnerable(message, details)
 	return {
 		status = 400,

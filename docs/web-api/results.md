@@ -10,7 +10,7 @@ Unknown ids return `404` with `{ "error": "Result not found." }`.
 
 ### Standards
 
-`summary` is the count block. `failed` lists every check whose status is not 200, which is the list to show when you only need the failures. `results` is the full category map.
+`summary` is the count block. `failed` lists every check whose status is not 200 or 201. Status 201 is a warning and counts as a pass. `results` is the full category map.
 
 ```json
 {
@@ -49,7 +49,7 @@ Unknown ids return `404` with `{ "error": "Result not found." }`.
 
 ### Vulnerabilities
 
-`failed` is every check with status 400. `ambiguous` is every check that is neither 200 nor 400. `summary.rating` is the 0 to 100 score stored at upload.
+`failed` is every check with status 400. `ambiguous` is every check that is not 200, 201, or 400. Status 201 is a warning and counts as secured. `summary.rating` is the 0 to 100 score stored at upload.
 
 ```json
 {

@@ -59,16 +59,13 @@ nav = [
         "spec/File Dialog/savefiledialog/index.md",
       ] },
     ] },
-    { "(Unstable) InputCapture" = [
-        "spec/InputCapture/index.md",
-        "spec/InputCapture/InputDescriptor.md",
-        "spec/InputCapture/Keyboard.md",
-        "spec/InputCapture/Mouse.md",
-        { "new" = [
-          "spec/InputCapture/new/index.md",
-          "spec/InputCapture/new/InputListener.md",
-        ] }
+    { "Debug" = [
+      "spec/Debug/index.md",
+      { "Types" = [
+        "spec/Debug/Types/index.md",
+        "spec/Debug/Types/ProtoProxy.md",
       ] },
+    ] },
   ] }
 ]
 
@@ -96,7 +93,6 @@ features = [
   "navigation.tabs",
   "navigation.tabs.sticky",
   "navigation.footer",
-  "navigation.expand",
   "navigation.indexes",
   "navigation.instant",
   "navigation.instant.prefetch",

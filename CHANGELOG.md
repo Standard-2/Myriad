@@ -4,9 +4,14 @@
 
 ## [2.3.0] - `UNRELEASED`
 
+## Added
+
+- Added new status code; `201`, designating a `Warning` (This is seldomly used, and as of now, only used in the below `ProtoProxy` check warning if the `ProtoProxy` is not a `userdata` object)
+
 ### Changed
 
 - [Standards] Standardized various tests messages for a missing dependency.
+- [Standards] `getproto` and `getprotos` now expect `ProtoProxy` (for inactive protos, we check the full `ProtoProxy` implementation as well however.).
 
 ## [2.2.1] - `HOTFIX`
 

@@ -224,7 +224,7 @@ return function(name: string, tab: types.Tab, titledRow: types.Row, app: types.A
 					status = 0
 					message = result
 					failed += 1
-				elseif result.status == 200 then
+				elseif result.status == 200 or result.status == 201 then
 					status = result.status
 					message = result.message
 					passed += 1
@@ -241,7 +241,7 @@ return function(name: string, tab: types.Tab, titledRow: types.Row, app: types.A
 				if cases then
 					local casePassed = 0
 					for _, caseResult in cases do
-						if caseResult.status == 200 then
+						if caseResult.status == 200 or caseResult.status == 201 then
 							casePassed += 1
 						end
 						logger:write(

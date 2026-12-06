@@ -217,7 +217,7 @@ return function(name: string, tab: _types.Tab, titledRow: _types.Row, app: _type
 				logger:write(`Ran vulnerability check: {check.id}, result: {checkResult.status}, message: {checkResult.message}, elapsed: {elapsed}s`)
 
 				totals.checked += 1
-				if checkResult.status == 200 then
+				if checkResult.status == 200 or checkResult.status == 201 then
 					totals.secured += 1
 				elseif checkResult.status == 400 then
 					totals.vulnerable += 1

@@ -3,6 +3,18 @@
   "description": "<!-- markdownlint-disable MD024 -->",
   "releases": [
     {
+      "version": "2.3.0",
+      "tags": [
+        "UNRELEASED"
+      ],
+      "changes": {
+        "changed": [
+          "[Standards] Standardized various tests messages for a missing dependency.",
+          "[Standards] `getproto` and `getprotos` now expect `ProtoProxy` (for inactive protos, we check the full `ProtoProxy` implementation as well however.)."
+        ]
+      }
+    },
+    {
       "version": "2.2.1",
       "tags": [
         "HOTFIX"

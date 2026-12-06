@@ -104,7 +104,7 @@ return function(name, tab, titledRow, app, testConfig)
 							end
 						end
 
-						if type(result) ~= "table" or result.status ~= 200 then
+						if type(result) ~= "table" or (result.status ~= 200 and result.status ~= 201) then
 							app:Notification({
 								App = "MYRIAD",
 								Title = "Debug logging may fail",

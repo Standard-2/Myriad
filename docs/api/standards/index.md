@@ -32,7 +32,7 @@ do
 
     -- We MUST bind our connections before starting, since .Run() is synchronous.
     myriadAPI.Standards.OnResult:Connect(function(name, result, groupName)
-        if result.status == 200 then
+        if result.status == 200 or result.status == 201 then
             passed += 1
         else
             failed += 1

@@ -16,19 +16,21 @@ These are the check statuses Myriad already uses.
 | Status | Meaning |
 | ------ | ------- |
 | 200 | Passed |
+| 201 | Warning. Counts as a pass |
 | 0 | The call errored |
 | 400 | Global not found |
 | 401 | Dependency not found |
 | 500 | Failed the functionality test |
 | 501 | Missing alias |
 
-Anything other than 200 is a failed standards check.
+Anything other than 200 or 201 is a failed standards check.
 
 ### Vulnerabilities
 
 | Status | Meaning |
 | ------ | ------- |
 | 200 | Secured |
+| 201 | Warning. Counts as secured |
 | 400 | Vulnerable |
 | 404 | Ambiguous |
 

@@ -93,7 +93,7 @@ return function(name, tab, titledRow, app)
 								return
 							end
 
-							local icon = result.status == 200 and "✅" or "❌"
+							local icon = if result.status == 200 then "✅" elseif result.status == 201 then "⚠️" else "❌"
 							resultStack.Subtitle = `{icon} [{result.status}] {result.message}`
 						end)()
 					end,
@@ -111,7 +111,7 @@ return function(name, tab, titledRow, app)
 								return
 							end
 
-							local icon = result.status == 200 and "✅" or "❌"
+							local icon = if result.status == 200 then "✅" elseif result.status == 201 then "⚠️" else "❌"
 							resultStack.Subtitle = `{icon} [{result.status}] {result.message}`
 						end)()
 					end,
