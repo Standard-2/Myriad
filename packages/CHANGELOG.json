@@ -5,7 +5,7 @@
     {
       "version": "2.3.0",
       "tags": [
-        "UNRELEASED"
+        "STABLE"
       ],
       "changes": {
         "added": [
@@ -14,6 +14,9 @@
         "changed": [
           "[Standards] Standardized various tests messages for a missing dependency.",
           "[Standards] `getproto` and `getprotos` now expect `ProtoProxy` (for inactive protos, we check the full `ProtoProxy` implementation as well however.)."
+        ],
+        "fixed": [
+          "An issue where any test would not run and error if the executor was missing `identifyexecutor`"
         ]
       }
     },
