@@ -30,6 +30,7 @@ After the discontinuation of [UNC][unc], multiple forks and continuations emerge
 
 - [Quick Start](#quick-start)
 - [API](#api)
+- [Standards Framework](#standards-framework)
 - [Brand Assets](#brand-assets)
 - [Contributing](#contributing)
 - [Supporting the Project](#supporting-the-project)
@@ -64,6 +65,22 @@ end
 > **Note**
 >
 > Certain checks in the **Myriad standards test** rely on references that are only accessible within the [Myriad testing game][roblox-game].
+
+## Standards Framework
+
+The suite and the API both call this runner. `framework.run` resolves the global, then dependencies, then the cases. A dependency is another check sent back through the same runner, and the result is cached.
+
+```mermaid
+flowchart LR
+    begin["framework.begin"] --> run["framework.run"]
+    run --> global["Global"]
+    global --> dependencies["Dependencies"]
+    dependencies --> cases["Cases"]
+    cases --> result["Result"]
+    dependencies -.->|another check| run
+    result --> cache["Cache"]
+    cache -.-> run
+```
 
 ## Brand Assets
 
