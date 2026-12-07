@@ -4,7 +4,7 @@
 
 ## [2.3.0] - `UNRELEASED`
 
-## Added
+### Added
 
 - Added new status code; `201`, designating a `Warning` (This is seldomly used, and as of now, only used in the below `ProtoProxy` check warning if the `ProtoProxy` is not a `userdata` object)
 
