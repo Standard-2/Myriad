@@ -28,6 +28,10 @@ After the discontinuation of [UNC][unc], multiple forks and continuations emerge
 
 ## Quick Start
 
+> [!NOTE]
+> The script is built from this repo's source.
+> Build it yourself with [Building from Source][build-docs], or browse the [latest release][releases/latest].
+
 ```luau
 loadstring(game:HttpGetAsync("https://github.com/Standard-2/Myriad/releases/latest/download/myriad.luau"))()
 ```
@@ -40,6 +44,9 @@ loadstring(game:HttpGetAsync("https://github.com/Standard-2/Myriad/releases/late
 ## Standards Framework
 
 The suite and the API both call this runner. `framework.run` resolves the global, then dependencies, then the cases. A dependency is another check sent back through the same runner, and the result is cached.
+
+> [!NOTE]
+> A `check` is a specific global being tested, a `case` is each test inside that check that is individually run to verify the behavior of said global. Each `case` will run even when a previous case may have failed.
 
 ```mermaid
 flowchart TD
@@ -109,6 +116,7 @@ If you'd like to support the project, consider donating via any of these:
 
 <!-- Project -->
 [org]: https://github.com/Standard-2
+[releases/latest]: https://github.com/Standard-2/Myriad/releases/latest
 [unc]: https://github.com/unified-naming-convention/NamingStandard
 
 <!-- Site & Docs -->
