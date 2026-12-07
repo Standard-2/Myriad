@@ -30,7 +30,7 @@ After the discontinuation of [UNC][unc], multiple forks and continuations emerge
 
 The script is built from this repo's source. Build it yourself with [Building from Source][build-docs], or browse the [latest release][releases/latest].
 
-```luau
+```lua
 loadstring(game:HttpGetAsync("https://github.com/Standard-2/Myriad/releases/latest/download/myriad.luau"))()
 ```
 
