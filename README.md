@@ -32,6 +32,7 @@ After the discontinuation of [UNC][unc], multiple forks and continuations emerge
 loadstring(game:HttpGetAsync("https://github.com/Standard-2/Myriad/releases/latest/download/myriad.luau"))()
 ```
 
+> [!IMPORTANT]
 > **[Run within Myriad's testing game][roblox-game]**
 >
 > *Myriad performs testing inside a Roblox experience because certain executor behaviors can only be accurately evaluated within the game environment, ensuring consistent and reliable results.*
@@ -69,8 +70,7 @@ if result.status ~= 200 then
 end
 ```
 
-> **Note**
->
+> [!NOTE]
 > Certain checks in the **Myriad standards test** rely on references that are only accessible within the [Myriad testing game][roblox-game].
 
 ## Brand Assets
