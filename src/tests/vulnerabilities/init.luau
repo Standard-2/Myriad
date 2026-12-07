@@ -255,7 +255,11 @@ return function(name: string, tab: _types.Tab, titledRow: _types.Row, app: _type
 
 			local endTime = math.floor(total() * 10 ^ 2 + 0.5) / 10 ^ 2
 			local rate = totals.checked > 0 and math.round((totals.secured / totals.checked) * 100) or 0
-			local executor, version = identifyexecutor()
+			
+			local ok, name, ver = pcall(identifyexecutor or function() end)
+			local executor = (ok and name) or "Unidentified Executor"
+			local version = (ok and ver) or "Unidentified Version"
+
 			logger:write(`Finished vulnerability test. Took: {endTime}s, executor: {executor or "Unknown"}, version: {version or "Unknown"}, checked: {totals.checked}, secured: {totals.secured}, vulnerable: {totals.vulnerable}, ambiguous: {totals.ambiguous}`)
 
 			local groups = {}

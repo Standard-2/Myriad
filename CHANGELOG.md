@@ -13,6 +13,10 @@
 - [Standards] Standardized various tests messages for a missing dependency.
 - [Standards] `getproto` and `getprotos` now expect `ProtoProxy` (for inactive protos, we check the full `ProtoProxy` implementation as well however.).
 
+### Fixed
+
+- An issue where any test would not run and error if the executor was missing `identifyexecutor`
+
 ## [2.2.1] - `HOTFIX`
 
 ### Fixed

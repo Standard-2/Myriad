@@ -283,11 +283,16 @@ return function(name: string, tab: types.Tab, titledRow: types.Row, app: types.A
 			end
 
 			local endTime = math.floor(total() * 10 ^ 2 + 0.5) / 10 ^ 2
-			local executor, executorVers = identifyexecutor()
+
+			local ok, name, ver = pcall(identifyexecutor or function() end)
+			local executor = (ok and name) or "Unidentified Executor"
+			local version = (ok and ver) or "Unidentified Version"
+
 			local tested = numStandards - excludedCount
 			local rate = tested > 0 and math.round(passed / tested * 100) or 0
+			
 			logger:write(
-				`Finished standards test. Took: {endTime}s, executor: {executor or "Unknown"}, version: {executorVers or "Unknown"}, tested: {tested}, passed: {passed}, failed: {failed}`
+				`Finished standards test. Took: {endTime}s, executor: {executor or "Unknown"}, version: {version or "Unknown"}, tested: {tested}, passed: {passed}, failed: {failed}`
 			)
 
 			local groups = {}
