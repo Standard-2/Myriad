@@ -26,15 +26,6 @@ After the discontinuation of [UNC][unc], multiple forks and continuations emerge
 
 </div>
 
-## Table of Contents
-
-- [Quick Start](#quick-start)
-- [API](#api)
-- [Standards Framework](#standards-framework)
-- [Brand Assets](#brand-assets)
-- [Contributing](#contributing)
-- [Supporting the Project](#supporting-the-project)
-
 ## Quick Start
 
 ```luau
@@ -44,6 +35,22 @@ loadstring(game:HttpGetAsync("https://github.com/Standard-2/Myriad/releases/late
 > **[Run within Myriad's testing game][roblox-game]**
 >
 > *Myriad performs testing inside a Roblox experience because certain executor behaviors can only be accurately evaluated within the game environment, ensuring consistent and reliable results.*
+
+## Standards Framework
+
+The suite and the API both call this runner. `framework.run` resolves the global, then dependencies, then the cases. A dependency is another check sent back through the same runner, and the result is cached.
+
+```mermaid
+flowchart TD
+    begin["framework.begin"] --> run["framework.run"]
+    run --> global["Global"]
+    global --> dependencies["Dependencies"]
+    dependencies --> cases["Cases"]
+    cases --> result["Result"]
+    dependencies -.->|another check| run
+    result --> cache["Cache"]
+    cache -.-> run
+```
 
 ## API
 
@@ -65,22 +72,6 @@ end
 > **Note**
 >
 > Certain checks in the **Myriad standards test** rely on references that are only accessible within the [Myriad testing game][roblox-game].
-
-## Standards Framework
-
-The suite and the API both call this runner. `framework.run` resolves the global, then dependencies, then the cases. A dependency is another check sent back through the same runner, and the result is cached.
-
-```mermaid
-flowchart LR
-    begin["framework.begin"] --> run["framework.run"]
-    run --> global["Global"]
-    global --> dependencies["Dependencies"]
-    dependencies --> cases["Cases"]
-    cases --> result["Result"]
-    dependencies -.->|another check| run
-    result --> cache["Cache"]
-    cache -.-> run
-```
 
 ## Brand Assets
 
