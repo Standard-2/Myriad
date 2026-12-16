@@ -2,7 +2,7 @@
 
 # Changelog
 
-## [2.4.0] - `UNRELEASED`
+## [2.4.0] - `STABLE`
 
 ### Added
 
