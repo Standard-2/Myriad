@@ -504,8 +504,8 @@ return function(name: string, tab: types.Tab, titledRow: types.Row, app: types.A
 						(setclipboard or toclipboard)(result.url)
 					end
 					app:Notification({
-						App = "MYRIAD",
-						Title = "Uploaded results",
+						App = "Uploaded Results",
+						Title = "Copied to clipboard",
 						Subtitle = result.url,
 						Icon = cascade.Symbols.link,
 					})

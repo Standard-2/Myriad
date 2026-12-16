@@ -326,7 +326,7 @@ return function(self, properties: any, actions)
 	if actions.onUpload then
 		controls:Button({
 			Label = "Upload",
-			State = "Secondary",
+			State = "Primary",
 			LayoutOrder = 7,
 			Pushed = function()
 				actions.onUpload()

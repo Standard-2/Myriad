@@ -14,6 +14,7 @@
 - Settings combo boxes now use the official cascade `ComboBox` component
 - Changed the appearance and layout of the window settings view.
 - Checks now use a colored status bar, whereas cases still use icons to display status.
+- Other minor UI Tweaks
 
 ## [2.3.0] - `STABLE`
 
