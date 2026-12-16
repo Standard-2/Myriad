@@ -4,7 +4,49 @@ return function(name, tab, titledRow, app, testConfig)
 	local cascade = require("@packages/cascade")
 	local config = require("@config")
 	local framework = require("@standards/framework")
+	local checks = require("@checks/init")
 	local writefileTest = require("@checks/Filesystem/writefile")
+
+	local function filterOptions()
+		local seen = {}
+		local options = {}
+
+		local function add(token)
+			if type(token) == "string" and token ~= "" and not seen[token] then
+				seen[token] = true
+				table.insert(options, token)
+			end
+		end
+
+		for groupName, group in checks do
+			add(groupName)
+			if type(group) == "table" then
+				for checkName in pairs(group) do
+					add(checkName)
+				end
+			end
+		end
+
+		table.sort(options)
+		return options
+	end
+
+	local options = filterOptions()
+
+	local function commitFilter(key)
+		return function(self, value)
+			local names = {}
+			if type(value) == "table" then
+				for _, index in ipairs(value) do
+					local option = self.Options[index]
+					if type(option) == "string" then
+						table.insert(names, option)
+					end
+				end
+			end
+			testConfig[key] = table.concat(names, ",")
+		end
+	end
 
 	local pageSection = tab:PageSection({ Title = "Settings", Subtitle = "Configure the standards test" })
 
@@ -12,22 +54,20 @@ return function(name, tab, titledRow, app, testConfig)
 	do
 		local form = pageSection:Form()
 
-		titledRow(form, "Included Tests", "Only run these libs or globals (comma-delimited). Leave blank to run all.")
+		titledRow(form, "Included Tests", "Only run these groups or checks. Leave blank to run all.")
 			:Right()
-			:TextField({
-				Placeholder = "debug, crypt.encrypt",
-				Value = "",
-				ValueChanged = function(self, value)
-					testConfig.includedTests = value
-				end,
+			:ComboBox({
+				Placeholder = "All",
+				Options = options,
+				Maximum = #options,
+				ValueChanged = commitFilter("includedTests"),
 			})
 
-		titledRow(form, "Excluded Tests", "Exclude libs or globals from testing (comma-delimited)."):Right():TextField({
-			Placeholder = "crypt, debug.info",
-			Value = "",
-			ValueChanged = function(self, value)
-				testConfig.excludedTests = value
-			end,
+		titledRow(form, "Excluded Tests", "Skip these groups or checks."):Right():ComboBox({
+			Placeholder = "None",
+			Options = options,
+			Maximum = #options,
+			ValueChanged = commitFilter("excludedTests"),
 		})
 	end
 

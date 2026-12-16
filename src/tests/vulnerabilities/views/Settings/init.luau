@@ -6,6 +6,59 @@ return function(name, tab, titledRow, app, testConfig)
 	local framework = require("@standards/framework")
 	local writefileTest = require("@checks/Filesystem/writefile")
 
+	local moduleFactories = {
+		Services = require("@vulnerabilities/services"),
+		Executor = require("@vulnerabilities/executor"),
+		Leaks = require("@vulnerabilities/leaks"),
+		Escapes = require("@vulnerabilities/escapes"),
+	}
+
+	local function filterOptions()
+		local seen = {}
+		local options = {}
+
+		local function add(token)
+			if type(token) == "string" and token ~= "" and not seen[token] then
+				seen[token] = true
+				table.insert(options, token)
+			end
+		end
+
+		for moduleName, factory in pairs(moduleFactories) do
+			add(moduleName)
+			local ok, moduleChecks = pcall(factory)
+			if ok and type(moduleChecks) == "table" then
+				for _, check in ipairs(moduleChecks) do
+					if type(check) == "table" then
+						add(check.id)
+						add(check.name)
+						add(check.category)
+					end
+				end
+			end
+		end
+
+		table.sort(options)
+		return options
+	end
+
+	local options = filterOptions()
+
+	local function commitFilter(key)
+		return function(self, value)
+			local names = {}
+			if type(value) == "table" then
+				for _, index in ipairs(value) do
+					local option = self.Options[index]
+					if type(option) == "string" then
+						table.insert(names, option)
+					end
+				end
+			end
+			testConfig[key] = table.concat(names, ",")
+		end
+	end
+
 	local pageSection = tab:PageSection({ Title = "Settings", Subtitle = "Configure the vulnerabilities test" })
 
 	-- Filters
@@ -15,30 +68,22 @@ return function(name, tab, titledRow, app, testConfig)
 		titledRow(
 			form,
 			"Included Tests",
-			"Only run these modules, categories, check names, or check IDs (comma-delimited). Leave blank to run all."
+			"Only run these modules, categories, checks, or ids. Leave blank to run all."
 		)
 			:Right()
-			:TextField({
-				Placeholder = "Escapes, request blocks file://",
-				Value = testConfig.includedTests,
-				ValueChanged = function(self, value)
-					testConfig.includedTests = value
-				end,
+			:ComboBox({
+				Placeholder = "All",
+				Options = options,
+				Maximum = #options,
+				ValueChanged = commitFilter("includedTests"),
 			})
 
-		titledRow(
-			form,
-			"Excluded Tests",
-			"Exclude modules, categories, check names, or check IDs (comma-delimited)."
-		)
-			:Right()
-			:TextField({
-				Placeholder = "Services, BrowserService.OpenBrowserWindow",
-				Value = testConfig.excludedTests,
-				ValueChanged = function(self, value)
-					testConfig.excludedTests = value
-				end,
-			})
+		titledRow(form, "Excluded Tests", "Skip these modules, categories, checks, or ids."):Right():ComboBox({
+			Placeholder = "None",
+			Options = options,
+			Maximum = #options,
+			ValueChanged = commitFilter("excludedTests"),
+		})
 	end
 
 	-- Delays

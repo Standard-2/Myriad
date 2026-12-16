@@ -238,23 +238,6 @@ export type ComponentProperties = {
 
 export type ComponentContext = ComponentProperties & Components
 
--- App dumps
-export type AppDumpOptions = {
-	IncludeInstanceProperties: boolean?,
-	IncludeInstanceTree: boolean?,
-	Reset: boolean?,
-}
-
-export type AppRecorder = {
-	Active: boolean,
-	App: App,
-
-	Start: (self: AppRecorder, options: AppDumpOptions?) -> AppRecorder,
-	Stop: (self: AppRecorder) -> AppRecorder,
-	Clear: (self: AppRecorder) -> AppRecorder,
-	Dump: (self: AppRecorder, options: AppDumpOptions?) -> string,
-}
-
 -- Window
 export type WindowProperties = Frame & {
 	Searching: boolean?,
@@ -289,6 +272,8 @@ export type TabProperties = Frame & {
 	Icon: string?,
 	Indentation: number?,
 	Selected: boolean?,
+	Surface: boolean?,
+	SurfaceColor: Color3?,
 	Page: Page?,
 }
 
@@ -471,6 +456,27 @@ export type PullDownButton = BaseComponent & Components & PullDownButtonProperti
 	Remove: (Index: number?) -> nil,
 }
 
+-- ComboBox
+export type ComboBoxProperties = Frame & {
+	Options: { [number]: string }?,
+	Value: (string | { number })?,
+	Placeholder: string?,
+	Expanded: boolean?,
+	Anchor: DropdownMenuAnchor?,
+	Editable: boolean?,
+	Filter: boolean?,
+	Maximum: number?,
+	Selected: number?,
+	TextChanged: ((self: ComboBox, text: string) -> unknown)?,
+	ValueChanged: ((self: ComboBox, value: string | { number }) -> unknown)?,
+	SelectionChanged: ((self: ComboBox, index: number?) -> unknown)?,
+}
+
+export type ComboBox = BaseComponent & Components & ComboBoxProperties & {
+	Option: (Name: string?) -> TextButton,
+	Remove: (Index: number?) -> nil,
+}
+
 -- Notification
 export type NotificationProperties = Frame & {
 	Title: string,
@@ -519,6 +525,7 @@ export type Components = {
 	RadioButtonGroup: (self: any, properties: RadioButtonGroupProperties) -> RadioButtonGroup,
 	PopUpButton: (self: any, properties: PopUpButtonProperties) -> PopUpButton,
 	PullDownButton: (self: any, properties: PullDownButtonProperties) -> PullDownButton,
+	ComboBox: (self: any, properties: ComboBoxProperties?) -> ComboBox,
 	Notification: (self: any, properties: NotificationProperties) -> Notification,
 	ImageSurface: (self: any, properties: ImageSurfaceProperties) -> ImageSurface,
 }

@@ -65,8 +65,10 @@ end
 local function entryTone(status: number): string
 	if status == 200 then
 		return "pass"
-	elseif status == 201 or status == 0 or status == 404 then
+	elseif status == 201 then
 		return "warn"
+	elseif status == 0 or status == 404 then
+		return "ambiguous"
 	end
 	return "fail"
 end
@@ -222,6 +224,7 @@ return function(self, properties: any)
 					message = message,
 					tone = entryTone(entry.status),
 					icon = icons[entry.status] or "•",
+					accent = true,
 					showMessage = not hasCases and entry.status ~= 200 and message ~= "",
 					showStatus = not hasCases,
 					elapsedText = formatElapsed(entry.elapsed or entry.elapsedTestTime or 0),
@@ -245,6 +248,8 @@ return function(self, properties: any)
 					break
 				elseif entry.tone == "warn" then
 					tone = "warn"
+				elseif entry.tone == "ambiguous" and tone ~= "warn" then
+					tone = "ambiguous"
 				end
 			end
 

@@ -18,9 +18,15 @@ local TONE = {
 		end,
 	},
 	warn = {
-		icon = cascade.Symbols.questionmark,
+		icon = cascade.Symbols.exclamationmarkTriangle,
 		color = function(theme)
 			return theme.Controls.Minimize
+		end,
+	},
+	ambiguous = {
+		icon = cascade.Symbols.questionmark,
+		color = function(theme)
+			return theme.Text.Secondary
 		end,
 	},
 }
@@ -308,30 +314,6 @@ return function(self, properties: any, actions)
 		end,
 	})
 
-	create("TextLabel")({
-		Name = "TimesLabel",
-		BackgroundTransparency = 1,
-		AutomaticSize = Enum.AutomaticSize.XY,
-		Size = UDim2.fromOffset(0, 0),
-		FontFace = FONT_REG,
-		TextSize = 13,
-		Text = "Times",
-		LayoutOrder = 4,
-		Parent = controlsHost,
-		__dynamicKeys = {
-			TextColor3 = theme.Text.Secondary[1],
-			TextTransparency = theme.Text.Secondary[2],
-		},
-	})
-
-	controls:Toggle({
-		Value = true,
-		LayoutOrder = 5,
-		ValueChanged = function(_toggle, value)
-			actions.onTimes(value)
-		end,
-	})
-
 	controls:Button({
 		Label = "Copy",
 		State = "Secondary",
@@ -399,9 +381,42 @@ return function(self, properties: any, actions)
 
 	local listHost = host(structures.List)
 	local groupHosts = {}
+	local dividerFrames = {}
+	local barWidth = 2
+
+	local function dividerColor()
+		local background = theme.Controls.Background[1].Value
+		local view = theme.Controls.View[1].Value
+		local viewAlpha = math.clamp(1 - theme.Controls.View[2].Value, 0, 1)
+		local group = background:Lerp(view, viewAlpha)
+		local border = theme.Controls.ViewBorder[1].Value
+		local borderAlpha = math.clamp(1 - theme.Controls.ViewBorder[2].Value, 0, 1)
+		return group:Lerp(border, borderAlpha)
+	end
+
+	local function paintDividers()
+		local color = dividerColor()
+		for index = #dividerFrames, 1, -1 do
+			local frame = dividerFrames[index]
+			if frame.Parent then
+				frame.BackgroundColor3 = color
+				frame.BackgroundTransparency = 0
+			else
+				table.remove(dividerFrames, index)
+			end
+		end
+	end
+
+	local function trackDivider(frame)
+		local instance = host(frame)
+		instance.BackgroundColor3 = dividerColor()
+		instance.BackgroundTransparency = 0
+		table.insert(dividerFrames, instance)
+	end
 
 	local function clearList()
 		table.clear(groupHosts)
+		table.clear(dividerFrames)
 		for _, child in listHost:GetChildren() do
 			if not child:IsA("UIListLayout") then
 				child:Destroy()
@@ -427,18 +442,6 @@ return function(self, properties: any, actions)
 			AutoButtonColor = if entry.hasCases then false else nil,
 			LayoutOrder = order,
 			Parent = parentInstance,
-
-			create("UIPadding")({
-				PaddingLeft = UDim.new(0, entry.indent or 12),
-				PaddingRight = UDim.new(0, 12),
-			}),
-			create("UIListLayout")({
-				FillDirection = Enum.FillDirection.Horizontal,
-				VerticalAlignment = Enum.VerticalAlignment.Center,
-				SortOrder = Enum.SortOrder.LayoutOrder,
-				Padding = UDim.new(0, 8),
-				HorizontalFlex = Enum.UIFlexAlignment.Fill,
-			}),
 		})
 		local rowHost = host(row)
 		if entry.hasCases then
@@ -447,23 +450,75 @@ return function(self, properties: any, actions)
 			end)
 		end
 
-		local icon = create("ImageLabel")({
-			Name = "Icon",
+		local accentFrame = nil
+		if entry.accent then
+			local accent = create("Frame")({
+				Name = "Accent",
+				BackgroundTransparency = 0,
+				Position = UDim2.fromOffset(0, 0),
+				Size = UDim2.new(0, barWidth, 1, -(entry.accentInset or 0)),
+				BorderSizePixel = 0,
+				ZIndex = 3,
+				Parent = rowHost,
+				__dynamicKeys = {
+					BackgroundColor3 = color[1],
+					BackgroundTransparency = color[2],
+				},
+			})
+			accentFrame = host(accent)
+		end
+
+		if entry.divider then
+			trackDivider(create("Frame")({
+				Name = "Divider",
+				AnchorPoint = Vector2.new(0, 1),
+				Position = UDim2.new(0, 0, 1, 0),
+				Size = UDim2.new(1, 0, 0, 1),
+				BorderSizePixel = 0,
+				BackgroundTransparency = 0,
+				ZIndex = 2,
+				Parent = rowHost,
+			}))
+		end
+
+		local bodyLeft = if entry.accent then barWidth + 8 else (entry.indent or 12)
+		local body = create("Frame")({
+			Name = "Body",
 			BackgroundTransparency = 1,
-			Size = UDim2.fromOffset(16, 16),
-			Image = tone.icon,
-			ScaleType = Enum.ScaleType.Fit,
-			LayoutOrder = 1,
+			Position = UDim2.fromOffset(bodyLeft, 0),
+			Size = UDim2.new(1, -(bodyLeft + 12), 1, 0),
+			ZIndex = 1,
 			Parent = rowHost,
-			__dynamicKeys = {
-				ImageColor3 = color[1],
-				ImageTransparency = color[2],
-			},
+
+			create("UIListLayout")({
+				FillDirection = Enum.FillDirection.Horizontal,
+				VerticalAlignment = Enum.VerticalAlignment.Center,
+				SortOrder = Enum.SortOrder.LayoutOrder,
+				Padding = UDim.new(0, 8),
+				HorizontalFlex = Enum.UIFlexAlignment.Fill,
+			}),
 		})
-		create("UIFlexItem")({
-			FlexMode = Enum.UIFlexMode.None,
-			Parent = host(icon),
-		})
+		local bodyHost = host(body)
+
+		if not entry.accent then
+			local icon = create("ImageLabel")({
+				Name = "Icon",
+				BackgroundTransparency = 1,
+				Size = UDim2.fromOffset(16, 16),
+				Image = tone.icon,
+				ScaleType = Enum.ScaleType.Fit,
+				LayoutOrder = 1,
+				Parent = bodyHost,
+				__dynamicKeys = {
+					ImageColor3 = color[1],
+					ImageTransparency = color[2],
+				},
+			})
+			create("UIFlexItem")({
+				FlexMode = Enum.UIFlexMode.None,
+				Parent = host(icon),
+			})
+		end
 
 		local name = create("TextLabel")({
 			Name = "Name",
@@ -475,7 +530,7 @@ return function(self, properties: any, actions)
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextTruncate = Enum.TextTruncate.AtEnd,
 			LayoutOrder = 3,
-			Parent = rowHost,
+			Parent = bodyHost,
 			__dynamicKeys = {
 				TextColor3 = theme.Text.Primary[1],
 				TextTransparency = theme.Text.Primary[2],
@@ -495,7 +550,7 @@ return function(self, properties: any, actions)
 				Image = cascade.Symbols.link,
 				ScaleType = Enum.ScaleType.Fit,
 				LayoutOrder = 2,
-				Parent = rowHost,
+				Parent = bodyHost,
 				__dynamicKeys = {
 					ImageColor3 = theme.Text.Secondary[1],
 					ImageTransparency = theme.Text.Secondary[2],
@@ -516,7 +571,7 @@ return function(self, properties: any, actions)
 			AutomaticSize = Enum.AutomaticSize.X,
 			Size = UDim2.fromOffset(0, 22),
 			LayoutOrder = 4,
-			Parent = rowHost,
+			Parent = bodyHost,
 
 			create("UIListLayout")({
 				FillDirection = Enum.FillDirection.Horizontal,
@@ -630,12 +685,13 @@ return function(self, properties: any, actions)
 			chevronHost = host(chevron)
 		end
 
-		return chevronHost
+		return chevronHost, accentFrame
 	end
 
 	local dropInfo = TweenInfo.new(0.28, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
 
 	local function buildGroup(group, order)
+		local cornerRadius = 6
 		local color = toneColor(group.tone)
 		local open = group.expanded
 		local card = create("Frame")({
@@ -650,7 +706,7 @@ return function(self, properties: any, actions)
 				BackgroundTransparency = theme.Controls.View[2],
 			},
 
-			create("UICorner")({ CornerRadius = UDim.new(0, 6) }),
+			create("UICorner")({ CornerRadius = UDim.new(0, cornerRadius) }),
 			create("UIStroke")({
 				Thickness = 1,
 				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
@@ -785,18 +841,16 @@ return function(self, properties: any, actions)
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				Padding = UDim.new(0, 0),
 			}),
-			create("Frame")({
-				Name = "Rule",
-				Size = UDim2.new(1, 0, 0, 1),
-				BorderSizePixel = 0,
-				LayoutOrder = 1,
-				__dynamicKeys = {
-					BackgroundColor3 = theme.Controls.ViewBorder[1],
-					BackgroundTransparency = theme.Controls.ViewBorder[2],
-				},
-			}),
 		})
 		local contentHost = host(content)
+		trackDivider(create("Frame")({
+			Name = "Rule",
+			Size = UDim2.new(1, 0, 0, 1),
+			BorderSizePixel = 0,
+			LayoutOrder = 1,
+			BackgroundTransparency = 0,
+			Parent = contentHost,
+		}))
 		local caseHosts = {}
 
 		local function buildDisclosure(entry, order, parentInstance)
@@ -816,7 +870,7 @@ return function(self, properties: any, actions)
 				}),
 			})
 			local blockHost = host(block)
-			local caseChevron = buildRow(entry, 1, blockHost, elapsedLabels)
+			local caseChevron, accent = buildRow(entry, 1, blockHost, elapsedLabels)
 
 			local caseClip = create("Frame")({
 				Name = "Clip",
@@ -842,24 +896,55 @@ return function(self, properties: any, actions)
 				}),
 			})
 			local caseContentHost = host(caseContent)
+			local caseCount = #entry.caseEntries
+			if entry.leadDivider and caseCount > 0 then
+				trackDivider(create("Frame")({
+					Name = "Divider",
+					Size = UDim2.new(1, 0, 0, 1),
+					BorderSizePixel = 0,
+					LayoutOrder = 0,
+					BackgroundTransparency = 0,
+					Parent = caseContentHost,
+				}))
+			end
 			for index, caseEntry in entry.caseEntries do
 				buildRow(caseEntry, index, caseContentHost, elapsedLabels)
 			end
 
+			local caseHeight = caseCount * 34 + (if entry.leadDivider then 1 else 0)
 			caseHosts[entry.key] = {
 				clip = caseClipHost,
 				content = caseContentHost,
 				chevron = caseChevron,
-				expandedHeight = if open then 0 else #entry.caseEntries * 34,
-				fallbackHeight = #entry.caseEntries * 34,
+				expandedHeight = if open then 0 else caseHeight,
+				fallbackHeight = caseHeight,
 			}
+			return accent
 		end
 
+		local bottomAccent = nil
 		for index, entry in group.entries do
+			local lastEntry = index == #group.entries
+			local accent = nil
+			entry.accentInset = if lastEntry and not entry.casesOpen then cornerRadius else 0
 			if entry.hasCases then
-				buildDisclosure(entry, index + 1, contentHost)
+				entry.divider = not lastEntry
+				entry.leadDivider = lastEntry and #entry.caseEntries > 0
+				for caseIndex, caseEntry in entry.caseEntries do
+					local lastCase = caseIndex == #entry.caseEntries
+					caseEntry.divider = not lastCase or not lastEntry
+				end
+				accent = buildDisclosure(entry, index + 1, contentHost)
 			else
-				buildRow(entry, index + 1, contentHost, elapsedLabels)
+				entry.divider = not lastEntry
+				local _, accentFrame = buildRow(entry, index + 1, contentHost, elapsedLabels)
+				accent = accentFrame
+			end
+			if lastEntry and entry.hasCases and accent then
+				bottomAccent = {
+					frame = accent,
+					key = entry.key,
+				}
 			end
 		end
 
@@ -869,6 +954,8 @@ return function(self, properties: any, actions)
 			elapsed = elapsedLabels,
 			expandedHeight = bodyHeight,
 			cases = caseHosts,
+			bottomAccent = bottomAccent,
+			cornerRadius = cornerRadius,
 		}
 	end
 
@@ -936,6 +1023,11 @@ return function(self, properties: any, actions)
 			local caseRecord = record.cases and record.cases[key]
 			if caseRecord then
 				tweenDisclosure(caseRecord, open)
+				local bottom = record.bottomAccent
+				if bottom and bottom.key == key and bottom.frame then
+					local inset = if open then 0 else record.cornerRadius or 6
+					bottom.frame.Size = UDim2.new(0, barWidth, 1, -inset)
+				end
 				return
 			end
 		end
@@ -994,6 +1086,16 @@ return function(self, properties: any, actions)
 	theme.Accents.Red[1]:Connect(function()
 		applySummary(lastView)
 	end)
+	for _, source in {
+		theme.Controls.Background[1],
+		theme.Controls.Background[2],
+		theme.Controls.View[1],
+		theme.Controls.View[2],
+		theme.Controls.ViewBorder[1],
+		theme.Controls.ViewBorder[2],
+	} do
+		source:Connect(paintDividers)
+	end
 
 	function structures.render(view)
 		lastView = view

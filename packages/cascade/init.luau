@@ -8,9 +8,9 @@
     @description A Luau UI library based on macOS Sequoia.
     @license MIT License
 
-    @buildDate "2026-05-21T17:25:02.724349900+00:00"
-    @buildCfg "Release"
-    @buildVers "v1.4.0"
+    @buildDate "2026-12-13T21:45:54.304513800+00:00"
+    @buildCfg "Beta"
+    @buildVers "v1.5.0-experimental.1"
 
     This file was automatically generated with darklua, it is not intended for manual editing.
 --]]
@@ -58,123 +58,7 @@ GetService(c))end return{HttpService=(c'HttpService'),TweenService=(c
 'TweenService'),RunService=(c'RunService'),UserInputService=(c'UserInputService'
 ),GuiService=(c'GuiService'),Workspace=(c'Workspace'),Players=(c'Players'),
 Lighting=(c'Lighting')}end function a.e()local c=a.cache.e if not c then c={c=b(
-)}a.cache.e=c end return c.c end end do local b=function()local b=a.e()local c,d
-=b.HttpService,{}d.__index=d local e,f,g,h,i={Accent=true,Structures=true,Tabs=
-true,Theme=true,__cascadeRecorder=true,__cascadeRecorderNode=true,__container=
-true,__window=true,addToHistory=true},{BindPressed=true,Closed=true,Pushed=true,
-TextChanged=true,ValueChanged=true},{App={'WindowPill','Theme','Accent'},Window=
-{'Title','Subtitle','Searching','Draggable','Resizable','CanExit','CanMinimize',
-'CanZoom','Maximized','Minimized','Dropshadow','UIBlur','Size','Position'},
-Section={'Title','Disclosure','Expanded','LayoutOrder','Visible'},Tab={'Title',
-'Icon','Indentation','Selected','LayoutOrder','Visible'},Page={'LayoutOrder',
-'Visible'},PageSection={'Title','Subtitle','LayoutOrder','Visible'},Form={
-'LayoutOrder','Visible'},Row={'SearchIndex','LayoutOrder','Visible'},HStack={
-'Padding','HorizontalAlignment','VerticalAlignment','LayoutOrder','Visible'},
-VStack={'Padding','HorizontalAlignment','VerticalAlignment','LayoutOrder',
-'Visible'},TitleStack={'Title','Subtitle','LayoutOrder','Visible'},Label={'Text'
-,'RichText','TextXAlignment','TextYAlignment','TextWrapped','LayoutOrder',
-'Visible','Size','Position'},Symbol={'Image','Style','LayoutOrder','Visible',
-'Size','Position'},ImageSurface={'Image','ImageColor','SurfaceColor','Gradient',
-'LayoutOrder','Visible'},Toggle={'Value','LayoutOrder','Visible'},TextField={
-'Placeholder','Value','LayoutOrder','Visible'},KeybindField={'Placeholder',
-'Value','LayoutOrder','Visible'},Slider={'Minimum','Maximum','Value',
-'LayoutOrder','Visible'},Button={'State','Label','LayoutOrder','Visible'},
-Stepper={'Minimum','Maximum','Step','Fielded','Value','LayoutOrder','Visible'},
-RadioButtonGroup={'Options','Value','LayoutOrder','Visible'},PopUpButton={
-'Options','Expanded','Anchor','Maximum','Value','LayoutOrder','Visible'},
-PullDownButton={'Options','Expanded','Anchor','Label','Value','LayoutOrder',
-'Visible'},Notification={'Title','Subtitle','App','AppIcon','Icon','Duration',
-'LayoutOrder','Visible'}},{'Visible','Active','AnchorPoint','Position','Size',
-'AutomaticSize','BackgroundColor3','BackgroundTransparency','BorderColor3',
-'BorderMode','BorderSizePixel','ClipsDescendants','LayoutOrder','Rotation',
-'Selectable','SelectionGroup','Text','RichText','TextColor3','TextTransparency',
-'TextSize','TextTruncate','TextWrapped','TextXAlignment','TextYAlignment',
-'FontFace','LineHeight','PlaceholderText','Image','ImageColor3',
-'ImageTransparency','ImageRectOffset','ImageRectSize','ScaleType','SliceCenter',
-'SliceScale','CanvasSize','AutomaticCanvasSize','ScrollBarImageColor3',
-'ScrollBarImageTransparency','ScrollBarThickness','Padding','PaddingBottom',
-'PaddingLeft','PaddingRight','PaddingTop','CornerRadius','FillDirection',
-'HorizontalAlignment','VerticalAlignment','SortOrder','Wraps','Color',
-'Transparency','Thickness','Enabled','ResetOnSpawn','DisplayOrder',
-'IgnoreGuiInset','ZIndexBehavior'},function(e,f)local g,h=pcall(function()return
-e[f]end)if g then return h end return nil end local j,k,l=function(j)if typeof(j
-)=='Instance'then return j end if typeof(j)=='table'then local k=i(j,
-'__instance')if typeof(k)=='Instance'then return k end end return nil end,
-function(j)local k,l=pcall(function()return j:GetFullName()end)return k and l or
-j.Name end,function(j)return math.clamp(math.floor(j*255+0.5),0,255)end
-local function m(n,o,p)p=p or 0 if p>8 then return{_type='MaxDepth'}end local q=
-typeof(n)if q=='nil'or q=='string'or q=='number'or q=='boolean'then return n
-elseif q=='function'then return nil elseif q=='Color3'then local r,s,t=l(n.R),l(
-n.G),l(n.B)return{_type='Color3',r=r,g=s,b=t,hex=string.format('#%02X%02X%02X',r
-,s,t)}elseif q=='UDim'then return{_type='UDim',scale=n.Scale,offset=n.Offset}
-elseif q=='UDim2'then return{_type='UDim2',x={scale=n.X.Scale,offset=n.X.Offset}
-,y={scale=n.Y.Scale,offset=n.Y.Offset}}elseif q=='Vector2'then return{_type=
-'Vector2',x=n.X,y=n.Y}elseif q=='Vector3'then return{_type='Vector3',x=n.X,y=n.Y
-,z=n.Z}elseif q=='Rect'then return{_type='Rect',min=m(n.Min,o,p+1),max=m(n.Max,o
-,p+1)}elseif q=='NumberRange'then return{_type='NumberRange',min=n.Min,max=n.Max
-}elseif q=='NumberSequence'then local r={}for s,t in ipairs(n.Keypoints)do table
-.insert(r,{time=t.Time,value=t.Value,envelope=t.Envelope})end return{_type=
-'NumberSequence',keypoints=r}elseif q=='ColorSequence'then local r={}for s,t in
-ipairs(n.Keypoints)do table.insert(r,{time=t.Time,value=m(t.Value,o,p+1)})end
-return{_type='ColorSequence',keypoints=r}elseif q=='EnumItem'then return{_type=
-'EnumItem',enum=tostring(n.EnumType),name=n.Name,value=n.Value,path=tostring(n)}
-elseif q=='Font'then return{_type='Font',family=n.Family,weight=n.Weight and n.
-Weight.Name,style=n.Style and n.Style.Name}elseif q=='Instance'then return{_type
-='Instance',className=n.ClassName,name=n.Name,path=k(n)}elseif q~='table'then
-return{_type=q,value=tostring(n)}end if o[n]then return{_type=
-'CircularReference'}end o[n]=true if n.Value~=nil and typeof(n.Connect)==
-'function'then local r={_type='ValueState',value=m(n.Value,o,p+1)}o[n]=nil
-return r end local r,s,t=0,0,true for u in pairs(n)do if typeof(u)=='number'and
-u%1==0 and u>=1 then s=math.max(s,u)else t=false end r+=1 end local u={}if t and
-r==s then for v=1,s do local w=m(n[v],o,p+1)u[v]=w~=nil and w or{_type=
-'Unsupported'}end else for v,w in pairs(n)do local x=m(w,o,p+1)if x~=nil then u[
-tostring(v)]=x end end end o[n]=nil return u end local n=function(n,o)if e[n]or
-f[n]then return false end if typeof(n)~='string'and typeof(n)~='number'then
-return false end if typeof(o)=='function'then return false end return true end
-local o,p,q=function(o,p,q)local r,s={},{}if q=='App'and p then local t,u=i(p,
-'Theme'),i(p,'Accent')if typeof(t)=='table'and t._id then r.Theme=t._id end if
-typeof(u)=='table'and u._id then r.Accent=u._id end end if typeof(o)=='table'
-then for t,u in pairs(o)do if n(t,u)then local v=m(u,s,0)if v~=nil then r[
-tostring(t)]=v end end end end for t,u in ipairs(g[q]or{})do if n(u,true)then
-local v=p and i(p,u)local w=m(v,s,0)if w~=nil then r[u]=w end end end return r
-end,function(o)local p,q=pcall(function()return o:GetAttributes()end)if not p
-then return{}end return m(q,{},0)end,function(o)local p={}for q,r in ipairs(h)do
-local s=i(o,r)local t=m(s,{},0)if t~=nil then p[r]=t end end return p end
-local function r(s,t)if not s then return nil end local u={className=s.ClassName
-,name=s.Name,path=k(s),properties=q(s),attributes=p(s)}if t then u.children={}
-for v,w in ipairs(s:GetChildren())do table.insert(u.children,r(w,true))end end
-return u end local function s(t,u)local v,w={type=t.Type,properties=o(t.
-Properties,t.Object,t.Type),children={}},t.Instance or j(t.Object)if u.
-IncludeInstanceProperties~=false and w then v.instance=r(w,false)end for x,y in
-ipairs(t.Children)do table.insert(v.children,s(y,u))end return v end local t,u=
-function(t)return c:JSONEncode(t)end,function(t)return{Type='App',Properties=nil
-,Object=t,Instance=j(t),Children={}}end function d.new(v,w)local x=setmetatable(
-{Active=false,App=v,Options=w or{},Root=u(v),_objectNodes=setmetatable({},{
-__mode='k'}),_stack={}},d)x._objectNodes[v]=x.Root if typeof(v)=='table'then v.
-__cascadeRecorder=x v.__cascadeRecorderNode=x.Root end return x end function d.
-FromContext(v)if typeof(v)~='table'then return nil end local w=i(v,
-'__cascadeRecorder')if typeof(w)=='table'and getmetatable(w)==d then return w
-end return nil end function d:Start(v)if v and v.Reset then self:Clear()end self
-.Active=true if typeof(self.App)=='table'then self.App.__cascadeRecorder=self
-self.App.__cascadeRecorderNode=self.Root end return self end function d:Stop()
-self.Active=false return self end function d:Clear()table.clear(self.Root.
-Children)table.clear(self._stack)self._objectNodes=setmetatable({},{__mode='k'})
-self._objectNodes[self.App]=self.Root return self end function d:_Begin(v,w,x)if
-not self.Active then return nil end local y=self._stack[#self._stack]if not y
-then y=i(v,'__cascadeRecorderNode')or self._objectNodes[v]or self.Root end local
-z={Type=w,Properties=x,Object=nil,Instance=nil,Children={}}table.insert(y.
-Children,z)table.insert(self._stack,z)return z end function d:_Commit(v,w,x)if
-not v then return end if self._stack[#self._stack]==v then table.remove(self.
-_stack)end v.Object=w v.Instance=x or j(w)if typeof(w)=='table'then self.
-_objectNodes[w]=v w.__cascadeRecorder=self w.__cascadeRecorderNode=v end end
-function d:_Cancel(v)if self._stack[#self._stack]==v then table.remove(self.
-_stack)end end function d:Dump(v)v=v or self.Options or{}local w={format=
-'CascadeAppDump',version=1,mode='recorder',root=s(self.Root,v)}if v.
-IncludeInstanceTree then w.instanceTree=r(j(self.App),true)end return t(w)end
-function d.DumpApp(v,w)local x=d.FromContext(v)if x then return x:Dump(w)end
-return t{format='CascadeAppDump',version=1,mode='instance',root=r(j(v),true)}end
-return d end function a.f()local c=a.cache.f if not c then c={c=b()}a.cache.f=c
-end return c.c end end do local b=function()return{['00Circle']=
+)}a.cache.e=c end return c.c end end do local b=function()return{['00Circle']=
 'rbxassetid://83028270380365',['00CircleFill']='rbxassetid://86809068648199',[
 '00Square']='rbxassetid://122749670129495',['00SquareFill']=
 'rbxassetid://113994495859936',['01Circle']='rbxassetid://97226917439387',[
@@ -6013,8 +5897,8 @@ goforward60='rbxassetid://116153177521739',mic='rbxassetid://70559142840213',
 figureSeatedSideAirbagOn2='rbxassetid://133224719349931',number16Circle=
 'rbxassetid://107648080370730',letterFCircle='rbxassetid://75292206915955',
 dotCircleAndCursorarrow='rbxassetid://115122421262820',goforward30=
-'rbxassetid://77322694446691'}end function a.g()local c=a.cache.g if not c then
-c={c=b()}a.cache.g=c end return c.c end end do local b=function()local b,c=a.e()
+'rbxassetid://77322694446691'}end function a.f()local c=a.cache.f if not c then
+c={c=b()}a.cache.f=c end return c.c end end do local b=function()local b,c=a.e()
 ,a.d()local d,e,f,g=b.Workspace,b.Lighting,c.Create,function(d,e,f,g,h)return(d-
 e)*(h-g)/(f-e)+g end local h,i=function(h,i)local j=d.CurrentCamera:
 ScreenPointToRay(h.X,h.Y)return j.Origin+j.Direction*i end,function()local h=d.
@@ -6043,9 +5927,9 @@ GetPropertyChangedSignal'AbsolutePosition':Connect(function()n(k)end)k:
 GetPropertyChangedSignal'AbsoluteSize':Connect(function()n(k)end)k:
 GetPropertyChangedSignal'Visible':Connect(function()m.SetVisibility(k.Visible)
 end)k.Destroying:Connect(function()o:Destroy()end)m.Model=o n(k)return m end end
-function a.h()local c=a.cache.h if not c then c={c=b()}a.cache.h=c end return c.
-c end end do local b=function()return{UIBlur=a.h()}end function a.i()local c=a.
-cache.i if not c then c={c=b()}a.cache.i=c end return c.c end end do local b=
+function a.g()local c=a.cache.g if not c then c={c=b()}a.cache.g=c end return c.
+c end end do local b=function()return{UIBlur=a.g()}end function a.h()local c=a.
+cache.h if not c then c={c=b()}a.cache.h=c end return c.c end end do local b=
 function()return function(b)local c,d=a.d(),a.e()local e,f,g=c.Create,d.
 TweenService,{}g.Body=(e'Frame'{Name='TextField',AutomaticSize=Enum.
 AutomaticSize.XY,BackgroundColor3=Color3.fromRGB(255,255,255),
@@ -6086,8 +5970,8 @@ Field:GetPropertyChangedSignal'Text':Connect(function()if g.Field.Text==''then g
 .Field.PlaceholderColor3=b.Theme.Text.Tertiary[1].Value g.Field.TextTransparency
 =b.Theme.Text.Tertiary[2].Value else g.Field.TextColor3=b.Theme.Text.Primary[1].
 Value g.Field.TextTransparency=b.Theme.Text.Primary[2].Value end end)return g
-end end function a.j()local c=a.cache.j if not c then c={c=b()}a.cache.j=c end
-return c.c end end do local b=function()return function(b)local c,d=a.d(),a.j()(
+end end function a.i()local c=a.cache.i if not c then c={c=b()}a.cache.i=c end
+return c.c end end do local b=function()return function(b)local c,d=a.d(),a.i()(
 b)local e,f,g,h,i,j=c.Create,{},0,{},function(e)local f,g=e.AbsolutePosition,e.
 AbsoluteSize return{Left=f.X,Right=f.X+g.X,Top=f.Y,Bottom=f.Y+g.Y}end h.Body=(e
 'Frame'{Name='Toolbar',BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Size
@@ -6218,7 +6102,7 @@ end local t=i(s)local u=(t.Right>=p.Left and t.Left<=p.Right)and(t.Bottom>=p.Top
 and t.Top<=p.Bottom)if u then q=false break end end o.Visible=q end end o()h.
 Body:GetPropertyChangedSignal'AbsoluteSize':Connect(o)return h,function(p)j=p n(
 )return function(q)for r=#f,g+1,-1 do f[r]=nil end g+=1 l[g]=q end end end end
-function a.k()local c=a.cache.k if not c then c={c=b()}a.cache.k=c end return c.
+function a.j()local c=a.cache.j if not c then c={c=b()}a.cache.j=c end return c.
 c end end do local b=function()return function(b,c)local d=a.d()local e,f=d.
 Create,{}f.Handles=(e'Folder'{Name='Handles',Parent=b,e'Frame'{Name='E',
 AnchorPoint=Vector2.new(1,0.5),BackgroundColor3=Color3.fromRGB(255,0,81),
@@ -6295,8 +6179,8 @@ Position.X.Offset,b.Position.Y.Offset)end)k.DragContinue:Connect(function()j(
 Vector2.new(k.DragUDim2.X.Offset,k.DragUDim2.Y.Offset),l)end)end function g.
 CreateClient()k(f.NW,'NW')k(f.NE,'NE')k(f.SW,'SW')k(f.SE,'SE')k(f.E,'E')k(f.W,
 'W')k(f.S,'S')k(f.N,'N')end function g.SetEnabled(l)for m,n in pairs(f)do if n:
-IsA'UIDragDetector'then n.Enabled=l end end end return g end end function a.l()
-local c=a.cache.l if not c then c={c=b()}a.cache.l=c end return c.c end end do
+IsA'UIDragDetector'then n.Enabled=l end end end return g end end function a.k()
+local c=a.cache.k if not c then c={c=b()}a.cache.k=c end return c.c end end do
 local b=function()return function(b,c)local d=a.d()local e,f,g=d.Create,{},{Exit
 ={ImageColor3=function()return c.CanExit and b.Theme.Controls.Exit[1].Value or b
 .Theme.Controls.WindowControlDisabled[1].Value end,ImageTransparency=function()
@@ -6362,9 +6246,9 @@ new(0.5,0.5),BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency
 'rbxassetid://114376524082699',Position=UDim2.fromScale(0.5,0.5),Size=UDim2.
 fromScale(1,1),Visible=false,__dynamicKeys={ImageColor3=b.Theme.Controls.
 WindowControlIcon[1],ImageTransparency=b.Theme.Controls.WindowControlIcon[2]}}}
-return f,g end end function a.m()local c=a.cache.m if not c then c={c=b()}a.
-cache.m=c end return c.c end end do local b=function()a.b()return function(b,c)
-local d,e,f,g,h,i=a.i(),a.e(),a.d(),a.c(),a.k()(b)local j,k,l,m,n=a.l(),f.Create
+return f,g end end function a.l()local c=a.cache.l if not c then c={c=b()}a.
+cache.l=c end return c.c end end do local b=function()a.b()return function(b,c)
+local d,e,f,g,h,i=a.h(),a.e(),a.d(),a.c(),a.j()(b)local j,k,l,m,n=a.k(),f.Create
 ,e.UserInputService,e.TweenService,b.__container or b.__instance or b local o,p,
 q,r,s,t,u,v=k'Frame'{Name='Window',BackgroundTransparency=1,BorderSizePixel=0,
 Size=UDim2.fromScale(1,1),AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
@@ -6374,99 +6258,104 @@ fromOffset(850,530)c.Maximized=c.Maximized==true c.Minimized=c.Minimized==true c
 Draggable~=false c.CanExit=c.CanExit~=false c.CanMinimize=c.CanMinimize~=false c
 .CanZoom=c.CanZoom~=false c.Resizable=c.Resizable~=false c.Dropshadow=c.
 Dropshadow~=false c.UIBlur=c.UIBlur~=false c.Title=c.Title or'Title'local w,x=a.
-m()(b,c)p.Body=(g.Apply(c,k'Frame'{Name='Body',BorderSizePixel=0,AnchorPoint=
+l()(b,c)p.Body=(g.Apply(c,k'Frame'{Name='Body',BorderSizePixel=0,AnchorPoint=
 Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Parent=o,__dynamicKeys={
 BackgroundColor3=b.Theme.Controls.Sidebar[1],BackgroundTransparency=b.Theme.
 Controls.Sidebar[2]},__contextKeys={BackgroundTransparency=function()return c.
 UIBlur and b.Theme.Controls.Sidebar[2].Value or 0 end},k'UICorner'{Name=
-'UICorner',CornerRadius=UDim.new(0,10)},k'UIListLayout'{Name='UIListLayout',
-FillDirection=Enum.FillDirection.Horizontal,Padding=UDim.new(0,0),SortOrder=Enum
-.SortOrder.LayoutOrder},k'Frame'{Name='Sidebar',BackgroundColor3=Color3.fromRGB(
-234,234,234),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),
-BorderSizePixel=0,Size=UDim2.new(0,200,1,0),ClipsDescendants=true,k'UIPadding'{
-Name='UIPadding'},k'Frame'{Name='Margins',BackgroundColor3=Color3.fromRGB(234,
-234,234),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),
-BorderSizePixel=0,Size=UDim2.new(0,200,1,0),k'Folder'{Name='LayoutIgnore',k
-'Frame'{Name='Shadow',AnchorPoint=Vector2.new(1,0),BorderColor3=Color3.fromRGB(0
-,0,0),BorderSizePixel=0,Position=UDim2.new(1,2,0,0),Size=UDim2.new(0,5,1,0),
-ZIndex=0,__dynamicKeys={BackgroundColor3=b.Theme.Controls.Separator.Shadow[1],
-BackgroundTransparency=b.Theme.Controls.Separator.Shadow[2]},k'UIGradient'{Name=
-'UIGradient',Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,1),
-NumberSequenceKeypoint.new(1,0)}}}},k'UIPadding'{Name='UIPadding',PaddingRight=
-UDim.new(0,2)},k'Frame'{Name='Toolbar',BackgroundColor3=Color3.fromRGB(255,255,
-255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel
-=0,Size=UDim2.new(1,0,0,52)},k'ScrollingFrame'{Name='SidebarList',
-AutomaticCanvasSize=Enum.AutomaticSize.Y,BackgroundColor3=Color3.fromRGB(255,255
-,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),
-BorderSizePixel=0,CanvasSize=UDim2.new(),Position=UDim2.fromOffset(0,52),
-ScrollBarImageColor3=Color3.fromRGB(0,0,0),ScrollBarImageTransparency=0.7,
-ScrollBarThickness=6,Size=UDim2.new(1,0,1,-52),__dynamicKeys={
-ScrollBarImageColor3=b.Theme.Controls.ScrollBar[1],ScrollBarImageTransparency=b.
-Theme.Controls.ScrollBar[2]},k'UIListLayout'{Name='UIListLayout',Padding=UDim.
-new(0,9),SortOrder=Enum.SortOrder.LayoutOrder,HorizontalAlignment=Enum.
-HorizontalAlignment.Right},k'UIPadding'{Name='UIPadding',PaddingLeft=UDim.new(0,
-10),PaddingRight=UDim.new(0,10),PaddingBottom=UDim.new(0,10)}}}},k'Frame'{Name=
-'Separator',AnchorPoint=Vector2.new(1,0),BorderColor3=Color3.fromRGB(0,0,0),
-BorderSizePixel=0,LayoutOrder=1,Position=UDim2.fromScale(1,0),Size=UDim2.new(0,1
-,1,0),__dynamicKeys={BackgroundColor3=b.Theme.Controls.Separator.Background[1],
-BackgroundTransparency=b.Theme.Controls.Separator.Background[2]}},k'Frame'{Name=
-'ContentBody',AnchorPoint=Vector2.new(1,0),BorderColor3=Color3.fromRGB(0,0,0),
-BorderSizePixel=0,ClipsDescendants=true,LayoutOrder=2,Position=UDim2.fromScale(1
-,0),Size=UDim2.new(1,-201,1,0),__dynamicKeys={BackgroundColor3=b.Theme.Controls.
-Background[1],BackgroundTransparency=b.Theme.Controls.Background[2]},k'UICorner'
-{Name='UICorner',CornerRadius=UDim.new(0,10)},k'Frame'{Name='Content',
+'UICorner',CornerRadius=UDim.new(0,10)},k'UIShadow'{Name='Dropshadow',ZIndex=-2,
+__dynamicKeys={Color=b.Theme.Controls.Window.Dropshadow.Color,Transparency=b.
+Theme.Controls.Window.Dropshadow.Transparency,BlurRadius=b.Theme.Controls.Window
+.Dropshadow.BlurRadius,Offset=b.Theme.Controls.Window.Dropshadow.Offset,Spread=b
+.Theme.Controls.Window.Dropshadow.Spread}},k'UIShadow'{Name='DropshadowTight',
+ZIndex=-1,__dynamicKeys={Color=b.Theme.Controls.Window.DropshadowTight.Color,
+Transparency=b.Theme.Controls.Window.DropshadowTight.Transparency,BlurRadius=b.
+Theme.Controls.Window.DropshadowTight.BlurRadius,Offset=b.Theme.Controls.Window.
+DropshadowTight.Offset,Spread=b.Theme.Controls.Window.DropshadowTight.Spread}},k
+'UIListLayout'{Name='UIListLayout',FillDirection=Enum.FillDirection.Horizontal,
+Padding=UDim.new(0,0),SortOrder=Enum.SortOrder.LayoutOrder},k'Frame'{Name=
+'Sidebar',BackgroundColor3=Color3.fromRGB(234,234,234),BackgroundTransparency=1,
+BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Size=UDim2.new(0,200,1,0),
+ClipsDescendants=true,k'UIPadding'{Name='UIPadding'},k'Frame'{Name='Margins',
+BackgroundColor3=Color3.fromRGB(234,234,234),BackgroundTransparency=1,
+BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Size=UDim2.new(0,200,1,0),k
+'Folder'{Name='LayoutIgnore',k'Frame'{Name='Shadow',AnchorPoint=Vector2.new(1,0)
+,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Position=UDim2.new(1,2,0,0
+),Size=UDim2.new(0,5,1,0),ZIndex=0,__dynamicKeys={BackgroundColor3=b.Theme.
+Controls.Separator.Shadow[1],BackgroundTransparency=b.Theme.Controls.Separator.
+Shadow[2]},k'UIGradient'{Name='UIGradient',Transparency=NumberSequence.new{
+NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(1,0)}}}},k'UIPadding'
+{Name='UIPadding',PaddingRight=UDim.new(0,2)},k'Frame'{Name='Toolbar',
 BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
-BorderColor3=Color3.fromRGB(255,199,199),BorderMode=Enum.BorderMode.Inset,
-BorderSizePixel=0,ClipsDescendants=true,Position=UDim2.fromOffset(0,52),Size=
-UDim2.new(1,0,1,-52),k'UIPadding'{Name='Margins',PaddingBottom=UDim.new(0,3),
-PaddingLeft=UDim.new(0,3),PaddingRight=UDim.new(0,3),PaddingTop=UDim.new(0,3)}},
-k'Frame'{Name='CornerClip',AnchorPoint=Vector2.new(0,1),BorderColor3=Color3.
-fromRGB(0,0,0),BorderSizePixel=0,Position=UDim2.fromScale(0,1),Size=UDim2.
-fromOffset(10,10),ZIndex=-1,__dynamicKeys={BackgroundColor3=b.Theme.Controls.
-Background[1]}}},k'Folder'{Name='LayoutIgnore',k'TextButton'{Name='TopArea',
-AutoButtonColor=false,Active=false,BackgroundColor3=Color3.fromRGB(255,255,255),
-BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
-Size=UDim2.new(1,0,0,52),ZIndex=0,Text='',Modal=false},k'ImageLabel'{Name=
-'Dropshadow',AnchorPoint=Vector2.new(0.5,0.5),BackgroundColor3=Color3.fromRGB(
-255,255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),
-BorderSizePixel=0,Image='rbxassetid://138260268144845',ImageTransparency=0.65,
-Interactable=false,Position=UDim2.new(0.5,0,0.5,3),ScaleType=Enum.ScaleType.
-Slice,Size=UDim2.new(1,24,1,24),SliceCenter=Rect.new(28,26,96,94),ZIndex=0}}}))p
-.Scale=k'UIScale'{Parent=o}p.Cornering=(p.Body:FindFirstChild'UICorner')p.
-LayoutIgnore=(p.Body:FindFirstChild'LayoutIgnore')p.Dropshadow=(p.LayoutIgnore:
-FindFirstChild'Dropshadow')p.Separator=(p.Body:FindFirstChild'Separator')p.
-SidebarMargins=p.Body:FindFirstChild'Sidebar'p.Sidebar=(p.SidebarMargins:
-FindFirstChild'Margins')p.SidebarList=(p.Sidebar:FindFirstChild'SidebarList')p.
-Toolbar=(p.Sidebar:FindFirstChild'Toolbar')p.ContentBody=(p.Body:FindFirstChild
-'ContentBody')p.Content=(p.ContentBody:FindFirstChild'Content')p.CornerClip=(p.
-ContentBody:FindFirstChild'CornerClip')p.Titlebar=h p.Titlebar.Body.Parent=p.
-ContentBody p.WindowControls=w p.WindowControls.Body.Parent=p.Toolbar q=p.Body.
-Size r=p.Body.Position local y={Title=function(y)p.Titlebar.Title.Visible=y and
-true or false if y then p.Titlebar.Title.Text=y end end,Subtitle=function(y)p.
-Titlebar.Subtitle.Visible=y and true or false if y then p.Titlebar.Subtitle.Text
-=y end end,Searching=function(y)p.Titlebar.SearchField.Body.Parent=y and p.
-Titlebar.Trailing or nil p.Titlebar.SearchField.Body.Visible=y end,Draggable=
-function(y)u=not y and false end,Resizable=function(y)if v and not c.Maximized
-then v.SetEnabled(y)end end,Minimized=function(y,z)local A=z~=false if y and not
-t then s=p.Body.Position if p.BlurModel then p.BlurModel.SetVisibility(false)end
-end local B,C,D=TweenInfo.new(0.25,Enum.EasingStyle.Exponential,Enum.
-EasingDirection.Out),{Position=y and UDim2.new(0.5,0,0.5,p.Body.AbsoluteSize.Y*2
-)or s},{Scale=y and 0 or 1}if A then t=true m:Create(p.Body.__instance,B,C):
-Play()local E=m:Create(p.Scale.__instance,B,D)E:Play()E.Completed:Once(function(
-)t=false if p.BlurModel and not c.Minimized then p.BlurModel.SetVisibility(true)
-end end)else p.Body.Position=C.Position p.Scale.Scale=D.Scale if y and p.
-BlurModel then p.BlurModel.SetVisibility(false)end end end,Maximized=function(y,
-z)z=z~=false if y then q=p.Body.Size r=p.Body.Position v.SetEnabled(false)else u
-=false end local A,B,C=TweenInfo.new(0.5,Enum.EasingStyle.Exponential,Enum.
-EasingDirection.Out),{Size=y and UDim2.fromScale(1,1)or q,Position=y and UDim2.
-fromScale(0.5,0.5)or r},{CornerRadius=y and UDim.new(0,0)or UDim.new(0,10)}if z
-then m:Create(p.Body.__instance,A,B):Play()m:Create(p.Cornering,A,C):Play()else
-p.Body.Size=B.Size p.Body.Position=B.Position p.Cornering.CornerRadius=C.
-CornerRadius end if not y then v.SetEnabled(c.Resizable)end end,Dropshadow=
-function(y)p.Dropshadow.Visible=y end,UIBlur=function(y)if p.BlurModel then p.
-BlurModel.Model:Destroy()p.BlurModel=nil end p.Body.BackgroundTransparency=y and
-b.Theme.Controls.Sidebar[2].Value or 0 if y and not c.Minimized then p.BlurModel
-=d.UIBlur(p.Body)end end,CanExit=function(y)c.CanExit=y p.WindowControls.Exit.
+BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Size=UDim2.new(1,0,0,52)},k
+'ScrollingFrame'{Name='SidebarList',AutomaticCanvasSize=Enum.AutomaticSize.Y,
+BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
+BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,CanvasSize=UDim2.new(),
+Position=UDim2.fromOffset(0,52),ScrollBarImageColor3=Color3.fromRGB(0,0,0),
+ScrollBarImageTransparency=0.7,ScrollBarThickness=6,Size=UDim2.new(1,0,1,-52),
+__dynamicKeys={ScrollBarImageColor3=b.Theme.Controls.ScrollBar[1],
+ScrollBarImageTransparency=b.Theme.Controls.ScrollBar[2]},k'UIListLayout'{Name=
+'UIListLayout',Padding=UDim.new(0,9),SortOrder=Enum.SortOrder.LayoutOrder,
+HorizontalAlignment=Enum.HorizontalAlignment.Right},k'UIPadding'{Name=
+'UIPadding',PaddingLeft=UDim.new(0,10),PaddingRight=UDim.new(0,10),PaddingBottom
+=UDim.new(0,10)}}}},k'Frame'{Name='Separator',AnchorPoint=Vector2.new(1,0),
+BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,LayoutOrder=1,Position=
+UDim2.fromScale(1,0),Size=UDim2.new(0,1,1,0),__dynamicKeys={BackgroundColor3=b.
+Theme.Controls.Separator.Background[1],BackgroundTransparency=b.Theme.Controls.
+Separator.Background[2]}},k'Frame'{Name='ContentBody',AnchorPoint=Vector2.new(1,
+0),BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,ClipsDescendants=true,
+LayoutOrder=2,Position=UDim2.fromScale(1,0),Size=UDim2.new(1,-201,1,0),
+__dynamicKeys={BackgroundColor3=b.Theme.Controls.Background[1],
+BackgroundTransparency=b.Theme.Controls.Background[2]},k'UICorner'{Name=
+'UICorner',CornerRadius=UDim.new(0,10)},k'Frame'{Name='Content',BackgroundColor3
+=Color3.fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.
+fromRGB(255,199,199),BorderMode=Enum.BorderMode.Inset,BorderSizePixel=0,
+ClipsDescendants=true,Position=UDim2.fromOffset(0,52),Size=UDim2.new(1,0,1,-52),
+k'UIPadding'{Name='Margins',PaddingBottom=UDim.new(0,3),PaddingLeft=UDim.new(0,3
+),PaddingRight=UDim.new(0,3),PaddingTop=UDim.new(0,3)}},k'Frame'{Name=
+'CornerClip',AnchorPoint=Vector2.new(0,1),BorderColor3=Color3.fromRGB(0,0,0),
+BorderSizePixel=0,Position=UDim2.fromScale(0,1),Size=UDim2.fromOffset(10,10),
+ZIndex=-1,__dynamicKeys={BackgroundColor3=b.Theme.Controls.Background[1]}}},k
+'Folder'{Name='LayoutIgnore',k'TextButton'{Name='TopArea',AutoButtonColor=false,
+Active=false,BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency
+=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Size=UDim2.new(1,0,0,52)
+,ZIndex=0,Text='',Modal=false}}}))p.Scale=k'UIScale'{Parent=o}p.Cornering=(p.
+Body:FindFirstChild'UICorner')p.LayoutIgnore=(p.Body:FindFirstChild
+'LayoutIgnore')p.Dropshadow=p.Body:FindFirstChild'Dropshadow'p.DropshadowTight=p
+.Body:FindFirstChild'DropshadowTight'p.Separator=(p.Body:FindFirstChild
+'Separator')p.SidebarMargins=p.Body:FindFirstChild'Sidebar'p.Sidebar=(p.
+SidebarMargins:FindFirstChild'Margins')p.SidebarList=(p.Sidebar:FindFirstChild
+'SidebarList')p.Toolbar=(p.Sidebar:FindFirstChild'Toolbar')p.ContentBody=(p.Body
+:FindFirstChild'ContentBody')p.Content=(p.ContentBody:FindFirstChild'Content')p.
+CornerClip=(p.ContentBody:FindFirstChild'CornerClip')p.Titlebar=h p.Titlebar.
+Body.Parent=p.ContentBody p.WindowControls=w p.WindowControls.Body.Parent=p.
+Toolbar q=p.Body.Size r=p.Body.Position local y={Title=function(y)p.Titlebar.
+Title.Visible=y and true or false if y then p.Titlebar.Title.Text=y end end,
+Subtitle=function(y)p.Titlebar.Subtitle.Visible=y and true or false if y then p.
+Titlebar.Subtitle.Text=y end end,Searching=function(y)p.Titlebar.SearchField.
+Body.Parent=y and p.Titlebar.Trailing or nil p.Titlebar.SearchField.Body.Visible
+=y end,Draggable=function(y)u=not y and false end,Resizable=function(y)if v and
+not c.Maximized then v.SetEnabled(y)end end,Minimized=function(y,z)local A=z~=
+false if y and not t then s=p.Body.Position if p.BlurModel then p.BlurModel.
+SetVisibility(false)end end local B,C,D=TweenInfo.new(0.25,Enum.EasingStyle.
+Exponential,Enum.EasingDirection.Out),{Position=y and UDim2.new(0.5,0,0.5,p.Body
+.AbsoluteSize.Y*2)or s},{Scale=y and 0 or 1}if A then t=true m:Create(p.Body.
+__instance,B,C):Play()local E=m:Create(p.Scale.__instance,B,D)E:Play()E.
+Completed:Once(function()t=false if p.BlurModel and not c.Minimized then p.
+BlurModel.SetVisibility(true)end end)else p.Body.Position=C.Position p.Scale.
+Scale=D.Scale if y and p.BlurModel then p.BlurModel.SetVisibility(false)end end
+end,Maximized=function(y,z)z=z~=false if y then q=p.Body.Size r=p.Body.Position
+v.SetEnabled(false)else u=false end local A,B,C=TweenInfo.new(0.5,Enum.
+EasingStyle.Exponential,Enum.EasingDirection.Out),{Size=y and UDim2.fromScale(1,
+1)or q,Position=y and UDim2.fromScale(0.5,0.5)or r},{CornerRadius=y and UDim.
+new(0,0)or UDim.new(0,10)}if z then m:Create(p.Body.__instance,A,B):Play()m:
+Create(p.Cornering,A,C):Play()else p.Body.Size=B.Size p.Body.Position=B.Position
+p.Cornering.CornerRadius=C.CornerRadius end if not y then v.SetEnabled(c.
+Resizable)end end,Dropshadow=function(y)local z=y==true p.Dropshadow.Enabled=z p
+.DropshadowTight.Enabled=z end,UIBlur=function(y)if p.BlurModel then p.BlurModel
+.Model:Destroy()p.BlurModel=nil end p.Body.BackgroundTransparency=y and b.Theme.
+Controls.Sidebar[2].Value or 0 if y and not c.Minimized then p.BlurModel=d.
+UIBlur(p.Body)end end,CanExit=function(y)c.CanExit=y p.WindowControls.Exit.
 ImageColor3=x.Exit.ImageColor3()p.WindowControls.Exit.ImageTransparency=x.Exit.
 ImageTransparency()p.WindowControls.Exit.Active=y end,CanMinimize=function(y)c.
 CanMinimize=y p.WindowControls.Minimize.ImageColor3=x.Minimize.ImageColor3()p.
@@ -6526,7 +6415,7 @@ Scale,C.X.Offset+F.X,C.Y.Scale,C.Y.Offset+F.Y)p.Body.Position=G end end end)end
 g.Apply(c,z)local A=function()for A,B in pairs(p.Body:GetDescendants())do if not
 pcall(function()return B.Size end)then continue end local C=B.Size B.Size=UDim2.
 fromOffset(0,0)B.Size=C end end task.defer(A)task.delay(1,A)return z end end
-function a.n()local c=a.cache.n if not c then c={c=b()}a.cache.n=c end return c.
+function a.m()local c=a.cache.m if not c then c={c=b()}a.cache.m=c end return c.
 c end end do local b=function()a.b()return function(b,c)local d,e,f=a.d(),a.c(),
 a.e()local g,h,i,j,k=d.Create,f.TweenService,b.Type=='Window'and b.Structures.
 SidebarList or b.__instance or b,{},function(g,h,i,...)local j=table.pack(...)
@@ -6584,8 +6473,8 @@ or 0,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),{Size=UDim2.new(1,0,
 0 or-90}):Play()end}local n=e.Wrap(c,m,j.SidebarGroup)n.Type='Section'n.Theme=b.
 Theme n.Structures=j n.__window=b j.SidebarGroup.MouseButton1Click:Connect(
 function()if not c.Disclosure then return end n.Expanded=not n.Expanded end)e.
-Apply(c,n)return n end end function a.o()local c=a.cache.o if not c then c={c=b(
-)}a.cache.o=c end return c.c end end do local b=function()a.b()return function(b
+Apply(c,n)return n end end function a.n()local c=a.cache.n if not c then c={c=b(
+)}a.cache.n=c end return c.c end end do local b=function()a.b()return function(b
 ,c)local d,e=a.d(),a.c()local f=d.Create c=c or{}local g={}g.Page=(e.Apply(c,f
 'ScrollingFrame'{Name='ContentList',AutomaticCanvasSize=Enum.AutomaticSize.Y,
 BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
@@ -6604,78 +6493,103 @@ Name~='PageSection'then l.PaddingTop=UDim.new(0,18)else l.PaddingTop=UDim.new(0,
 0)end end end end end g.Page.ChildAdded:Connect(h)g.Page.ChildRemoved:Connect(h)
 h()local i=e.Wrap(c,{Parent=function(i)g.Page.Parent=i end},g.Page)i.Type='Page'
 i.Theme=b.Theme i.Structures=g if b.__window then i.__window=b.__window end i.
-__container=g.Page.__instance or g.Page return i end end function a.p()local c=a
-.cache.p if not c then c={c=b()}a.cache.p=c end return c.c end end do local b=
-function()a.b()return function(b,c)local d,e,f=a.d(),a.c(),a.p()local g,h,i,j=d.
+__container=g.Page.__instance or g.Page return i end end function a.o()local c=a
+.cache.o if not c then c={c=b()}a.cache.o=c end return c.c end end do local b=
+function()a.b()return function(b,c)local d,e,f=a.d(),a.c(),a.o()local g,h,i,j=d.
 Create,b.Type=='Window'and b or b.__window,b.Type=='Window'and b.Structures.
 SidebarList or b.Type=='Tab'and b.__instance.Parent or b.__instance or b,{}c=c
 or{}c.Title=c.Title or'Label'c.Indentation=c.Indentation or 0 c.Selected=c.
-Selected==true j.Body=(e.Apply(c,g'TextButton'{Name='SidebarItem',
+Selected==true c.Surface=c.Surface==true c.SurfaceColor=c.SurfaceColor or Color3
+.fromRGB(10,132,255)j.Body=(e.Apply(c,g'TextButton'{Name='SidebarItem',
 AutoButtonColor=false,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
 FontFace=Font.new'rbxasset://fonts/families/SourceSansPro.json',LayoutOrder=h.
-Tabs and#h.Tabs or 1,Size=UDim2.new(1,0,0,28),Text='',TextColor3=Color3.fromRGB(
+Tabs and#h.Tabs or 1,Size=UDim2.new(1,0,0,31),Text='',TextColor3=Color3.fromRGB(
 0,0,0),TextSize=14,Parent=i,__dynamicKeys={BackgroundColor3=b.Theme.Controls.
 SelectionFocused[1],BackgroundTransparency=b.Theme.Controls.SelectionFocused[2]}
 ,__contextKeys={BackgroundTransparency=function()return c.Selected and b.Theme.
-Controls.SelectionFocused[2].Value or 1 end},g'UICorner'{Name='UICorner',
-CornerRadius=UDim.new(0,5)},g'UIListLayout'{Name='UIListLayout',FillDirection=
-Enum.FillDirection.Horizontal,HorizontalFlex=Enum.UIFlexAlignment.SpaceBetween,
-Padding=UDim.new(0,14),SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=
-Enum.VerticalAlignment.Center},g'UIPadding'{Name='UIPadding',PaddingLeft=UDim.
-new(0,10),PaddingRight=UDim.new(0,8)},g'Frame'{Name='Leading',AutomaticSize=Enum
-.AutomaticSize.Y,BackgroundColor3=Color3.fromRGB(255,255,255),
+Controls.SelectionFocused[2].Value or 1 end},g'UICorner'{Name='UICorner'},g
+'UIListLayout'{Name='UIListLayout',FillDirection=Enum.FillDirection.Horizontal,
+HorizontalFlex=Enum.UIFlexAlignment.SpaceBetween,Padding=UDim.new(0,14),
+SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.
+Center},g'UIPadding'{Name='UIPadding',PaddingLeft=UDim.new(0,5),PaddingRight=
+UDim.new(0,8)},g'Frame'{Name='Leading',AutomaticSize=Enum.AutomaticSize.Y,
+BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
+BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Size=UDim2.new(1,-34,0,0),g
+'TextLabel'{Name='Title',BackgroundColor3=Color3.fromRGB(255,255,255),
 BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
-Size=UDim2.new(1,-34,0,0),g'TextLabel'{Name='Title',BackgroundColor3=Color3.
-fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0)
-,BorderSizePixel=0,FontFace=Font.new'rbxassetid://12187365364',LayoutOrder=2,
-LineHeight=0,RichText=true,Size=UDim2.new(1,-22,0,20),TextSize=15,TextTruncate=
-Enum.TextTruncate.AtEnd,TextXAlignment=Enum.TextXAlignment.Left,__dynamicKeys={
-TextColor3=b.Theme.Text.SelectionPrimary[1],TextTransparency=b.Theme.Text.
-SelectionPrimary[2]},__contextKeys={TextColor3=function()return c.Selected and b
-.Theme.Text.SelectionPrimary[1].Value or b.Theme.Text.Primary[1].Value end,
-TextTransparency=function()return c.Selected and b.Theme.Text.SelectionPrimary[2
-].Value or b.Theme.Text.Primary[2].Value end}},g'UIListLayout'{Name=
-'UIListLayout',FillDirection=Enum.FillDirection.Horizontal,Padding=UDim.new(0,2)
-,SortOrder=Enum.SortOrder.LayoutOrder},g'ImageLabel'{Name='Symbol',Visible=false
-,AnchorPoint=Vector2.new(0.5,0.5),BackgroundColor3=Color3.fromRGB(255,255,255),
-BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
-Image='rbxassetid://127049167227557',LayoutOrder=1,Position=UDim2.fromScale(0.5,
-0.5),Size=UDim2.fromOffset(20,20),__dynamicKeys={ImageColor3=b.Theme.Controls.
+FontFace=Font.new'rbxassetid://12187365364',LayoutOrder=2,LineHeight=0,RichText=
+true,Size=UDim2.new(1,-22,0,20),TextSize=15,TextTruncate=Enum.TextTruncate.AtEnd
+,TextXAlignment=Enum.TextXAlignment.Left,__dynamicKeys={TextColor3=b.Theme.Text.
+SelectionPrimary[1],TextTransparency=b.Theme.Text.SelectionPrimary[2]},
+__contextKeys={TextColor3=function()return c.Selected and b.Theme.Text.
+SelectionPrimary[1].Value or b.Theme.Text.Primary[1].Value end,TextTransparency=
+function()return c.Selected and b.Theme.Text.SelectionPrimary[2].Value or b.
+Theme.Text.Primary[2].Value end}},g'UIListLayout'{Name='UIListLayout',
+FillDirection=Enum.FillDirection.Horizontal,Padding=UDim.new(0,4),SortOrder=Enum
+.SortOrder.LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.Center},g
+'ImageLabel'{Name='Symbol',Visible=false,AnchorPoint=Vector2.new(0.5,0.5),
+BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
+BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Image=
+'rbxassetid://127049167227557',LayoutOrder=1,Position=UDim2.fromScale(0.5,0.5),
+Size=UDim2.fromOffset(20,20),__dynamicKeys={ImageColor3=b.Theme.Controls.
 Selection[1],ImageTransparency=b.Theme.Controls.Selection[2]},__contextKeys={
 ImageColor3=function()return c.Selected and b.Theme.Text.SelectionPrimary[1].
 Value or b.Theme.Controls.Selection[1].Value end,ImageTransparency=function()
 return c.Selected and b.Theme.Text.SelectionPrimary[2].Value or b.Theme.Controls
-.Selection[2].Value end}}},g'Frame'{Name='Trailing',AutomaticSize=Enum.
-AutomaticSize.XY,BackgroundColor3=Color3.fromRGB(255,255,255),
-BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
-LayoutOrder=1,Size=UDim2.fromOffset(20,16)}}))j.Trailing=(j.Body:FindFirstChild
-'Trailing')j.Leading=(j.Body:FindFirstChild'Leading')j.Title=(j.Leading:
-FindFirstChild'Title')j.Symbol=(j.Leading:FindFirstChild'Symbol')j.Padding=(j.
-Body:FindFirstChild'UIPadding')local k if c and c.Page then if type(c.Page)==
-'table'and c.Page.Type=='Page'then k=c.Page j.Page=k.Structures.Page else j.Page
-=c.Page end else k=f(b,c and c.PageProperties)j.Page=k.Structures.Page end local
-l l=e.Wrap(c,{Title=function(m)j.Title.Text=m end,Icon=function(m)j.Symbol.
-Visible=m and true or false if m then j.Symbol.Image=m end end,Indentation=
-function(m)j.Padding.PaddingLeft+=UDim.new(0,(11*m))end,Selected=function(m)if m
-then for n,o in pairs(h.Tabs)do if o.__container==l.__container then continue
-end o.Selected=false end end j.Body.Transparency=m and b.Theme.Controls.
-SelectionFocused[2].Value or 1 j.Title.TextColor3=m and b.Theme.Text.
-SelectionPrimary[1].Value or b.Theme.Text.Primary[1].Value j.Title.
-TextTransparency=m and b.Theme.Text.SelectionPrimary[2].Value or b.Theme.Text.
-Primary[2].Value j.Symbol.ImageColor3=m and b.Theme.Text.SelectionPrimary[1].
-Value or b.Theme.Controls.Selection[1].Value j.Symbol.ImageTransparency=m and b.
-Theme.Text.SelectionPrimary[2].Value or b.Theme.Controls.Selection[2].Value j.
-Page.Parent=m and h and h.__container or nil end},j.Body)l.Navigate=function(m,n
-)if not n or type(n)~='table'or n.Type~='Page'then warn
-'Tab:Navigate expects a Page component.'return end local o=n.Structures.Page if
-l.Selected and h and h.__container then if j.Page then j.Page.Parent=nil end o.
-Parent=h.__container end j.Page=o k=n end l.Type='Tab'l.Theme=b.Theme l.
-Structures=j l.__container=j.Page.__instance or j.Page l.__window=b.__window e.
-Apply(c,l)if h then table.insert(h.Tabs,l)if l.Selected then h.addToHistory(l.
-__container)end j.Body.MouseButton1Click:Connect(function()if l.Selected then
-return end l.Selected=true h.addToHistory(l.__container)end)end if b.Type=='Tab'
-then l.Indentation=b.Indentation+1 end return l end end function a.q()local c=a.
-cache.q if not c then c={c=b()}a.cache.q=c end return c.c end end do local b=
+.Selection[2].Value end}},g'Frame'{Name='ImageSurface',Visible=false,
+BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
+BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,LayoutOrder=1,Size=UDim2.
+fromOffset(24,24),g'Frame'{Name='Surface',AnchorPoint=Vector2.new(0.5,0.5),
+BackgroundColor3=c.SurfaceColor,BorderColor3=Color3.fromRGB(0,0,0),
+BorderSizePixel=0,Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(21,21)
+,g'ImageLabel'{Name='Image',AnchorPoint=Vector2.new(0.5,0.5),BackgroundColor3=
+Color3.fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.
+fromRGB(0,0,0),BorderSizePixel=0,LayoutOrder=1,Position=UDim2.fromScale(0.5,0.5)
+,Size=UDim2.fromOffset(20,20),__dynamicKeys={ImageColor3=b.Theme.Text.
+SelectionPrimary[1],ImageTransparency=b.Theme.Text.SelectionPrimary[2]}},g
+'UICorner'{Name='UICorner',CornerRadius=UDim.new(0,6)},g'Folder'{Name=
+'LayoutIgnore',g'Frame'{Name='Gradient',BackgroundColor3=Color3.fromRGB(255,255,
+255),BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Size=UDim2.fromScale(1
+,1),g'UICorner'{Name='UICorner',CornerRadius=UDim.new(0,6)},g'UIGradient'{Name=
+'UIGradient',Color=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(
+255,255,255)),ColorSequenceKeypoint.new(1,Color3.fromRGB(0,0,0))},Rotation=90,
+Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0.8),
+NumberSequenceKeypoint.new(1,0.8)}}}},g'UIShadow'{Name='UIShadow',BlurRadius=
+UDim.new(0,8),Offset=UDim2.fromOffset(0,1),Transparency=0.8}}}},g'Frame'{Name=
+'Trailing',AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=Color3.fromRGB(
+255,255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),
+BorderSizePixel=0,LayoutOrder=1,Size=UDim2.fromOffset(20,16)}}))j.Trailing=(j.
+Body:FindFirstChild'Trailing')j.Leading=(j.Body:FindFirstChild'Leading')j.Title=
+(j.Leading:FindFirstChild'Title')j.Symbol=(j.Leading:FindFirstChild'Symbol')j.
+ImageSurface=(j.Leading:FindFirstChild'ImageSurface')j.Surface=(j.ImageSurface:
+FindFirstChild'Surface')j.SurfaceImage=(j.Surface:FindFirstChild'Image')j.
+Padding=(j.Body:FindFirstChild'UIPadding')local k,l=function(k,l)local m=k~=nil
+j.Symbol.Visible=m and not l j.ImageSurface.Visible=m and l end if c and c.Page
+then if type(c.Page)=='table'and c.Page.Type=='Page'then l=c.Page j.Page=l.
+Structures.Page else j.Page=c.Page end else l=f(b,c and c.PageProperties)j.Page=
+l.Structures.Page end local m m=e.Wrap(c,{Title=function(n)j.Title.Text=n end,
+Icon=function(n)k(n,c.Surface)if n then j.Symbol.Image=n j.SurfaceImage.Image=n
+end end,Indentation=function(n)j.Padding.PaddingLeft+=UDim.new(0,(11*n))end,
+Surface=function(n)k(c.Icon,n==true)end,SurfaceColor=function(n)j.Surface.
+BackgroundColor3=n end,Selected=function(n)if n then for o,p in pairs(h.Tabs)do
+if p.__container==m.__container then continue end p.Selected=false end end j.
+Body.Transparency=n and b.Theme.Controls.SelectionFocused[2].Value or 1 j.Title.
+TextColor3=n and b.Theme.Text.SelectionPrimary[1].Value or b.Theme.Text.Primary[
+1].Value j.Title.TextTransparency=n and b.Theme.Text.SelectionPrimary[2].Value
+or b.Theme.Text.Primary[2].Value j.Symbol.ImageColor3=n and b.Theme.Text.
+SelectionPrimary[1].Value or b.Theme.Controls.Selection[1].Value j.Symbol.
+ImageTransparency=n and b.Theme.Text.SelectionPrimary[2].Value or b.Theme.
+Controls.Selection[2].Value j.Page.Parent=n and h and h.__container or nil end},
+j.Body)m.Navigate=function(n,o)if not o or type(o)~='table'or o.Type~='Page'then
+warn'Tab:Navigate expects a Page component.'return end local p=o.Structures.Page
+if m.Selected and h and h.__container then if j.Page then j.Page.Parent=nil end
+p.Parent=h.__container end j.Page=p l=o end m.Type='Tab'm.Theme=b.Theme m.
+Structures=j m.__container=j.Page.__instance or j.Page m.__window=b.__window e.
+Apply(c,m)if h then table.insert(h.Tabs,m)if m.Selected then h.addToHistory(m.
+__container)end j.Body.MouseButton1Click:Connect(function()if m.Selected then
+return end m.Selected=true h.addToHistory(m.__container)end)end if b.Type=='Tab'
+then m.Indentation=b.Indentation+1 end return m end end function a.p()local c=a.
+cache.p if not c then c={c=b()}a.cache.p=c end return c.c end end do local b=
 function()return function(b)local c=a.d()local d,e=c.Create,{}e.Body=(d'Frame'{
 Name='TitleStack',AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=Color3.
 fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0)
@@ -6697,9 +6611,9 @@ FontFace=Font.new'rbxassetid://12187365364',RichText=true,Size=UDim2.new(0,0,0,
 TextXAlignment.Left,__dynamicKeys={TextColor3=b.Theme.Text.Primary[1],
 TextTransparency=b.Theme.Text.Primary[2]}}})e.Title=(e.Body:FindFirstChild
 'Title')e.Subtitle=(e.Body:FindFirstChild'Subtitle')e.Padding=(e.Body:
-FindFirstChild'UIPadding')return e end end function a.r()local c=a.cache.r if
-not c then c={c=b()}a.cache.r=c end return c.c end end do local b=function()a.b(
-)return function(b,c)local d,e,f=a.d(),a.c(),a.r()local g,h,i=d.Create,b.
+FindFirstChild'UIPadding')return e end end function a.q()local c=a.cache.q if
+not c then c={c=b()}a.cache.q=c end return c.c end end do local b=function()a.b(
+)return function(b,c)local d,e,f=a.d(),a.c(),a.q()local g,h,i=d.Create,b.
 __container or b.__instance or b,f(b)c=c or{}c.Title=c.Title or'Title'local j=g
 'Frame'{Name='PageSection',BackgroundTransparency=1,Size=UDim2.fromScale(1,0),
 AutomaticSize=Enum.AutomaticSize.Y,Parent=h,g'UIListLayout'{Name='UIListLayout',
@@ -6710,7 +6624,7 @@ Title.FontFace.Family,Enum.FontWeight.SemiBold)i.Body.LayoutOrder=-1 local k=e.
 Wrap(c,{Title=function(k)i.Title.Text=k end,Subtitle=function(k)i.Subtitle.
 Visible=true i.Subtitle.Text=k end},j)k.Type='PageSection'k.Theme=b.Theme k.
 Structures=i k.__container=j.__instance e.Apply(c,k)return k end end function a.
-s()local c=a.cache.s if not c then c={c=b()}a.cache.s=c end return c.c end end
+r()local c=a.cache.r if not c then c={c=b()}a.cache.r=c end return c.c end end
 do local b=function()a.b()return function(b,c)local d,e=a.d(),a.c()local f,g,h,i
 ,j=d.Create,b.__container or b.__instance or b,{},{},{}c=c or{}h.Body=(e.Apply(c
 ,f'Frame'{Name='Form',AutomaticSize=Enum.AutomaticSize.Y,BorderColor3=Color3.
@@ -6728,8 +6642,8 @@ section.Visible,j[l+1]local p=o and o.section.Visible m.divider.Visible=n and p
 FindFirstChild'LayoutIgnore'then local n=m.LayoutIgnore:FindFirstChild'Divider'
 if n then table.insert(i,n)table.insert(j,{section=m,divider=n})m:
 GetPropertyChangedSignal'Visible':Connect(function()l()end)l()end end end)e.
-Apply(c,k)return k end end function a.t()local c=a.cache.t if not c then c={c=b(
-)}a.cache.t=c end return c.c end end do local b=function()a.b()return function(b
+Apply(c,k)return k end end function a.s()local c=a.cache.s if not c then c={c=b(
+)}a.cache.s=c end return c.c end end do local b=function()a.b()return function(b
 ,c)local d,e=a.d(),a.c()local f,g,h=d.Create,b.__container or b.__instance or b,
 {}c=c or{}h.Body=(e.Apply(c,f'Frame'{Name='Row',AutomaticSize=Enum.AutomaticSize
 .Y,BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
@@ -6766,7 +6680,7 @@ SetAttribute('SearchIndex',j)end},h.Body)j.Type='Row'j.Theme=b.Theme j.
 Structures=h j.Left=function()local k=table.clone(j)k.__container=h.
 LeftAccessories return k end j.Right=function()local k=table.clone(j)k.
 __container=h.RightAccessories return k end e.Apply(c,j)return j end end
-function a.u()local c=a.cache.u if not c then c={c=b()}a.cache.u=c end return c.
+function a.t()local c=a.cache.t if not c then c={c=b()}a.cache.t=c end return c.
 c end end do local b=function()a.b()return function(b,c)local d,e=a.d(),a.c()
 local f,g,h=d.Create,b.__container or b.__instance or b,{}c=c or{}c.Padding=c.
 Padding or UDim.new(0,10)c.VerticalAlignment=c.VerticalAlignment or Enum.
@@ -6778,8 +6692,8 @@ SortOrder=Enum.SortOrder.LayoutOrder,Wraps=true}}))h.Layout=(h.Body:
 FindFirstChild'UIListLayout')local i=e.Wrap(c,{Padding=function(i)h.Layout.
 Padding=i end,HorizontalAlignment=function(i)h.Layout.HorizontalAlignment=i end,
 VerticalAlignment=function(i)h.Layout.VerticalAlignment=i end},h.Body)i.Type=
-'HStack'i.Theme=b.Theme i.Structures=h e.Apply(c,i)return i end end function a.v
-()local c=a.cache.v if not c then c={c=b()}a.cache.v=c end return c.c end end do
+'HStack'i.Theme=b.Theme i.Structures=h e.Apply(c,i)return i end end function a.u
+()local c=a.cache.u if not c then c={c=b()}a.cache.u=c end return c.c end end do
 local b=function()a.b()return function(b,c)local d,e=a.d(),a.c()local f,g,h=d.
 Create,b.__container or b.__instance or b,{}c=c or{}c.Padding=c.Padding or UDim.
 new(0,10)c.VerticalAlignment=c.VerticalAlignment or Enum.VerticalAlignment.
@@ -6791,13 +6705,13 @@ Wraps=true}}))h.Layout=(h.Body:FindFirstChild'UIListLayout')local i=e.Wrap(c,{
 Padding=function(i)h.Layout.Padding=i end,HorizontalAlignment=function(i)h.
 Layout.HorizontalAlignment=i end,VerticalAlignment=function(i)h.Layout.
 VerticalAlignment=i end},h.Body)i.Type='VStack'i.Theme=b.Theme i.Structures=h e.
-Apply(c,i)return i end end function a.w()local c=a.cache.w if not c then c={c=b(
-)}a.cache.w=c end return c.c end end do local b=function()a.b()return function(b
-,c)local d,e=a.c(),a.r()local f=e(b)c=c or{}c.Title=c.Title or'Title'f.Body.
+Apply(c,i)return i end end function a.v()local c=a.cache.v if not c then c={c=b(
+)}a.cache.v=c end return c.c end end do local b=function()a.b()return function(b
+,c)local d,e=a.c(),a.q()local f=e(b)c=c or{}c.Title=c.Title or'Title'f.Body.
 Parent=b.__container or b.__instance or b local g=d.Wrap(c,{Title=function(g)f.
 Title.Text=g end,Subtitle=function(g)f.Subtitle.Visible=true f.Subtitle.Text=g
 end},f.Body)g.Type='TitleStack'g.Theme=b.Theme g.Structures=f d.Apply(c,g)return
-g end end function a.x()local c=a.cache.x if not c then c={c=b()}a.cache.x=c end
+g end end function a.w()local c=a.cache.w if not c then c={c=b()}a.cache.w=c end
 return c.c end end do local b=function()a.b()return function(b,c)local d,e=a.d()
 ,a.c()local f,g,h=d.Create,b.__container or b.__instance or b,{}c=c or{}c.Text=c
 .Text or'Label'h.Body=(f'TextLabel'{Name='Label',AutomaticSize=Enum.
@@ -6807,8 +6721,8 @@ FontFace=Font.new'rbxassetid://12187365364',RichText=true,TextSize=15,
 TextTruncate=Enum.TextTruncate.AtEnd,TextWrapped=true,Parent=g,__dynamicKeys={
 TextColor3=b.Theme.Text.Secondary[1],TextTransparency=b.Theme.Text.Secondary[2]}
 })local i=e.Wrap(c,{},h.Body)i.Type='Label'i.Theme=b.Theme i.Structures=h e.
-Apply(c,i)return i end end function a.y()local c=a.cache.y if not c then c={c=b(
-)}a.cache.y=c end return c.c end end do local b=function()a.b()return function(b
+Apply(c,i)return i end end function a.x()local c=a.cache.x if not c then c={c=b(
+)}a.cache.x=c end return c.c end end do local b=function()a.b()return function(b
 ,c)local d,e=a.d(),a.c()local f,g,h=d.Create,b.__container or b.__instance or b,
 {}c=c or{}c.Style=c.Style or'Primary'c.Size=c.Size or UDim2.fromOffset(20,20)h.
 Body=(f'ImageLabel'{Name='Image',AutomaticSize=Enum.AutomaticSize.XY,
@@ -6823,7 +6737,7 @@ then h.Body.ImageColor3=b.Theme.Text.Primary[1].Value h.Body.ImageTransparency=b
 .Theme.Text.Primary[2].Value else h.Body.ImageColor3=b.Theme.Text.Secondary[1].
 Value h.Body.ImageTransparency=b.Theme.Text.Secondary[2].Value end end},h.Body)i
 .Type='Symbol'i.Theme=b.Theme i.Structures=h e.Apply(c,i)return i end end
-function a.z()local c=a.cache.z if not c then c={c=b()}a.cache.z=c end return c.
+function a.y()local c=a.cache.y if not c then c={c=b()}a.cache.y=c end return c.
 c end end do local b=function()a.b()return function(b,c)local d,e,f=a.d(),a.c(),
 a.e()local g,h,i,j,k=d.Create,f.TweenService,b.__container or b.__instance or b,
 b.Theme.Controls.Toggle,{}c=c or{}c.Value=c.Value==true k.Body=(e.Apply(c,g
@@ -6859,9 +6773,9 @@ Position k.Switch.ImageColor3=q.ImageColor3 k.Switch.ImageTransparency=q.
 ImageTransparency end if c.ValueChanged and n then c.Value=m task.spawn(c.
 ValueChanged,l,m)end end}l=e.Wrap(c,m,k.Body)l.Type='Toggle'l.Theme=b.Theme l.
 Structures=k do k.Switch.MouseButton1Click:Connect(function()l.Value=not l.Value
-end)end m.Value(not not c.Value,false)e.Apply(c,l)return l end end function a.A(
-)local c=a.cache.A if not c then c={c=b()}a.cache.A=c end return c.c end end do
-local b=function()a.b()return function(b,c)local d,e=a.c(),a.j()(b)c=c or{}c.
+end)end m.Value(not not c.Value,false)e.Apply(c,l)return l end end function a.z(
+)local c=a.cache.z if not c then c={c=b()}a.cache.z=c end return c.c end end do
+local b=function()a.b()return function(b,c)local d,e=a.c(),a.i()(b)c=c or{}c.
 Value=c.Value~=nil and c.Value or''c.Placeholder=c.Placeholder or'Placeholder'e.
 Field.TextTruncate=Enum.TextTruncate.AtEnd e.Field.TextXAlignment=Enum.
 TextXAlignment.Right e.Body.Parent=b.__container or b.__instance or b local f f=
@@ -6872,10 +6786,10 @@ AutomaticSize.XY end)e.Field.FocusLost:Connect(function()e.Body.AutomaticSize=
 Enum.AutomaticSize.None if f.Value~=e.Field.Text then f.Value=e.Field.Text end
 end)f.Type='TextField'f.Theme=b.Theme f.Structures=e d.Apply(c,f)e.Field:
 GetPropertyChangedSignal'Text':Connect(function()if c.TextChanged then task.
-spawn(c.TextChanged,f,e.Field.Text or'')end end)return f end end function a.B()
-local c=a.cache.B if not c then c={c=b()}a.cache.B=c end return c.c end end do
+spawn(c.TextChanged,f,e.Field.Text or'')end end)return f end end function a.A()
+local c=a.cache.A if not c then c={c=b()}a.cache.A=c end return c.c end end do
 local b=function()a.b()return function(b,c)local d,e=a.c(),a.e()local f,g=e.
-UserInputService,a.j()(b)c=c or{}c.Placeholder=c.Placeholder or'Press a key'g.
+UserInputService,a.i()(b)c=c or{}c.Placeholder=c.Placeholder or'Press a key'g.
 Field.TextXAlignment=Enum.TextXAlignment.Right g.Field.TextEditable=false g.Body
 .Parent=b.__container or b.__instance or b g.Body.AutomaticSize=Enum.
 AutomaticSize.XY g.Body.Size=UDim2.fromOffset(0,23)g.Field.Size=UDim2.
@@ -6889,7 +6803,7 @@ then c.BindPressed(h,i.KeyCode,false,j)end end)f.InputEnded:Connect(function(i,j
 IsFocused()then h.Value=i.KeyCode g.Field:ReleaseFocus()elseif i.KeyCode==c.
 Value and c.BindPressed then c.BindPressed(h,i.KeyCode,true,j)end end)h.Type=
 'KeybindField'h.Theme=b.Theme h.Structures=g d.Apply(c,h)return h end end
-function a.C()local c=a.cache.C if not c then c={c=b()}a.cache.C=c end return c.
+function a.B()local c=a.cache.B if not c then c={c=b()}a.cache.B=c end return c.
 c end end do local b=function()a.b()return function(b,c)local d,e=a.d(),a.c()
 local f,g,h,i,j=d.Create,b.__container or b.__instance or b,b.Theme.Controls.
 Slider,0,{}c=c or{}c.Value=c.Value or 0 c.Maximum=c.Maximum or 1 c.Minimum=c.
@@ -6941,86 +6855,80 @@ Value=l task.spawn(c.ValueChanged,k,l)end end}k=e.Wrap(c,l,j.Body)k.Type=
 Body.AbsoluteSize.X,j.Thumb.AbsoluteSize.X local o=n/2 local p,q,r=o,m-o,j.
 Dragger.DragUDim2.X.Offset local s=i+r local t=math.clamp(s,p,q)local u=(t-p)/(q
 -p)k.Value=k.Minimum+(k.Maximum-k.Minimum)*u end)e.Apply(c,k)return k end end
-function a.D()local c=a.cache.D if not c then c={c=b()}a.cache.D=c end return c.
+function a.C()local c=a.cache.C if not c then c={c=b()}a.cache.C=c end return c.
 c end end do local b=function()a.b()return function(b,c)local d,e,f=a.d(),a.c(),
 a.e()local g,h,i,j,k=d.Create,f.TweenService,b.__container or b.__instance or b,
 b.Theme.Controls.Button,{}c=c or{}c.State=c.State or'Primary'c.Label=c.Label or
 'Label'k.Body=(e.Apply(c,g'TextButton'{Name='Button',AutoButtonColor=false,
 AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=Color3.fromRGB(255,255,255)
 ,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Text='',Parent=i,g
-'UICorner'{Name='UICorner',CornerRadius=UDim.new(0,5)},g'Folder'{Name=
-'ShadowLayers',g'Frame'{Name='Layer1',BackgroundColor3=Color3.fromRGB(255,255,
-255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel
-=0,Size=UDim2.fromScale(1,1),ZIndex=0,g'UICorner'{Name='UICorner',CornerRadius=
-UDim.new(0,5)},g'UIStroke'{Name='UIStroke',ApplyStrokeMode=Enum.ApplyStrokeMode.
-Border,Transparency=0.95,__dynamicKeys={Color=j.Shadow}}},g'Frame'{Name='Layer2'
-,BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
-BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Size=UDim2.fromScale(1,1),
-ZIndex=-1,g'UICorner'{Name='UICorner',CornerRadius=UDim.new(0,5)},g'UIStroke'{
-Name='UIStroke',ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Thickness=2,
-Transparency=0.98,__dynamicKeys={Color=j.Shadow}}}},g'Folder'{Name=
-'PressOverlay',g'Frame'{Name='Overlay',BackgroundColor3=Color3.fromRGB(0,0,0),
-BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.fromScale(1,1),ZIndex=0,g
-'UICorner'{Name='UICorner',CornerRadius=UDim.new(0,5)}}}}))k.PressOverlay=k.Body
-:FindFirstChild'PressOverlay':FindFirstChild'Overlay'k.Shadows=k.Body:
-FindFirstChild'ShadowLayers'k.Shadow1=k.Shadows:FindFirstChild'Layer1':
-FindFirstChild'UIStroke'k.Shadow2=k.Shadows:FindFirstChild'Layer2':
-FindFirstChild'UIStroke'local l,m={TextColor3=function()local l=c.State return l
-=='Primary'and b.Theme.Text.SelectionPrimary[1].Value or l=='Secondary'and b.
-Theme.Text.Primary[1].Value or l=='Destructive'and b.Theme.Accents.Red[1].Value
-end,TextTransparency=function()local l=c.State return l=='Primary'and b.Theme.
-Text.SelectionPrimary[2].Value or l=='Secondary'and b.Theme.Text.Primary[2].
-Value or l=='Destructive'and b.Theme.Accents.Red[2].Value end},{Color=function()
-local l=c.State return l=='Primary'and j.FillPrimary.Value or(l=='Secondary'or l
-=='Destructive')and j.FillSecondary.Value end}k.Label=(g'TextLabel'{Size=UDim2.
-fromScale(1,1),Name='Label',AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3
-=Color3.fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.
-fromRGB(0,0,0),BorderSizePixel=0,FontFace=Font.new'rbxassetid://12187365364',
-RichText=true,TextSize=14,TextWrapped=true,TextXAlignment=Enum.TextXAlignment.
-Center,TextYAlignment=Enum.TextYAlignment.Center,Parent=k.Body.__instance,
-__dynamicKeys={TextColor3=b.Theme.Text.SelectionPrimary[1],TextTransparency=b.
-Theme.Text.SelectionPrimary[2]},__contextKeys=l,g'UIPadding'{Name='UIPadding',
-PaddingBottom=UDim.new(0,3),PaddingLeft=UDim.new(0,7),PaddingRight=UDim.new(0,7)
-,PaddingTop=UDim.new(0,3)}})k.Fill=(g'UIGradient'{Name='UIGradient',Rotation=90,
-Parent=k.Body.__instance,__dynamicKeys={Color=j.FillPrimary},__contextKeys=m})
-local n,o={State=function()task.defer(function()k.Label.TextColor3=l.TextColor3(
-)k.Label.TextTransparency=l.TextTransparency()k.Fill.Color=m.Color()end)end,
-Label=function(n)k.Label.Text=n end}o=e.Wrap(c,n,k.Body)o.Type='Button'o.Theme=b
-.Theme o.Structures=k k.Body.MouseButton1Click:Connect(function()if c.Pushed
-then task.spawn(c.Pushed,o)end end)local p=function()local p=TweenInfo.new(0.12,
-Enum.EasingStyle.Sine,Enum.EasingDirection.Out)h:Create(k.PressOverlay,p,{
-BackgroundTransparency=1}):Play()end k.Body.MouseButton1Down:Connect(function()
-local q=TweenInfo.new(0.08,Enum.EasingStyle.Cubic,Enum.EasingDirection.Out)h:
-Create(k.PressOverlay,q,{BackgroundTransparency=0.8}):Play()end)k.Body.
-MouseButton1Up:Connect(p)k.Body.MouseLeave:Connect(p)e.Apply(c,o)return o end
-end function a.E()local c=a.cache.E if not c then c={c=b()}a.cache.E=c end
-return c.c end end do local b=function()a.b()return function(b,c)local d,e,f=a.
-d(),a.c(),a.j()local g,h,i,j,k,l,m,n,o=d.Create,b.__container or b.__instance or
-b,b.Theme.Controls.Stepper,{},false,{},0.35,0.083,function(g)local h=tostring(g)
-local i,j=string.find(h,'%.'),0 if i then j=#h-i end return j end local p,q=
-function(p,q)local r,s=o(q),o(p)local t=math.max(r,s)local u='%.'..t..'f'return
-string.format(u,p)end,function(p,q)local r=10^(q or 0)return math.floor(p*r+0.5)
-/r end c=c or{}c.Value=c.Value or 0 c.Step=c.Step or 0.1 c.Maximum=c.Maximum or
-1 c.Minimum=c.Minimum or 0 c.Fielded=c.Fielded or false j.Body=(e.Apply(c,g
+'UICorner'{Name='UICorner',CornerRadius=UDim.new(0,5)},g'UIShadow'{Name=
+'Dropshadow',ZIndex=-1,__dynamicKeys={Color=j.Shadow.Color,Transparency=j.Shadow
+.Transparency,BlurRadius=j.Shadow.BlurRadius,Offset=j.Shadow.Offset,Spread=j.
+Shadow.Spread}},g'Folder'{Name='PressOverlay',g'Frame'{Name='Overlay',
+BackgroundColor3=Color3.fromRGB(0,0,0),BackgroundTransparency=1,BorderSizePixel=
+0,Size=UDim2.fromScale(1,1),ZIndex=0,g'UICorner'{Name='UICorner',CornerRadius=
+UDim.new(0,5)}}}}))k.PressOverlay=k.Body:FindFirstChild'PressOverlay':
+FindFirstChild'Overlay'k.Dropshadow=k.Body:FindFirstChild'Dropshadow'local l,m={
+TextColor3=function()local l=c.State return l=='Primary'and b.Theme.Text.
+SelectionPrimary[1].Value or l=='Secondary'and b.Theme.Text.Primary[1].Value or
+l=='Destructive'and b.Theme.Accents.Red[1].Value end,TextTransparency=function()
+local l=c.State return l=='Primary'and b.Theme.Text.SelectionPrimary[2].Value or
+l=='Secondary'and b.Theme.Text.Primary[2].Value or l=='Destructive'and b.Theme.
+Accents.Red[2].Value end},{Color=function()local l=c.State return l=='Primary'
+and j.FillPrimary.Value or(l=='Secondary'or l=='Destructive')and j.FillSecondary
+.Value end}k.Label=(g'TextLabel'{Size=UDim2.fromScale(1,1),Name='Label',
+AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=Color3.fromRGB(255,255,255)
+,BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
+FontFace=Font.new'rbxassetid://12187365364',RichText=true,TextSize=14,
+TextWrapped=true,TextXAlignment=Enum.TextXAlignment.Center,TextYAlignment=Enum.
+TextYAlignment.Center,Parent=k.Body.__instance,__dynamicKeys={TextColor3=b.Theme
+.Text.SelectionPrimary[1],TextTransparency=b.Theme.Text.SelectionPrimary[2]},
+__contextKeys=l,g'UIPadding'{Name='UIPadding',PaddingBottom=UDim.new(0,3),
+PaddingLeft=UDim.new(0,7),PaddingRight=UDim.new(0,7),PaddingTop=UDim.new(0,3)}})
+k.Fill=(g'UIGradient'{Name='UIGradient',Rotation=90,Parent=k.Body.__instance,
+__dynamicKeys={Color=j.FillPrimary},__contextKeys=m})local n,o={State=function()
+task.defer(function()k.Label.TextColor3=l.TextColor3()k.Label.TextTransparency=l
+.TextTransparency()k.Fill.Color=m.Color()end)end,Label=function(n)k.Label.Text=n
+end}o=e.Wrap(c,n,k.Body)o.Type='Button'o.Theme=b.Theme o.Structures=k k.Body.
+MouseButton1Click:Connect(function()if c.Pushed then task.spawn(c.Pushed,o)end
+end)local p,q='Idle'local r=function(r)if r and p=='Idle'then return end local s
+,t=k.PressOverlay,1 if p=='Push'then s.BackgroundColor3=j.Push[1].Value t=j.Push
+[2].Value elseif p=='Hover'then s.BackgroundColor3=j.Hover[1].Value t=j.Hover[2]
+.Value end if q then q:Cancel()end local u=p=='Push'q=h:Create(s,TweenInfo.new(u
+and 0.08 or 0.12,u and Enum.EasingStyle.Cubic or Enum.EasingStyle.Sine,Enum.
+EasingDirection.Out),{BackgroundTransparency=t})q:Play()end local s=function()r(
+true)end j.Hover[1]:Connect(s)j.Hover[2]:Connect(s)j.Push[1]:Connect(s)j.Push[2]
+:Connect(s)k.Body:GetPropertyChangedSignal'GuiState':Connect(function()local t=k
+.Body.GuiState p=t==Enum.GuiState.Press and'Push'or(t==Enum.GuiState.Hover and
+'Hover'or'Idle')r(false)end)e.Apply(c,o)return o end end function a.D()local c=a
+.cache.D if not c then c={c=b()}a.cache.D=c end return c.c end end do local b=
+function()a.b()return function(b,c)local d,e,f,g=a.d(),a.c(),a.e(),a.i()local h,
+i,j,k,l,m,n,o,p,q=d.Create,f.TweenService,b.__container or b.__instance or b,b.
+Theme.Controls.Stepper,{},false,{},0.35,0.083,function(h)local i=tostring(h)
+local j,k=string.find(i,'%.'),0 if j then k=#i-j end return k end local r,s=
+function(r,s)local t,u=q(s),q(r)local v=math.max(t,u)local w='%.'..v..'f'return
+string.format(w,r)end,function(r,s)local t=10^(s or 0)return math.floor(r*t+0.5)
+/t end c=c or{}c.Value=c.Value or 0 c.Step=c.Step or 0.1 c.Maximum=c.Maximum or
+1 c.Minimum=c.Minimum or 0 c.Fielded=c.Fielded or false l.Body=(e.Apply(c,h
 'ImageLabel'{Name='Stepper',BackgroundColor3=Color3.fromRGB(255,255,255),
 BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
-Image='rbxassetid://85888499115674',Size=UDim2.fromOffset(13,20),Parent=h,
-__dynamicKeys={ImageColor3=i.Background[1],ImageTransparency=i.Background[2]},g
-'ImageLabel'{Name='Shadow',BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,
-0.5),BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Image=
-'rbxassetid://105571270097608',LayoutOrder=1,Position=UDim2.fromScale(0.5,0.5),
-Size=UDim2.fromOffset(19,27),__dynamicKeys={ImageColor3=i.Dropshadow[1],
-ImageTransparency=i.Dropshadow[2]}},g'ImageButton'{Name='Up',AutoButtonColor=
-false,BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
-BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Image=
-'rbxassetid://133515997946294',Size=UDim2.new(1,0,0,9),Position=UDim2.
+Image='rbxassetid://85888499115674',Size=UDim2.fromOffset(13,20),Parent=j,
+__dynamicKeys={ImageColor3=k.Background[1],ImageTransparency=k.Background[2]},h
+'UICorner'{Name='UICorner',CornerRadius=UDim.new(1,0)},h'UIShadow'{Name=
+'Dropshadow',ZIndex=-1,__dynamicKeys={Color=k.Dropshadow.Color,Transparency=k.
+Dropshadow.Transparency,BlurRadius=k.Dropshadow.BlurRadius,Offset=k.Dropshadow.
+Offset,Spread=k.Dropshadow.Spread}},h'ImageButton'{Name='Up',AutoButtonColor=
+false,ZIndex=2,BackgroundColor3=Color3.fromRGB(255,255,255),
+BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
+Image='rbxassetid://133515997946294',Size=UDim2.new(1,0,0,9),Position=UDim2.
 fromOffset(0,1),__dynamicKeys={ImageColor3=b.Theme.Text.Primary[1],
 ImageTransparency=b.Theme.Text.Primary[2]},__contextKeys={ImageColor3=function()
 if c.Value>=c.Maximum then return b.Theme.Text.Tertiary[1].Value else return b.
 Theme.Text.Primary[1].Value end end,ImageTransparency=function()if c.Value>=c.
 Maximum then return b.Theme.Text.Tertiary[2].Value else return b.Theme.Text.
-Primary[2].Value end end}},g'ImageButton'{Name='Down',AnchorPoint=Vector2.new(0,
-1),AutoButtonColor=false,BackgroundColor3=Color3.fromRGB(255,255,255),
+Primary[2].Value end end}},h'ImageButton'{Name='Down',AnchorPoint=Vector2.new(0,
+1),AutoButtonColor=false,ZIndex=2,BackgroundColor3=Color3.fromRGB(255,255,255),
 BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
 Image='rbxassetid://83836660987173',Position=UDim2.fromScale(0,1),Size=UDim2.
 new(1,0,0,9),__dynamicKeys={ImageColor3=b.Theme.Text.Primary[1],
@@ -7028,140 +6936,193 @@ ImageTransparency=b.Theme.Text.Primary[2]},__contextKeys={ImageColor3=function()
 if c.Value<=c.Minimum then return b.Theme.Text.Tertiary[1].Value else return b.
 Theme.Text.Primary[1].Value end end,ImageTransparency=function()if c.Value<=c.
 Minimum then return b.Theme.Text.Tertiary[2].Value else return b.Theme.Text.
-Primary[2].Value end end}},g'Frame'{Name='Top',BackgroundColor3=Color3.fromRGB(
+Primary[2].Value end end}},h'Frame'{Name='Top',BackgroundColor3=Color3.fromRGB(
 255,255,255),BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Position=UDim2
-.fromOffset(0,6),Size=UDim2.new(1,0,0,4),ZIndex=0,g'UIGradient'{Name=
+.fromOffset(0,6),Size=UDim2.new(1,0,0,4),ZIndex=0,h'UIGradient'{Name=
 'UIGradient',Rotation=90,Transparency=NumberSequence.new{NumberSequenceKeypoint.
-new(0,0.949),NumberSequenceKeypoint.new(1,0.949)},__dynamicKeys={Color=i.
-SegmentShadow}}},g'Frame'{Name='Separator',AnchorPoint=Vector2.new(0,0.5),
-BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Position=UDim2.fromScale(0,
-0.5),Size=UDim2.new(1,0,0,1),ZIndex=0,__dynamicKeys={BackgroundColor3=i.
-Separator[1],BackgroundTransparency=i.Separator[2]}},g'Frame'{Name='Bottom',
-BackgroundColor3=Color3.fromRGB(255,255,255),BorderColor3=Color3.fromRGB(0,0,0),
-BorderSizePixel=0,Position=UDim2.fromOffset(0,10),Size=UDim2.new(1,0,0,4),ZIndex
-=0,g'UIGradient'{Name='UIGradient',Rotation=-90,Transparency=NumberSequence.new{
+new(0,0.949),NumberSequenceKeypoint.new(1,0.949)},__dynamicKeys={Color=k.
+SegmentShadow}}},h'Frame'{Name='UpState',BackgroundColor3=Color3.fromRGB(0,0,0),
+BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.fromOffset(0,1),Size=
+UDim2.new(1,0,0,9),ZIndex=1,h'UICorner'{Name='UICorner',TopLeftRadius=UDim.new(1
+,0),TopRightRadius=UDim.new(1,0),BottomLeftRadius=UDim.new(0,0),
+BottomRightRadius=UDim.new(0,0)}},h'Frame'{Name='DownState',AnchorPoint=Vector2.
+new(0,1),BackgroundColor3=Color3.fromRGB(0,0,0),BackgroundTransparency=1,
+BorderSizePixel=0,Position=UDim2.fromScale(0,1),Size=UDim2.new(1,0,0,9),ZIndex=1
+,h'UICorner'{Name='UICorner',TopLeftRadius=UDim.new(0,0),TopRightRadius=UDim.
+new(0,0),BottomLeftRadius=UDim.new(1,0),BottomRightRadius=UDim.new(1,0)}},h
+'Frame'{Name='Separator',AnchorPoint=Vector2.new(0,0.5),BorderColor3=Color3.
+fromRGB(0,0,0),BorderSizePixel=0,Position=UDim2.fromScale(0,0.5),Size=UDim2.new(
+1,0,0,1),ZIndex=3,__dynamicKeys={BackgroundColor3=k.Separator[1],
+BackgroundTransparency=k.Separator[2]}},h'Frame'{Name='Bottom',BackgroundColor3=
+Color3.fromRGB(255,255,255),BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0
+,Position=UDim2.fromOffset(0,10),Size=UDim2.new(1,0,0,4),ZIndex=0,h'UIGradient'{
+Name='UIGradient',Rotation=-90,Transparency=NumberSequence.new{
 NumberSequenceKeypoint.new(0,0.949),NumberSequenceKeypoint.new(1,0.949)},
-__dynamicKeys={Color=i.SegmentShadow}}},g'Frame'{Name='Filler',AnchorPoint=
+__dynamicKeys={Color=k.SegmentShadow}}},h'Frame'{Name='Filler',AnchorPoint=
 Vector2.new(0,0.5),BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Position
 =UDim2.fromScale(0,0.5),Size=UDim2.new(1,0,0,2),ZIndex=0,__dynamicKeys={
-BackgroundColor3=i.Filler[1],BackgroundTransparency=i.Filler[2]}}}))j.IPlus=(j.
-Body:FindFirstChild'Up')j.IMinus=(j.Body:FindFirstChild'Down')j.Field=f(b)j.
-Field.Padding.PaddingBottom=UDim.new(0,2)j.Field.Padding.PaddingTop=UDim.new(0,2
-)j.Field.Padding.PaddingRight=UDim.new(0,2)j.Field.Body.Size=UDim2.fromOffset(0,
-23)j.Field.Field.Size=UDim2.fromOffset(0,0)j.Field.Corner.CornerRadius=UDim.new(
-0,6)j.Field.FieldPadding:Destroy()local r local s={Fielded=function(s)if s then
-j.Field.Body.Parent=h j.Body.Parent=j.Field.Body.__instance j.Body.LayoutOrder=1
-else j.Field.Body.Parent=nil j.Body.Parent=h j.Body.LayoutOrder=0 end end,Value=
-function(s)if s<=c.Minimum then j.IMinus.ImageColor3=b.Theme.Text.Tertiary[1].
-Value j.IMinus.ImageTransparency=b.Theme.Text.Tertiary[2].Value j.IMinus.
-Interactable=false else j.IMinus.ImageColor3=b.Theme.Text.Primary[1].Value j.
-IMinus.ImageTransparency=b.Theme.Text.Primary[2].Value j.IMinus.Interactable=
-true end if s>=c.Maximum then j.IPlus.ImageColor3=b.Theme.Text.Tertiary[1].Value
-j.IPlus.ImageTransparency=b.Theme.Text.Tertiary[2].Value j.IPlus.Interactable=
-false else j.IPlus.ImageColor3=b.Theme.Text.Primary[1].Value j.IPlus.
-ImageTransparency=b.Theme.Text.Primary[2].Value j.IPlus.Interactable=true end if
-j.Field then j.Field.Field.Text=p(s,c.Step)end if c.ValueChanged then c.Value=s
-task.spawn(c.ValueChanged,r,s)end end}r=e.Wrap(c,s,j.Body)r.Type='Stepper'r.
-Theme=b.Theme r.Structures=j r.Increment=function()assert(c.Minimum)assert(c.
-Maximum)local t,u=math.max(o(r.Value),o(c.Step)),r.Value+c.Step local v=q(u,t)r.
-Value=math.clamp(v,c.Minimum,c.Maximum)end r.Decrement=function()assert(c.
-Minimum)assert(c.Maximum)local t,u=math.max(o(r.Value),o(c.Step)),r.Value-c.Step
-local v=q(u,t)r.Value=math.clamp(v,c.Minimum,c.Maximum)end local t,u=function(t)
-k=true local u=(t=='Up')and r.Increment or r.Decrement l[t]=task.spawn(function(
-)if k then task.wait(m)end if not k then return end u()while k do task.wait(n)if
-k then u()end end end)end,function(t)k=false if l[t]then task.cancel(l[t])l[t]=
-nil end end j.IPlus.MouseButton1Down:Connect(function()r.Increment()t'Up'end)j.
-IPlus.MouseButton1Up:Connect(function()u'Up'end)j.IPlus.MouseLeave:Connect(
-function()u'Up'end)j.IMinus.MouseButton1Down:Connect(function()r.Decrement()t
-'Down'end)j.IMinus.MouseButton1Up:Connect(function()u'Down'end)j.IMinus.
-MouseLeave:Connect(function()u'Down'end)j.Body.AncestryChanged:Connect(function(
-v,w)if not w then u'Up'u'Down'for x,y in pairs(l)do if typeof(y)==
-'RBXScriptConnection'then y:Disconnect()end end l={}end end)j.Field.Field.
-FocusLost:Connect(function(v)if v then assert(c.Minimum)assert(c.Maximum)local w
-=j.Field.Field.Text local x=tonumber(w)if x and c.Fielded then c.Value=math.
-clamp(x,c.Minimum,c.Maximum)if c.Value then s.Value(c.Value)end end else j.Field
-.Field.Text=tostring(c.Value)end end)e.Apply(c,r)return r end end function a.F()
-local c=a.cache.F if not c then c={c=b()}a.cache.F=c end return c.c end end do
-local b=function()a.b()return function(b,c)local d,e=a.d(),a.c()local f,g,h,i=d.
-Create,b.__container or b.__instance or b,b.Theme.Controls.RadioButtonGroup,{
-RadioButtons={}}local j=function(j,k,l)i.RadioButtons[l]=(f'Frame'{Name=
-'RadioButton',AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=Color3.
-fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0)
-,BorderSizePixel=0,LayoutOrder=l,Parent=i.Body.__instance,f'UIListLayout'{Name=
+BackgroundColor3=k.Filler[1],BackgroundTransparency=k.Filler[2]}}}))l.IPlus=(l.
+Body:FindFirstChild'Up')l.IMinus=(l.Body:FindFirstChild'Down')local t={}local u,
+v=function(u,v)local w,x='Idle'local y=function(y)if not v.Parent then return
+end if y and w=='Idle'then return end local z=1 if w=='Push'then v.
+BackgroundColor3=k.Push[1].Value z=k.Push[2].Value elseif w=='Hover'then v.
+BackgroundColor3=k.Hover[1].Value z=k.Hover[2].Value end if x then x:Cancel()end
+local A=w=='Push'x=i:Create(v,TweenInfo.new(A and 0.08 or 0.12,A and Enum.
+EasingStyle.Cubic or Enum.EasingStyle.Sine,Enum.EasingDirection.Out),{
+BackgroundTransparency=z})x:Play()end table.insert(t,y)u:
+GetPropertyChangedSignal'GuiState':Connect(function()local z=u.GuiState w=z==
+Enum.GuiState.Press and'Push'or(z==Enum.GuiState.Hover and'Hover'or'Idle')y(
+false)end)end,function()for u,v in t do v(true)end end k.Hover[1]:Connect(v)k.
+Hover[2]:Connect(v)k.Push[1]:Connect(v)k.Push[2]:Connect(v)u(l.IPlus,(l.Body:
+FindFirstChild'UpState'))u(l.IMinus,(l.Body:FindFirstChild'DownState'))l.Field=
+g(b)l.Field.Padding.PaddingBottom=UDim.new(0,2)l.Field.Padding.PaddingTop=UDim.
+new(0,2)l.Field.Padding.PaddingRight=UDim.new(0,2)l.Field.Body.Size=UDim2.
+fromOffset(0,23)l.Field.Field.Size=UDim2.fromOffset(0,0)l.Field.Corner.
+CornerRadius=UDim.new(0,6)l.Field.FieldPadding:Destroy()local w local x={Fielded
+=function(x)if x then l.Field.Body.Parent=j l.Body.Parent=l.Field.Body.
+__instance l.Body.LayoutOrder=1 else l.Field.Body.Parent=nil l.Body.Parent=j l.
+Body.LayoutOrder=0 end end,Value=function(x)if x<=c.Minimum then l.IMinus.
+ImageColor3=b.Theme.Text.Tertiary[1].Value l.IMinus.ImageTransparency=b.Theme.
+Text.Tertiary[2].Value l.IMinus.Interactable=false else l.IMinus.ImageColor3=b.
+Theme.Text.Primary[1].Value l.IMinus.ImageTransparency=b.Theme.Text.Primary[2].
+Value l.IMinus.Interactable=true end if x>=c.Maximum then l.IPlus.ImageColor3=b.
+Theme.Text.Tertiary[1].Value l.IPlus.ImageTransparency=b.Theme.Text.Tertiary[2].
+Value l.IPlus.Interactable=false else l.IPlus.ImageColor3=b.Theme.Text.Primary[1
+].Value l.IPlus.ImageTransparency=b.Theme.Text.Primary[2].Value l.IPlus.
+Interactable=true end if l.Field then l.Field.Field.Text=r(x,c.Step)end if c.
+ValueChanged then c.Value=x task.spawn(c.ValueChanged,w,x)end end}w=e.Wrap(c,x,l
+.Body)w.Type='Stepper'w.Theme=b.Theme w.Structures=l w.Increment=function()
+assert(c.Minimum)assert(c.Maximum)local y,z=math.max(q(w.Value),q(c.Step)),w.
+Value+c.Step local A=s(z,y)w.Value=math.clamp(A,c.Minimum,c.Maximum)end w.
+Decrement=function()assert(c.Minimum)assert(c.Maximum)local y,z=math.max(q(w.
+Value),q(c.Step)),w.Value-c.Step local A=s(z,y)w.Value=math.clamp(A,c.Minimum,c.
+Maximum)end local y,z=function(y)m=true local z=(y=='Up')and w.Increment or w.
+Decrement n[y]=task.spawn(function()if m then task.wait(o)end if not m then
+return end z()while m do task.wait(p)if m then z()end end end)end,function(y)m=
+false if n[y]then task.cancel(n[y])n[y]=nil end end l.IPlus.MouseButton1Down:
+Connect(function()w.Increment()y'Up'end)l.IPlus.MouseButton1Up:Connect(function(
+)z'Up'end)l.IPlus.MouseLeave:Connect(function()z'Up'end)l.IMinus.
+MouseButton1Down:Connect(function()w.Decrement()y'Down'end)l.IMinus.
+MouseButton1Up:Connect(function()z'Down'end)l.IMinus.MouseLeave:Connect(function
+()z'Down'end)l.Body.AncestryChanged:Connect(function(A,B)if not B then z'Up'z
+'Down'for C,D in pairs(n)do if typeof(D)=='RBXScriptConnection'then D:
+Disconnect()end end n={}end end)l.Field.Field.FocusLost:Connect(function(A)if A
+then assert(c.Minimum)assert(c.Maximum)local B=l.Field.Field.Text local C=
+tonumber(B)if C and c.Fielded then c.Value=math.clamp(C,c.Minimum,c.Maximum)if c
+.Value then x.Value(c.Value)end end else l.Field.Field.Text=tostring(c.Value)end
+end)e.Apply(c,w)return w end end function a.E()local c=a.cache.E if not c then c
+={c=b()}a.cache.E=c end return c.c end end do local b=function()a.b()return
+function(b,c)local d,e,f=a.d(),a.c(),a.e()local g,h,i,j,k,l=d.Create,f.
+TweenService,b.__container or b.__instance or b,b.Theme.Controls.
+RadioButtonGroup,{RadioButtons={}},{}local m=function()for m,n in pairs(l)do n(
+true)end end j.Hover[1]:Connect(m)j.Hover[2]:Connect(m)j.Push[1]:Connect(m)j.
+Push[2]:Connect(m)local n=function(n)local o=n:FindFirstChild'Hit'local p=o and
+o:FindFirstChild'Button'if p and p:IsA'ImageLabel'then return p end return nil
+end local o=function(o,p,q)k.RadioButtons[q]=(g'Frame'{Name='RadioButton',
+AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=Color3.fromRGB(255,255,255)
+,BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
+LayoutOrder=q,Parent=k.Body.__instance,g'ImageButton'{Name='Hit',AutoButtonColor
+=false,AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=Color3.fromRGB(255,
+255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),
+BorderSizePixel=0,Image='',Size=UDim2.fromOffset(0,0),g'UIListLayout'{Name=
 'UIListLayout',FillDirection=Enum.FillDirection.Horizontal,HorizontalAlignment=
 Enum.HorizontalAlignment.Right,Padding=UDim.new(0,6),SortOrder=Enum.SortOrder.
-LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.Center},f'ImageButton'{Name
-='Button',BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
+LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.Center},g'ImageLabel'{Name=
+'Button',BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
 BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Image=
 'rbxassetid://118333468121914',Size=UDim2.fromOffset(14,14),__dynamicKeys={
-ImageColor3=h.Background[1],ImageTransparency=h.Background[2]},__contextKeys={
-ImageColor3=function()return c.Value==l and b.Theme.Controls.Selection[1].Value
-or h.Background[1].Value end,ImageTransparency=function()return c.Value==l and b
-.Theme.Controls.Selection[2].Value or h.Background[2].Value end},f'ImageLabel'{
+ImageColor3=j.Background[1],ImageTransparency=j.Background[2]},__contextKeys={
+ImageColor3=function()return c.Value==q and b.Theme.Controls.Selection[1].Value
+or j.Background[1].Value end,ImageTransparency=function()return c.Value==q and b
+.Theme.Controls.Selection[2].Value or j.Background[2].Value end},g'ImageLabel'{
 Name='Overlay',BackgroundColor3=Color3.fromRGB(255,255,255),
 BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
 Image='rbxassetid://118333468121914',Size=UDim2.fromOffset(14,14),__dynamicKeys=
-{ImageColor3=h.Overlay[1],ImageTransparency=h.Overlay[2]},f'UIGradient'{Name=
+{ImageColor3=j.Overlay[1],ImageTransparency=j.Overlay[2]},g'UIGradient'{Name=
 'UIGradient',Rotation=90,Transparency=NumberSequence.new{NumberSequenceKeypoint.
-new(0,0),NumberSequenceKeypoint.new(1,1)}}},f'ImageLabel'{Name='Dot',AnchorPoint
-=Vector2.new(0.5,0.5),BackgroundColor3=Color3.fromRGB(255,255,255),
-BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
-Image='rbxassetid://118333468121914',Position=UDim2.fromScale(0.5,0.5),ScaleType
-=Enum.ScaleType.Fit,Size=UDim2.fromOffset(6,6),SliceCenter=Rect.new(7,7,7,7),
-__dynamicKeys={ImageColor3=h.Dot[1],ImageTransparency=h.Dot[2]},__contextKeys={
-ImageTransparency=function()return c.Value==l and h.Dot[2].Value or 1 end}},f
-'ImageLabel'{Name='Stroke',AnchorPoint=Vector2.new(0.5,0.5),BackgroundColor3=
-Color3.fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.
-fromRGB(0,0,0),BorderSizePixel=0,Image='rbxassetid://132968326823931',Position=
-UDim2.fromScale(0.5,0.5),Size=UDim2.fromScale(1,1),__dynamicKeys={ImageColor3=h.
-Stroke[1],ImageTransparency=h.Stroke[2]},__contextKeys={ImageTransparency=
-function()return c.Value==l and 1 or h.Stroke[2].Value end}},f'ImageLabel'{Name=
-'InnerShadow',AnchorPoint=Vector2.new(0.5,0.5),BackgroundColor3=Color3.fromRGB(
-255,255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),
-BorderSizePixel=0,Image='rbxassetid://95115717327743',Position=UDim2.fromScale(
-0.5,0.5),Size=UDim2.fromScale(1,1),__dynamicKeys={ImageColor3=h.InnerShadow[1],
-ImageTransparency=h.InnerShadow[2]},__contextKeys={ImageTransparency=function()
-return c.Value==l and 1 or h.InnerShadow[2].Value end}},f'ImageLabel'{Name=
-'DropShadow',AnchorPoint=Vector2.new(0.5,0.5),BackgroundColor3=Color3.fromRGB(
-255,255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),
-BorderSizePixel=0,Image='rbxassetid://110994967430153',Position=UDim2.new(0.5,0,
-0.5,1),ScaleType=Enum.ScaleType.Fit,Size=UDim2.fromOffset(20,20),__dynamicKeys={
-ImageColor3=b.Theme.Controls.Selection[1],ImageTransparency=b.Theme.Controls.
-Selection[2]},__contextKeys={ImageTransparency=function()return c.Value==l and
-0.76 or 1 end}}},f'TextLabel'{Name='Label',AutomaticSize=Enum.AutomaticSize.XY,
+new(0,0),NumberSequenceKeypoint.new(1,1)}}},g'Frame'{Name='State',
+BackgroundColor3=Color3.fromRGB(0,0,0),BackgroundTransparency=1,BorderSizePixel=
+0,Size=UDim2.fromScale(1,1),ZIndex=2,g'UICorner'{Name='UICorner',CornerRadius=
+UDim.new(1,0)}},g'ImageLabel'{Name='Dot',ZIndex=3,AnchorPoint=Vector2.new(0.5,
+0.5),BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
+BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Image=
+'rbxassetid://118333468121914',Position=UDim2.fromScale(0.5,0.5),ScaleType=Enum.
+ScaleType.Fit,Size=UDim2.fromOffset(6,6),SliceCenter=Rect.new(7,7,7,7),
+__dynamicKeys={ImageColor3=j.Dot[1],ImageTransparency=j.Dot[2]},__contextKeys={
+ImageTransparency=function()return c.Value==q and j.Dot[2].Value or 1 end}},g
+'ImageLabel'{Name='Stroke',ZIndex=3,AnchorPoint=Vector2.new(0.5,0.5),
 BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
-BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,FontFace=Font.new
-'rbxassetid://12187365364',LayoutOrder=1,RichText=true,Text=k,TextSize=15,
-TextTruncate=Enum.TextTruncate.AtEnd,Visible=not not k,__dynamicKeys={TextColor3
-=b.Theme.Text.Primary[1],TextTransparency=b.Theme.Text.Primary[2]}}})local m=(i.
-RadioButtons[l]:FindFirstChild'Button')if m and m:IsA'ImageButton'then m.
-MouseButton1Click:Connect(function()if j then j.Value=l end end)end end c=c or{}
-c.Options=c.Options or{}i.Body=(e.Apply(c,f'Frame'{Name='RadioButtons',
+BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Image=
+'rbxassetid://132968326823931',Position=UDim2.fromScale(0.5,0.5),Size=UDim2.
+fromScale(1,1),__dynamicKeys={ImageColor3=j.Stroke[1],ImageTransparency=j.Stroke
+[2]},__contextKeys={ImageTransparency=function()return c.Value==q and 1 or j.
+Stroke[2].Value end}},g'UICorner'{Name='UICorner',CornerRadius=UDim.new(1,0)},g
+'UIShadow'{Name='DropShadow',ZIndex=-1,__dynamicKeys={Color=j.Dropshadow.Color,
+Transparency=j.Dropshadow.Transparency,BlurRadius=j.Dropshadow.BlurRadius,Offset
+=j.Dropshadow.Offset,Spread=j.Dropshadow.Spread,Inset=j.Dropshadow.Inset},
+__contextKeys={Transparency=function()return c.Value==q and j.Dropshadow.
+Transparency.Value or 1 end}},g'UIShadow'{Name='OffShadow',ZIndex=-2,
+__dynamicKeys={Color=j.OffShadow.Color,Transparency=j.OffShadow.Transparency,
+BlurRadius=j.OffShadow.BlurRadius,Offset=j.OffShadow.Offset,Spread=j.OffShadow.
+Spread,Inset=j.OffShadow.Inset},__contextKeys={Transparency=function()return c.
+Value==q and 1 or j.OffShadow.Transparency.Value end}},g'UIShadow'{Name=
+'OffShadowInset',ZIndex=-1,__dynamicKeys={Color=j.OffShadowInset.Color,
+Transparency=j.OffShadowInset.Transparency,BlurRadius=j.OffShadowInset.
+BlurRadius,Offset=j.OffShadowInset.Offset,Spread=j.OffShadowInset.Spread,Inset=j
+.OffShadowInset.Inset},__contextKeys={Transparency=function()return c.Value==q
+and 1 or j.OffShadowInset.Transparency.Value end}}},g'TextLabel'{Name='Label',
 AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=Color3.fromRGB(255,255,255)
 ,BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
-Parent=g,f'UIListLayout'{Name='UIListLayout',FillDirection=Enum.FillDirection.
-Horizontal,HorizontalAlignment=Enum.HorizontalAlignment.Right,Padding=UDim.new(0
-,16),SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=Enum.
-VerticalAlignment.Center,Wraps=true}}))local k local l={Options=function(l)for m
-,n in ipairs(l)do if i.RadioButtons[m]then i.RadioButtons[m]:Destroy()end j(k,n,
-m)end end,Value=function(l)for m,n in ipairs(i.RadioButtons)do local o=m==l if n
-then local p=n:FindFirstChild'Button'p.ImageColor3=o and b.Theme.Controls.
-Selection[1].Value or h.Background[1].Value p.ImageTransparency=o and b.Theme.
-Controls.Selection[2].Value or h.Background[2].Value p:FindFirstChild'Dot'.
-ImageTransparency=o and h.Dot[2].Value or 1 p:FindFirstChild'Stroke'.
-ImageTransparency=o and 1 or h.Stroke[2].Value p:FindFirstChild'InnerShadow'.
-ImageTransparency=o and 1 or h.InnerShadow[2].Value p:FindFirstChild'DropShadow'
-.ImageTransparency=o and 0.76 or 1 end end if c.ValueChanged then c.Value=l task
-.spawn(c.ValueChanged,k,l)end end}k=e.Wrap(c,l,i.Body)k.Type='RadioButtonGroup'k
-.Theme=b.Theme k.Structures=i k.Option=function(m,n)local o=#i.RadioButtons+1 j(
-k,n,o)table.insert(c.Options or{},n)return i.RadioButtons[o]end e.Apply(c,k)
-return k end end function a.G()local c=a.cache.G if not c then c={c=b()}a.cache.
-G=c end return c.c end end do local b=function()local b=a.d()return function(c,d
+FontFace=Font.new'rbxassetid://12187365364',LayoutOrder=1,RichText=true,Text=p,
+TextSize=15,TextTruncate=Enum.TextTruncate.AtEnd,Visible=not not p,__dynamicKeys
+={TextColor3=b.Theme.Text.Primary[1],TextTransparency=b.Theme.Text.Primary[2]}}}
+})local r,s=(k.RadioButtons[q]:FindFirstChild'Hit'),n(k.RadioButtons[q])local t,
+u,v=s and s:FindFirstChild'State','Idle'local w=function(w)if not t or not t.
+Parent then return end if w and u=='Idle'then return end local x=1 if u=='Push'
+then t.BackgroundColor3=j.Push[1].Value x=j.Push[2].Value elseif u=='Hover'then
+t.BackgroundColor3=j.Hover[1].Value x=j.Hover[2].Value end if v then v:Cancel()
+end local y=u=='Push'v=h:Create(t,TweenInfo.new(y and 0.08 or 0.12,y and Enum.
+EasingStyle.Cubic or Enum.EasingStyle.Sine,Enum.EasingDirection.Out),{
+BackgroundTransparency=x})v:Play()end l[q]=w if s then local x,y=c.Value==q,s:
+FindFirstChild'Stroke'if y then y.ImageTransparency=x and 1 or j.Stroke[2].Value
+end local z=s:FindFirstChild'DropShadow'if z then z.Transparency=x and j.
+Dropshadow.Transparency.Value or 1 end local A=s:FindFirstChild'OffShadow'if A
+then A.Transparency=x and 1 or j.OffShadow.Transparency.Value end local B=s:
+FindFirstChild'OffShadowInset'if B then B.Transparency=x and 1 or j.
+OffShadowInset.Transparency.Value end end if r and r:IsA'ImageButton'then r:
+GetPropertyChangedSignal'GuiState':Connect(function()local x=r.GuiState u=x==
+Enum.GuiState.Press and'Push'or(x==Enum.GuiState.Hover and'Hover'or'Idle')w(
+false)end)r.MouseButton1Click:Connect(function()if o then o.Value=q end end)end
+end c=c or{}c.Options=c.Options or{}k.Body=(e.Apply(c,g'Frame'{Name=
+'RadioButtons',AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=Color3.
+fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0)
+,BorderSizePixel=0,Parent=i,g'UIListLayout'{Name='UIListLayout',FillDirection=
+Enum.FillDirection.Horizontal,HorizontalAlignment=Enum.HorizontalAlignment.Right
+,Padding=UDim.new(0,16),SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=
+Enum.VerticalAlignment.Center,Wraps=true}}))local p local q={Options=function(q)
+for r,s in ipairs(q)do if k.RadioButtons[r]then k.RadioButtons[r]:Destroy()end
+o(p,s,r)end end,Value=function(q)for r,s in ipairs(k.RadioButtons)do local t=r==
+q if s then local u=n(s)if not u then continue end u.ImageColor3=t and b.Theme.
+Controls.Selection[1].Value or j.Background[1].Value u.ImageTransparency=t and b
+.Theme.Controls.Selection[2].Value or j.Background[2].Value u:FindFirstChild
+'Dot'.ImageTransparency=t and j.Dot[2].Value or 1 u:FindFirstChild'Stroke'.
+ImageTransparency=t and 1 or j.Stroke[2].Value local v=u:FindFirstChild
+'DropShadow'if v then v.Transparency=t and j.Dropshadow.Transparency.Value or 1
+v.Color=j.Dropshadow.Color.Value end local w=u:FindFirstChild'OffShadow'if w
+then w.Transparency=t and 1 or j.OffShadow.Transparency.Value w.Color=j.
+OffShadow.Color.Value end local x=u:FindFirstChild'OffShadowInset'if x then x.
+Transparency=t and 1 or j.OffShadowInset.Transparency.Value x.Color=j.
+OffShadowInset.Color.Value end end end if c.ValueChanged then c.Value=q task.
+spawn(c.ValueChanged,p,q)end end}p=e.Wrap(c,q,k.Body)p.Type='RadioButtonGroup'p.
+Theme=b.Theme p.Structures=k p.Option=function(r,s)local t=#k.RadioButtons+1 o(p
+,s,t)table.insert(c.Options or{},s)return k.RadioButtons[t]end e.Apply(c,p)
+return p end end function a.F()local c=a.cache.F if not c then c={c=b()}a.cache.
+F=c end return c.c end end do local b=function()local b=a.d()return function(c,d
 )local e=b.Create d=d or{}local f,g=c.Theme.Controls.MenuButton,{}g.Container=(e
 'ScreenGui'{Name='Container',IgnoreGuiInset=true,ResetOnSpawn=false,ScreenInsets
 =Enum.ScreenInsets.None,ZIndexBehavior=Enum.ZIndexBehavior.Sibling,DisplayOrder=
-201,OnTopOfCoreBlur=true,e'CanvasGroup'{Name='MenuBody',BorderColor3=Color3.
-fromRGB(0,0,0),BorderSizePixel=0,BackgroundTransparency=1,GroupTransparency=1,
+201,OnTopOfCoreBlur=true,e'Frame'{Name='MenuBody',Active=false,
+BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
 Size=UDim2.fromScale(1,1),e'ScrollingFrame'{Name=d.Name or'DropdownMenu',
 AutomaticSize=Enum.AutomaticSize.XY,BorderColor3=Color3.fromRGB(0,0,0),
 BorderSizePixel=0,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(
@@ -7169,586 +7130,869 @@ BorderSizePixel=0,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(
 ScrollBarThickness=3,__dynamicKeys={BackgroundColor3=f.MenuBackground[1],
 BackgroundTransparency=f.MenuBackground[2],ScrollBarImageColor3=c.Theme.Controls
 .ScrollBar[1],ScrollBarImageTransparency=c.Theme.Controls.ScrollBar[2]},e
-'UICorner'{Name='UICorner',CornerRadius=UDim.new(0,6)},e'UIStroke'{Name=
-'UIStroke',ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Transparency=0.9},e
-'UIPadding'{Name='UIPadding',PaddingBottom=UDim.new(0,5),PaddingLeft=UDim.new(0,
-5),PaddingRight=UDim.new(0,5),PaddingTop=UDim.new(0,5)},e'UIListLayout'{Name=
-'UIListLayout',SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(0,1)}}}})g.
-Body=(g.Container:FindFirstChild'MenuBody')g.Menu=(g.Body:FindFirstChild(d.Name
-or'DropdownMenu'))function g.Item(h,i,j)local k k=(e'TextButton'{Name='Item',
-Size=UDim2.fromScale(1,0),AutoButtonColor=false,AutomaticSize=Enum.AutomaticSize
-.XY,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,BackgroundTransparency=
-1,Selectable=false,Text='',LayoutOrder=i,Parent=g.Menu,__dynamicKeys={
-BackgroundColor3=c.Theme.Controls.SelectionFocused[1]},__contextKeys={
-BackgroundTransparency=function()if not k then return end return k.GuiState==
-Enum.GuiState.Hover and c.Theme.Controls.SelectionFocused[2].Value or 1 end},e
-'UIPadding'{Name='UIPadding',PaddingBottom=UDim.new(0,3),PaddingLeft=UDim.new(0,
-7),PaddingRight=UDim.new(0,12),PaddingTop=UDim.new(0,3)},e'UIListLayout'{Name=
-'UIListLayout',FillDirection=Enum.FillDirection.Horizontal,Padding=UDim.new(0,2)
-,SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.
-Center},e'TextLabel'{Name='Label',AutomaticSize=Enum.AutomaticSize.XY,
-BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
-BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,FontFace=Font.new
-'rbxassetid://12187365364',LayoutOrder=1,RichText=true,Text=h or'',TextColor3=
-Color3.fromRGB(0,0,0),TextSize=15,TextTransparency=0.15,TextTruncate=Enum.
-TextTruncate.AtEnd,__dynamicKeys={TextColor3=c.Theme.Text.Primary[1],
-TextTransparency=c.Theme.Text.Primary[2]}},e'UICorner'{Name='UICorner',
-CornerRadius=UDim.new(0,5)}})if j then e'ImageLabel'{Name='Checkmark',
-BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
-BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Image=
-'rbxassetid://127464789357538',ImageColor3=Color3.fromRGB(0,0,0),
-ImageTransparency=1,Size=UDim2.fromOffset(16,16),Visible=false,Parent=k.
-__instance,__dynamicKeys={ImageColor3=c.Theme.Text.Primary[1],ImageTransparency=
-c.Theme.Text.Primary[2]}}e'Frame'{Name='CheckmarkRepl',BackgroundColor3=Color3.
-fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0)
-,BorderSizePixel=0,Size=UDim2.fromOffset(16,16),Visible=true,Parent=k.__instance
-}end return k.__instance end return g end end function a.H()local c=a.cache.H if
-not c then c={c=b()}a.cache.H=c end return c.c end end do local b=function()
-local b,c,d,e,f,g,h=a.H(),a.e(),a.a(),6,-1,6,{}h.__index=h local i,j,k,l,m,n,o,p
-=c.UserInputService,c.TweenService,c.Workspace,c.GuiService,function(i)if
-typeof(i)=='table'then local j,k=pcall(function()return i.__instance end)if j
-and typeof(k)=='Instance'then return k end end return i end,function(i,j,k)if
-not i then return false end local l,m=i.AbsolutePosition,i.AbsoluteSize return j
->=l.X and j<=l.X+m.X and k>=l.Y and k<=l.Y+m.Y end,function(i)if typeof(i)==
-'table'then return i[1]end if typeof(i)=='number'then return i end return nil
-end,function(i,j)if typeof(i)~='table'then return nil end return i[j]end local q
-=function(q)local r=m(q)if typeof(r)~='Instance'then return false end if r.
-Parent then return true end return typeof(d.ProtectUI(r))=='Instance'end
-function h.new(r,s,t)t=t or{}local u=b(r,{Name=t.Name})s.MenuContainer=u.
-Container.__instance s.MenuBody=u.Body s.Menu=u.Menu s.Options=s.Options or{}
-local v=setmetatable({Context=r,Structures=s,MenuStructures=u,Object=nil,Anchor=
-t.Anchor,AnchorMode=t.AnchorMode or'BelowButton',Gap=t.Gap or g,MaxHeight=t.
-MaxHeight,ShowsCheckmarks=t.ShowsCheckmarks==true,AutoScroll=t.AutoScroll~=false
-,OnSelected=t.OnSelected,SelectedValue=nil,Tween=nil,TweenToken=0,Bound=false},h
-)return v end function h:SetObject(r)self.Object=r self:Bind()end function h:
-SetAnchor(r)self.Anchor=r self:AnchorMenu()end function h:SetAnchorMode(r)self.
-AnchorMode=r self:AnchorMenu()end function h:SetValue(r)self.SelectedValue=r
-self:AnchorMenu()end function h:GetAnchorElement()local r=self.Anchor local s=m(
-r)if typeof(s)=='Instance'then return s end local t=p(r,'Object')or p(r,
-'Element')or p(r,'Label')or self.Structures.CurrentTab or self.Structures.Body
-return m(t)end function h:GetAnchorOption()return p(self.Anchor,'Option')or o(
-self.SelectedValue)or 1 end function h:GetAnchorOffsets()local r=self.Anchor
-local s,t,u=p(r,'Offset'),p(r,'XOffset')or 0,p(r,'YOffset')or 0 if typeof(s)==
-'Vector2'then t+=s.X u+=s.Y end return t,u end function h:GetOptionLabel(r)local
-s=self.Structures.Options[r]if not s then return nil end return(s:FindFirstChild
-'Label')end function h:ScrollToAnchorOption()local r=self.Structures.Menu if not
-r then return end local s,t,u=self.Structures.Options[self:GetAnchorOption()],r.
-AbsoluteCanvasSize.Y,r.AbsoluteSize.Y local v=math.max(0,t-u)if not s or v<=0
-then r.CanvasPosition=Vector2.new(r.CanvasPosition.X,0)return end local w,x=s.
+'UICorner'{Name='UICorner',CornerRadius=UDim.new(0,6)},e'UIShadow'{Name=
+'Dropshadow',ZIndex=-1,__dynamicKeys={Color=f.Dropshadow.Color,Transparency=f.
+Dropshadow.Transparency,BlurRadius=f.Dropshadow.BlurRadius,Offset=f.Dropshadow.
+Offset,Spread=f.Dropshadow.Spread}},e'UIStroke'{Name='UIStroke',ApplyStrokeMode=
+Enum.ApplyStrokeMode.Border,Transparency=0.9},e'UIPadding'{Name='UIPadding',
+PaddingBottom=UDim.new(0,5),PaddingLeft=UDim.new(0,5),PaddingRight=UDim.new(0,5)
+,PaddingTop=UDim.new(0,5)},e'UIListLayout'{Name='UIListLayout',SortOrder=Enum.
+SortOrder.LayoutOrder,Padding=UDim.new(0,1)}}}})g.Body=(g.Container:
+FindFirstChild'MenuBody')g.Menu=(g.Body:FindFirstChild(d.Name or'DropdownMenu'))
+function g.Item(h,i,j)local k k=(e'TextButton'{Name='Item',Size=UDim2.fromScale(
+1,0),AutoButtonColor=false,AutomaticSize=Enum.AutomaticSize.XY,BorderColor3=
+Color3.fromRGB(0,0,0),BorderSizePixel=0,BackgroundTransparency=1,Selectable=
+false,Text='',LayoutOrder=i,Parent=g.Menu,__dynamicKeys={BackgroundColor3=c.
+Theme.Controls.SelectionFocused[1]},e'UIPadding'{Name='UIPadding',PaddingBottom=
+UDim.new(0,3),PaddingLeft=UDim.new(0,7),PaddingRight=UDim.new(0,12),PaddingTop=
+UDim.new(0,3)},e'UIListLayout'{Name='UIListLayout',FillDirection=Enum.
+FillDirection.Horizontal,Padding=UDim.new(0,2),SortOrder=Enum.SortOrder.
+LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.Center},e'TextLabel'{Name=
+'Label',AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=Color3.fromRGB(255,
+255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),
+BorderSizePixel=0,FontFace=Font.new'rbxassetid://12187365364',LayoutOrder=1,
+RichText=true,Text=h or'',TextColor3=Color3.fromRGB(0,0,0),TextSize=15,
+TextTransparency=0.15,TextTruncate=Enum.TextTruncate.AtEnd,__dynamicKeys={
+TextColor3=c.Theme.Text.Primary[1],TextTransparency=c.Theme.Text.Primary[2]},
+__contextKeys={TextColor3=function()if k and k:GetAttribute'CascadeHighlighted'
+then return c.Theme.Controls.SelectionFocusedAccent[1].Value end return c.Theme.
+Text.Primary[1].Value end}},e'UICorner'{Name='UICorner',CornerRadius=UDim.new(0,
+5)}})if j then e'ImageLabel'{Name='Checkmark',BackgroundColor3=Color3.fromRGB(
+255,255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),
+BorderSizePixel=0,Image='rbxassetid://127464789357538',ImageColor3=Color3.
+fromRGB(0,0,0),ImageTransparency=1,Size=UDim2.fromOffset(16,16),Visible=false,
+Parent=k.__instance,__dynamicKeys={ImageColor3=c.Theme.Text.Primary[1],
+ImageTransparency=c.Theme.Text.Primary[2]},__contextKeys={ImageColor3=function()
+if k and k:GetAttribute'CascadeHighlighted'then return c.Theme.Controls.
+SelectionFocusedAccent[1].Value end return c.Theme.Text.Primary[1].Value end}}e
+'Frame'{Name='CheckmarkRepl',BackgroundColor3=Color3.fromRGB(255,255,255),
+BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
+Size=UDim2.fromOffset(16,16),Visible=true,Parent=k.__instance}end return k.
+__instance end return g end end function a.G()local c=a.cache.G if not c then c=
+{c=b()}a.cache.G=c end return c.c end end do local b=function()local b,c,d,e,f,g
+,h=a.G(),a.e(),a.a(),6,-1,6,{}h.__index=h local i,j,k,l,m,n,o,p=c.
+UserInputService,c.TweenService,c.Workspace,c.GuiService,function(i)if typeof(i)
+=='table'then local j,k=pcall(function()return i.__instance end)if j and typeof(
+k)=='Instance'then return k end end return i end,function(i,j,k)if not i then
+return false end local l,m=i.AbsolutePosition,i.AbsoluteSize return j>=l.X and j
+<=l.X+m.X and k>=l.Y and k<=l.Y+m.Y end,function(i)if typeof(i)=='table'then
+return i[1]end if typeof(i)=='number'then return i end return nil end,function(i
+,j)if typeof(i)~='table'then return nil end return i[j]end local q=function(q)
+local r=m(q)if typeof(r)~='Instance'then return false end if r.Parent then
+return true end return typeof(d.ProtectUI(r))=='Instance'end function h.new(r,s,
+t)t=t or{}local u=b(r,{Name=t.Name})s.MenuContainer=u.Container.__instance s.
+MenuBody=u.Body s.Menu=u.Menu s.Options=s.Options or{}local v=setmetatable({
+Context=r,Structures=s,MenuStructures=u,Object=nil,Anchor=t.Anchor,AnchorMode=t.
+AnchorMode or'BelowButton',Gap=t.Gap or g,MaxHeight=t.MaxHeight,ShowsCheckmarks=
+t.ShowsCheckmarks==true,AutoScroll=t.AutoScroll~=false,ToggleOnBodyClick=t.
+ToggleOnBodyClick~=false,OnSelected=t.OnSelected,SelectedValue=nil,Tween=nil,
+TweenToken=0,Bound=false},h)return v end function h:SetObject(r)self.Object=r
+self:Bind()end function h:SetAnchor(r)self.Anchor=r self:AnchorMenu()end
+function h:SetAnchorMode(r)self.AnchorMode=r self:AnchorMenu()end function h:
+SetValue(r)self.SelectedValue=r self:AnchorMenu()end function h:GetAnchorElement
+()local r=self.Anchor local s=m(r)if typeof(s)=='Instance'then return s end
+local t=p(r,'Object')or p(r,'Element')or p(r,'Label')or self.Structures.
+CurrentTab or self.Structures.Body return m(t)end function h:GetAnchorOption()
+return p(self.Anchor,'Option')or o(self.SelectedValue)or 1 end function h:
+GetAnchorOffsets()local r=self.Anchor local s,t,u=p(r,'Offset'),p(r,'XOffset')or
+0,p(r,'YOffset')or 0 if typeof(s)=='Vector2'then t+=s.X u+=s.Y end return t,u
+end function h:GetOptionLabel(r)local s=self.Structures.Options[r]if not s then
+return nil end return(s:FindFirstChild'Label')end function h:
+ScrollToAnchorOption()local r=self.Structures.Menu if not r then return end
+local s,t,u=self.Structures.Options[self:GetAnchorOption()],r.AbsoluteCanvasSize
+.Y,r.AbsoluteSize.Y local v=math.max(0,t-u)if not s or v<=0 then r.
+CanvasPosition=Vector2.new(r.CanvasPosition.X,0)return end local w,x=s.
 AbsolutePosition.Y-r.AbsolutePosition.Y+r.CanvasPosition.Y,s.AbsoluteSize.Y
 local y=w-((u-x)/2)r.CanvasPosition=Vector2.new(r.CanvasPosition.X,math.clamp(y,
-0,v))end function h:Resize()local r=self.Structures.Menu if not r then return
-end r.AutomaticSize=Enum.AutomaticSize.XY if not self.MaxHeight then return end
-task.defer(function()if not r then return end local s=r.AbsoluteSize.Y if s>=
-self.MaxHeight then r.AutomaticSize=Enum.AutomaticSize.X r.Size=UDim2.
-fromOffset(0,self.MaxHeight)else r.Size=UDim2.fromOffset(0,s)r.AutomaticSize=
-Enum.AutomaticSize.X end self:AnchorMenu()end)end function h:AnchorMenu()local r
-,s=m(self.Structures.Body),self.Structures.Menu local t=s and s.Parent if not s
-or not r or not t then return end local u=k.CurrentCamera if not u then return
-end if self.AutoScroll then self:ScrollToAnchorOption()end local v,w,x,y,z,A=r.
-AbsolutePosition,r.AbsoluteSize,s.AbsolutePosition,t.AbsolutePosition,s.
-AbsoluteSize,u.ViewportSize local B,C,D,E=v.X+w.X-z.X+f,v.Y+w.Y+self.Gap,self:
-GetAnchorOffsets()if self.AnchorMode=='SelectedLabel'then local F,G=self:
-GetAnchorElement(),self:GetOptionLabel(self:GetAnchorOption())if F and G then
-local H=G.AbsolutePosition-x B=F.AbsolutePosition.X-H.X C=F.AbsolutePosition.Y-H
-.Y elseif F then B=F.AbsolutePosition.X+f C=F.AbsolutePosition.Y end end B+=D C
-+=E local F,G=math.max(e,A.X-e-z.X),math.max(e,A.Y-e-z.Y)B=math.clamp(B,e,F)C=
-math.clamp(C,e,G)s.Position=UDim2.fromOffset(B-y.X,C-y.Y)end function h:
-SetExpanded(r)local s,t,u=r==true,m(self.Structures.Body),m(self.Structures.
-MenuContainer)self.TweenToken+=1 local v=self.TweenToken if self.Tween then self
-.Tween:Cancel()self.Tween=nil end if s and t then self.Structures.MenuBody.
-GroupTransparency=1 if not q(self.Structures.MenuContainer)then return end
-elseif not s and u and not u.Parent then self.Structures.MenuBody.
-GroupTransparency=1 return end self:Resize()self:AnchorMenu()task.defer(function
-()self:AnchorMenu()end)local w,x={GroupTransparency=s and 0 or 1},TweenInfo.new(
-s and 0 or 0.4,Enum.EasingStyle.Exponential)local y=j:Create(self.Structures.
-MenuBody,x,w)self.Tween=y y:Play()y.Completed:Connect(function(z)if v~=self.
-TweenToken then return end if self.Tween==y then self.Tween=nil end if z~=Enum.
-PlaybackState.Completed then return end if not s and self.Object and self.Object
-.Expanded==false then self.Structures.MenuContainer.Parent=nil end end)end
+0,v))end function h:MeasureHeight()local r=self.Structures.Menu if not r then
+return nil end local s,t=r:FindFirstChildOfClass'UIListLayout',r:
+FindFirstChildOfClass'UIPadding'local u,v=(s and{(s.AbsoluteContentSize.Y)}or{0}
+)[1],0 for w,x in ipairs(r:GetChildren())do if x:IsA'GuiObject'and x.Visible
+then v+=1 end end if v>0 and u<=0 then return nil end local w=0 if t then w=t.
+PaddingTop.Offset+t.PaddingBottom.Offset end local x=u+w if self.MaxHeight and x
+>self.MaxHeight then x=self.MaxHeight end return x end function h:
+ApplyMeasuredHeight()local r,s=self.Structures.Menu,self:MeasureHeight()if not r
+or not s then return end if self.AppliedHeight==s and r.AutomaticSize==Enum.
+AutomaticSize.X and r.Size.Y.Offset==s then self:AnchorMenu()return end self.
+AppliedHeight=s r.AutomaticSize=Enum.AutomaticSize.X r.Size=UDim2.fromOffset(0,s
+)self:AnchorMenu()end function h:Resize()local r=self.Structures.Menu if not r
+then return end self.ResizeToken=(self.ResizeToken or 0)+1 local s=self.
+ResizeToken if not self.ContentSizeConnection then local t=r:
+FindFirstChildOfClass'UIListLayout'if t then self.ContentSizeConnection=t:
+GetPropertyChangedSignal'AbsoluteContentSize':Connect(function()self:
+ApplyMeasuredHeight()end)end end local function t(u)if s~=self.ResizeToken or r.
+Parent==nil then return end if self:MeasureHeight()==nil and u<3 then task.
+defer(function()t(u+1)end)return end self:ApplyMeasuredHeight()end task.defer(
+function()t(1)end)end function h:AnchorMenu()local r,s=m(self.Structures.Body),
+self.Structures.Menu local t=s and s.Parent if not s or not r or not t then
+return end local u=k.CurrentCamera if not u then return end if self.AutoScroll
+then self:ScrollToAnchorOption()end local v,w,x,y,z,A=r.AbsolutePosition,r.
+AbsoluteSize,s.AbsolutePosition,t.AbsolutePosition,s.AbsoluteSize,u.ViewportSize
+local B,C,D,E=v.X+w.X-z.X+f,v.Y+w.Y+self.Gap,self:GetAnchorOffsets()if self.
+AnchorMode=='SelectedLabel'then local F,G=self:GetAnchorElement(),self:
+GetOptionLabel(self:GetAnchorOption())if F and G then local H=G.AbsolutePosition
+-x B=F.AbsolutePosition.X-H.X C=F.AbsolutePosition.Y-H.Y elseif F then B=F.
+AbsolutePosition.X+f C=F.AbsolutePosition.Y end end B+=D C+=E local F,G=math.
+max(e,A.X-e-z.X),math.max(e,A.Y-e-z.Y)B=math.clamp(B,e,F)C=math.clamp(C,e,G)s.
+Position=UDim2.fromOffset(B-y.X,C-y.Y)end function h:MixTransparency(r)local s=
+self.FadeAlpha or 0 return r+(1-r)*s end function h:ApplyFade(r)self.FadeAlpha=r
+local s,t=self.Structures.Menu,self.Context and self.Context.Theme if not s or
+not t then return end s.BackgroundTransparency=self:MixTransparency(t.Controls.
+MenuButton.MenuBackground[2].Value)s.ScrollBarImageTransparency=self:
+MixTransparency(t.Controls.ScrollBar[2].Value)local u=s:FindFirstChildOfClass
+'UIStroke'if u then u.Transparency=self:MixTransparency(0.9)end local v=s:
+FindFirstChild'Dropshadow'if v and v:IsA'UIShadow'then v.Transparency=self:
+MixTransparency(t.Controls.MenuButton.Dropshadow.Transparency.Value)end local w,
+x,y=t.Controls.SelectionFocused,t.Controls.SelectionFocusedAccent,t.Text.Primary
+for z,A in pairs(self.Structures.Options)do if typeof(A)~='Instance'then
+continue end local B=A==self.Structures.Options[self.HighlightedIndex]local C=(B
+and{x}or{y})[1]A:SetAttribute('CascadeHighlighted',B)A.BackgroundColor3=w[1].
+Value A.BackgroundTransparency=(B and{(self:MixTransparency(w[2].Value))}or{(
+self:MixTransparency(1))})[1]local D=A:FindFirstChild'Label'if D and D:IsA
+'TextLabel'then D.TextColor3=C[1].Value D.TextTransparency=self:MixTransparency(
+C[2].Value)end local E=A:FindFirstChild'Checkmark'if E and E:IsA'ImageLabel'then
+E.ImageColor3=C[1].Value E.ImageTransparency=self:MixTransparency(C[2].Value)end
+end end function h:TweenFade(r,s,t)self.FadeToken=(self.FadeToken or 0)+1 local
+u=self.FadeToken if self.FadeTween then self.FadeTween:Cancel()self.FadeTween=
+nil end if not self.FadeDriver then self.FadeDriver=Instance.new'NumberValue'
+self.FadeDriver.Name='FadeDriver'self.FadeDriver.Value=self.FadeAlpha or 1 self.
+FadeDriver.Parent=m(self.Structures.MenuContainer)self.FadeDriver:
+GetPropertyChangedSignal'Value':Connect(function()self:ApplyFade(self.FadeDriver
+.Value)end)end local v=function()if u~=self.FadeToken then return end if t then
+t()end end if s<=0 then self.FadeDriver.Value=r self:ApplyFade(r)v()return end
+local w=j:Create(self.FadeDriver,TweenInfo.new(s,Enum.EasingStyle.Exponential,
+Enum.EasingDirection.Out),{Value=r})self.FadeTween=w w.Completed:Connect(
+function(x)if u~=self.FadeToken then return end if self.FadeTween==w then self.
+FadeTween=nil end if x~=Enum.PlaybackState.Completed then return end v()end)w:
+Play()end function h:SetHighlightedIndex(r,s)self.HighlightedIndex=r self:
+ApplyFade(self.FadeAlpha or 0)if not s or not r then return end task.defer(
+function()self:ScrollToIndex(r)end)end function h:GetHighlightedIndex()return
+self.HighlightedIndex end function h:ScrollToIndex(r)local s,t=self.Structures.
+Menu,self.Structures.Options[r]if not s or not t or t.Visible==false then return
+end local u=t.AbsolutePosition.Y-s.AbsolutePosition.Y+s.CanvasPosition.Y local v
+,w=u+t.AbsoluteSize.Y,s.CanvasPosition.Y+s.AbsoluteSize.Y if u<s.CanvasPosition.
+Y then s.CanvasPosition=Vector2.new(s.CanvasPosition.X,math.max(0,u))elseif v>w
+then s.CanvasPosition=Vector2.new(s.CanvasPosition.X,math.max(0,v-s.AbsoluteSize
+.Y))end end function h:MoveHighlight(r)local s={}for t,u in pairs(self.
+Structures.Options)do if typeof(t)=='number'and typeof(u)=='Instance'and u.
+Visible~=false then table.insert(s,t)end end table.sort(s)if#s==0 then self:
+SetHighlightedIndex(nil)return end local t=0 for u,v in ipairs(s)do if v==self.
+HighlightedIndex then t=u break end end local u if t==0 then u=r>0 and 1 or#s
+else u=math.clamp(t+r,1,#s)end self:SetHighlightedIndex(s[u],true)end function h
+:SetExpanded(r)local s,t,u=r==true,m(self.Structures.Body),m(self.Structures.
+MenuContainer)local v=u and u.Parent~=nil and(self.FadeAlpha or 1)<=0 if s and t
+then if not q(self.Structures.MenuContainer)then return end elseif not s and u
+and not u.Parent then self:ApplyFade(1)return end self:Resize()self:AnchorMenu()
+task.defer(function()self:AnchorMenu()end)if s then if not v then local w=o(self
+.SelectedValue)local x=w and self.Structures.Options[w]if x and x.Visible~=false
+then self:SetHighlightedIndex(w)else self:SetHighlightedIndex(nil)end end self:
+TweenFade(0,0)else self:TweenFade(1,0.4,function()if self.Object and self.Object
+.Expanded==false then self.Structures.MenuContainer.Parent=nil end end)end end
 function h:SetSelectedMap(r)if not self.ShowsCheckmarks then return end for s,t
 in ipairs(self.Structures.Options)do if not t then continue end local u,v,w=t:
 FindFirstChild'Checkmark',t:FindFirstChild'CheckmarkRepl',r[s]==true if u then u
-.Visible=w end if v then v.Visible=not w end end end function h:ResetItemColors(
-r)local s,t=r:FindFirstChild'Label',r:FindFirstChild'Checkmark'r.
-BackgroundTransparency=1 if s then s.TextColor3=self.Context.Theme.Text.Primary[
-1].Value s.TextTransparency=self.Context.Theme.Text.Primary[2].Value end if t
-then t.ImageColor3=self.Context.Theme.Text.Primary[1].Value t.ImageTransparency=
-self.Context.Theme.Text.Primary[2].Value end end function h:HighlightItem(r)
-local s,t=r:FindFirstChild'Label',r:FindFirstChild'Checkmark'r.
-BackgroundTransparency=self.Context.Theme.Controls.SelectionFocused[2].Value if
-s then s.TextColor3=self.Context.Theme.Controls.SelectionFocusedAccent[1].Value
-s.TextTransparency=self.Context.Theme.Controls.SelectionFocusedAccent[2].Value
-end if t then t.ImageColor3=self.Context.Theme.Controls.SelectionFocusedAccent[1
-].Value t.ImageTransparency=self.Context.Theme.Controls.SelectionFocusedAccent[2
-].Value end end function h:AddOption(r,s)local t=self.MenuStructures.Item(r,s,
-self.ShowsCheckmarks)self.Structures.Options[s]=t t:GetPropertyChangedSignal
-'GuiState':Connect(function()if not self.Object or not self.Object.Expanded then
-return end if t.GuiState==Enum.GuiState.Hover then self:HighlightItem(t)else
-self:ResetItemColors(t)end end)t.MouseButton1Click:Connect(function()if self.
-OnSelected and self.Object then self.OnSelected(self.Object,s)end end)self:
-Resize()task.defer(function()self:AnchorMenu()end)return t end function h:
-ClearOptions()for r,s in ipairs(self.Structures.Options)do s:Destroy()end table.
-clear(self.Structures.Options)self:Resize()end function h:RemoveOption(r)if r
-and self.Structures.Options[r]then self.Structures.Options[r]:Destroy()self.
-Structures.Options[r]=nil end self:Resize()end function h:Bind()if self.Bound
-then return end self.Bound=true self.Structures.Body:GetPropertyChangedSignal
-'AbsolutePosition':Connect(function()self:AnchorMenu()end)self.Structures.Body:
-GetPropertyChangedSignal'AbsoluteSize':Connect(function()self:AnchorMenu()end)
-self.Structures.Menu:GetPropertyChangedSignal'AbsoluteSize':Connect(function()
-self:AnchorMenu()end)i.InputBegan:Connect(function(r)if not self.Object or not
-self.Object.Expanded or(r.UserInputType~=Enum.UserInputType.MouseButton1 and r.
-UserInputType~=Enum.UserInputType.Touch)then return end local s,t=i:
-GetMouseLocation(),l:GetGuiInset()local u,v=s.Y-t.Y,m(self.Structures.Body)local
-w=n(v,s.X,u)or n(v,s.X,s.Y)if not n(self.Structures.Menu,s.X,u)and not w then
-self.Object.Expanded=false end end)self.Structures.Body.MouseButton1Click:
-Connect(function()if self.Object then self.Object.Expanded=not self.Object.
-Expanded end end)end return h end function a.I()local c=a.cache.I if not c then
-c={c=b()}a.cache.I=c end return c.c end end do local b=function()a.b()return
-function(b,c)local d,e,f=a.d(),a.c(),a.I()local g,h,i,j,k=d.Create,30,b.
-__container or b.__instance or b,b.Theme.Controls.MenuButton,{Options={}}local l
-,m=function(l)if#l>h then return string.sub(l,1,h)..'...'end return l end,
-function(l)local m={}if typeof(l)=='table'then for n,o in ipairs(l)do m[o]=true
-end elseif l then m[l]=true end return m end local n=function(n)local o,p={},m(n
-)for q,r in ipairs(k.Options)do local s=r and r:FindFirstChild'Label'if p[q]and
-s then table.insert(o,s.Text)end end return o end c=c or{}c.Maximum=c.Maximum or
-1 c.Expanded=c.Expanded or false c.Options=c.Options or{}k.Body=(e.Apply(c,g
-'TextButton'{Name='PopUpButton',AutomaticSize=Enum.AutomaticSize.XY,
-BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
-BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Selectable=false,Text='',
-Parent=i,g'UIPadding'{Name='UIPadding',PaddingBottom=UDim.new(0,3),PaddingLeft=
-UDim.new(0,3),PaddingRight=UDim.new(0,3),PaddingTop=UDim.new(0,3)},g
-'UIListLayout'{Name='UIListLayout',FillDirection=Enum.FillDirection.Horizontal,
-Padding=UDim.new(0,7),SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=
-Enum.VerticalAlignment.Center},g'Frame'{Name='PopUpIndicator',BorderColor3=
-Color3.fromRGB(0,0,0),BorderSizePixel=0,LayoutOrder=1,Selectable=true,Size=UDim2
-.fromOffset(16,16),__dynamicKeys={BackgroundColor3=j.IndicatorBackground[1],
-BackgroundTransparency=j.IndicatorBackground[2]},g'UICorner'{Name='UICorner',
-CornerRadius=UDim.new(0,4)},g'ImageLabel'{Name='Indicators',BackgroundColor3=
-Color3.fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.
-fromRGB(0,0,0),BorderSizePixel=0,Image='rbxassetid://89151647333378',Size=UDim2.
-fromScale(1,1),__dynamicKeys={ImageColor3=b.Theme.Text.Primary[1],
-ImageTransparency=b.Theme.Text.Primary[2]}}},g'TextLabel'{Name='Label',
+.Visible=w end if v then v.Visible=not w end end end function h:AddOption(r,s)
+local t=self.MenuStructures.Item(r,s,self.ShowsCheckmarks)self.Structures.
+Options[s]=t t:GetPropertyChangedSignal'GuiState':Connect(function()if not self.
+Object or not self.Object.Expanded then return end if t.GuiState==Enum.GuiState.
+Hover then self:SetHighlightedIndex(s)end end)t.MouseButton1Click:Connect(
+function()if self.OnSelected and self.Object then self.OnSelected(self.Object,s)
+end end)self:Resize()task.defer(function()self:AnchorMenu()end)return t end
+function h:ClearOptions()for r,s in ipairs(self.Structures.Options)do s:Destroy(
+)end table.clear(self.Structures.Options)self:Resize()end function h:
+RemoveOption(r)if r and self.Structures.Options[r]then self.Structures.Options[r
+]:Destroy()self.Structures.Options[r]=nil end self:Resize()end function h:Bind()
+if self.Bound then return end self.Bound=true self.Structures.Body:
+GetPropertyChangedSignal'AbsolutePosition':Connect(function()self:AnchorMenu()
+end)self.Structures.Body:GetPropertyChangedSignal'AbsoluteSize':Connect(function
+()self:AnchorMenu()end)self.Structures.Menu:GetPropertyChangedSignal
+'AbsoluteSize':Connect(function()self:AnchorMenu()end)i.InputBegan:Connect(
+function(r)if not self.Object or not self.Object.Expanded or(r.UserInputType~=
+Enum.UserInputType.MouseButton1 and r.UserInputType~=Enum.UserInputType.Touch)
+then return end local s,t=i:GetMouseLocation(),l:GetGuiInset()local u,v=s.Y-t.Y,
+m(self.Structures.Body)local w=n(v,s.X,u)or n(v,s.X,s.Y)if not n(self.Structures
+.Menu,s.X,u)and not w then self.Object.Expanded=false end end)if self.
+ToggleOnBodyClick then self.Structures.Body.MouseButton1Click:Connect(function()
+if self.Object then self.Object.Expanded=not self.Object.Expanded end end)end
+end return h end function a.H()local c=a.cache.H if not c then c={c=b()}a.cache.
+H=c end return c.c end end do local b=function()a.b()return function(b,c)local d
+,e,f=a.d(),a.c(),a.H()local g,h,i,j,k=d.Create,30,b.__container or b.__instance
+or b,b.Theme.Controls.MenuButton,{Options={}}local l,m=function(l)if#l>h then
+return string.sub(l,1,h)..'...'end return l end,function(l)local m={}if typeof(l
+)=='table'then for n,o in ipairs(l)do m[o]=true end elseif l then m[l]=true end
+return m end local n=function(n)local o,p={},m(n)for q,r in ipairs(k.Options)do
+local s=r and r:FindFirstChild'Label'if p[q]and s then table.insert(o,s.Text)end
+end return o end c=c or{}c.Maximum=c.Maximum or 1 c.Expanded=c.Expanded or false
+c.Options=c.Options or{}k.Body=(e.Apply(c,g'TextButton'{Name='PopUpButton',
 AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=Color3.fromRGB(255,255,255)
 ,BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
-FontFace=Font.new'rbxassetid://12187365364',RichText=true,Text='None',TextSize=
-15,TextTransparency=0.15,TextTruncate=Enum.TextTruncate.AtEnd,__dynamicKeys={
-TextColor3=b.Theme.Text.Primary[1],TextTransparency=b.Theme.Text.Primary[2]}}}))
-k.PopUpIndicator=(k.Body:FindFirstChild'PopUpIndicator')k.CurrentTab=(k.Body:
-FindFirstChild'Label')local o,p=(f.new(b,k,{Name='PopUpMenu',Anchor=c.Anchor,
-AnchorMode='SelectedLabel',ShowsCheckmarks=true,MaxHeight=239,OnSelected=
-function(o,p)if o.Maximum and o.Maximum>1 then local q=o.Value or{}if typeof(q)
-~='table'then q=q and{q}or{}else q=table.clone(q)end local r for s,t in ipairs(q
-)do if t==p then r=s break end end if r then table.remove(q,r)else if#q<o.
-Maximum then table.insert(q,p)else table.remove(q,1)table.insert(q,p)end end o.
-Value=q else o.Expanded=false task.wait(0.2)o.Value=p end end}))local q=function
-(q,r)local s=p and p.Maximum and p.Maximum>1 o:SetAnchorMode(s and'BelowButton'
-or'SelectedLabel')o:SetValue(q)if s then local t=n(q)if#t==0 then k.CurrentTab.
-Text='None'else k.CurrentTab.Text=l(table.concat(t,', '))end o:SetSelectedMap(m(
-q))else local t=q and k.Options[q]and k.Options[q]:FindFirstChild'Label'if not t
-then k.CurrentTab.Text='None'else k.CurrentTab.Text=l(t.Text)end o:
-SetSelectedMap(m(q))end if r and c.ValueChanged then c.Value=q task.spawn(c.
-ValueChanged,p,q)end end local r={Anchor=function(r)o:SetAnchor(r)end,Options=
-function(r)o:ClearOptions()for s,t in ipairs(r)do o:AddOption(t,s)end if p then
-q(p.Value,false)end end,Expanded=function(r)o:SetAnchorMode(p and p.Maximum and
-p.Maximum>1 and'BelowButton'or'SelectedLabel')o:SetExpanded(r)end,Value=function
-(r)q(r,true)end}p=e.Wrap(c,r,k.Body)o:SetObject(p)p.Type='PopUpButton'p.Theme=b.
-Theme p.Structures=k p.Option=function(s,t)local u=#k.Options+1 local v=o:
-AddOption(t,u)table.insert(p.Options,t)q(p.Value,false)return v end p.Remove=
-function(s,t)if t then o:RemoveOption(t)p.Options[t]=nil q(p.Value,false)end end
-e.Apply(c,p)q(p.Value,false)return p end end function a.J()local c=a.cache.J if
-not c then c={c=b()}a.cache.J=c end return c.c end end do local b=function()a.b(
-)return function(b,c)local d,e,f=a.d(),a.c(),a.I()local g,h,i,j=d.Create,b.
-__container or b.__instance or b,b.Theme.Controls.MenuButton,{Options={}}c=c or{
-}c.Expanded=c.Expanded or false c.Options=c.Options or{}j.Body=(e.Apply(c,g
-'TextButton'{Name='PullDownButton',AutomaticSize=Enum.AutomaticSize.XY,
-BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
-BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Selectable=false,Text='',
-Parent=h,g'UIPadding'{Name='UIPadding',PaddingBottom=UDim.new(0,3),PaddingLeft=
-UDim.new(0,7),PaddingRight=UDim.new(0,3),PaddingTop=UDim.new(0,3)},g
-'UIListLayout'{Name='UIListLayout',FillDirection=Enum.FillDirection.Horizontal,
-Padding=UDim.new(0,7),SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=
-Enum.VerticalAlignment.Center},g'Frame'{Name='PullDownIndicator',BorderColor3=
-Color3.fromRGB(0,0,0),BorderSizePixel=0,LayoutOrder=1,Selectable=true,Size=UDim2
-.fromOffset(16,16),__dynamicKeys={BackgroundColor3=i.IndicatorBackground[1],
-BackgroundTransparency=i.IndicatorBackground[2]},g'UICorner'{Name='UICorner',
-CornerRadius=UDim.new(0,4)},g'ImageLabel'{Name='Indicators',BackgroundColor3=
-Color3.fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.
-fromRGB(0,0,0),BorderSizePixel=0,Image='rbxassetid://86693411280110',Size=UDim2.
-fromScale(1,1),__dynamicKeys={ImageColor3=b.Theme.Text.Primary[1],
-ImageTransparency=b.Theme.Text.Primary[2]}}},g'TextLabel'{Name='Label',
-AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=Color3.fromRGB(255,255,255)
-,BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
-FontFace=Font.new'rbxassetid://12187365364',RichText=true,TextSize=15,
-TextTransparency=0.15,TextTruncate=Enum.TextTruncate.AtEnd,Visible=false,
-__dynamicKeys={TextColor3=b.Theme.Text.Primary[1],TextTransparency=b.Theme.Text.
-Primary[2]}}}))j.PullDownIndicator=(j.Body:FindFirstChild'PullDownIndicator')j.
-CurrentTab=(j.Body:FindFirstChild'Label')local k,l=(f.new(b,j,{Name=
-'PullDownMenu',Anchor=c.Anchor,AnchorMode='BelowButton',Gap=6,MaxHeight=239,
-AutoScroll=false,OnSelected=function(k,l)k.Expanded=false k.Value=l end}))local
-m={Anchor=function(m)k:SetAnchor(m)end,Options=function(m)k:ClearOptions()for n,
-o in ipairs(m)do k:AddOption(o,n)end end,Expanded=function(m)k:SetExpanded(m)end
-,Label=function(m)if type(m)=='string'then j.CurrentTab.Visible=true j.
-CurrentTab.Text=m end end,Value=function(m)k:SetValue(m)if c.ValueChanged then c
-.Value=m task.spawn(c.ValueChanged,l,m)end end}l=e.Wrap(c,m,j.Body)k:SetObject(l
-)l.Type='PullDownButton'l.Theme=b.Theme l.Structures=j l.Option=function(n,o)
-local p=#j.Options+1 local q=k:AddOption(o,p)table.insert(l.Options,o)return q
-end l.Remove=function(n,o)if o then k:RemoveOption(o)l.Options[o]=nil end end e.
-Apply(c,l)k:SetValue(l.Value)return l end end function a.K()local c=a.cache.K if
-not c then c={c=b()}a.cache.K=c end return c.c end end do local b=function()
-local b,c={},a.e()local d,e,f,g,h=c.TweenService,{},4,-12,0.05 function b.
-AddNotification(i,j)if#e>=f then local k=table.remove(e,1)if k and k.Object and
-k.Object.Close then k.Object:Close()end end table.insert(e,{Object=i,Frame=j})b.
-UpdateStack()end function b.UpdateStack()local i=#e for j=1,i do local k=e[j]
-local l=k.Frame.__instance if not l or not l.Parent then continue end local m=i-
-j local n,o=1-(m*h),(m*g)l.ZIndex=100-m local p,q=-162.5,0 local r,s=q+o,l:
-FindFirstChild'UIScale'if m>0 then if s then d:Create(s,TweenInfo.new(0.4,Enum.
-EasingStyle.Exponential,Enum.EasingDirection.Out),{Scale=n}):Play()end d:Create(
-l,TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),{
-Position=UDim2.new(1,p,1,r)}):Play()if k.Object.UpdateState then k.Object:
-UpdateState(m)end else if s then d:Create(s,TweenInfo.new(0.4,Enum.EasingStyle.
-Exponential,Enum.EasingDirection.Out),{Scale=1}):Play()end d:Create(l,TweenInfo.
-new(0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),{Position=UDim2.
-new(1,p,1,q)}):Play()if k.Object.UpdateState then k.Object:UpdateState(m)end end
-end end function b.RemoveNotification(i)for j,k in ipairs(e)do if k.Object==i
-then table.remove(e,j)break end end b.UpdateStack()end return b end function a.L
-()local c=a.cache.L if not c then c={c=b()}a.cache.L=c end return c.c end end do
-local b=function()a.b()return function(b,c,d,e)local f=a.d()local g,h=f.Create,b
-.__instance:FindFirstChild'Notifications'if not h then h=g'Frame'{Name=
-'Notifications',BackgroundColor3=Color3.fromRGB(255,255,255),
+Selectable=false,Text='',Parent=i,g'UIPadding'{Name='UIPadding',PaddingBottom=
+UDim.new(0,3),PaddingLeft=UDim.new(0,3),PaddingRight=UDim.new(0,3),PaddingTop=
+UDim.new(0,3)},g'UIListLayout'{Name='UIListLayout',FillDirection=Enum.
+FillDirection.Horizontal,Padding=UDim.new(0,7),SortOrder=Enum.SortOrder.
+LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.Center},g'Frame'{Name=
+'PopUpIndicator',BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
+LayoutOrder=1,Selectable=true,Size=UDim2.fromOffset(16,16),__dynamicKeys={
+BackgroundColor3=j.IndicatorBackground[1],BackgroundTransparency=j.
+IndicatorBackground[2]},g'UICorner'{Name='UICorner',CornerRadius=UDim.new(0,4)},
+g'ImageLabel'{Name='Indicators',BackgroundColor3=Color3.fromRGB(255,255,255),
 BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
-Size=UDim2.fromScale(1,1),ZIndex=200,Parent=b.__instance,g'UIPadding'{Name=
-'UIPadding',PaddingBottom=UDim.new(0,15),PaddingRight=UDim.new(0,15)}}.
-__instance end local i=(g'Frame'{Name='Notification',AnchorPoint=Vector2.new(0.5
-,1),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,BorderColor3=
-Color3.fromRGB(0,0,0),BorderSizePixel=0,Position=UDim2.new(1,-162.5,1,0),Size=
-UDim2.fromOffset(325,0),Parent=h,g'Frame'{Name='Canvas',AnchorPoint=Vector2.new(
-0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundColor3=b.Theme.Controls.
-Sidebar[1].Value,BackgroundTransparency=0.1,BorderColor3=Color3.fromRGB(0,0,0),
-BorderSizePixel=0,Position=UDim2.fromScale(0,0),Size=UDim2.fromScale(1,0),
-__dynamicKeys={BackgroundColor3=b.Theme.Controls.Sidebar[1]},__contextKeys={
-BackgroundTransparency=function()return d.Age>=(e-1)and 1 or 0.1 end},g
-'UICorner'{Name='UICorner',CornerRadius=UDim.new(0,12)},g'UIListLayout'{Name=
-'UIListLayout',Padding=UDim.new(0,5),SortOrder=Enum.SortOrder.LayoutOrder,
-VerticalAlignment=Enum.VerticalAlignment.Center},g'Frame'{Name='Content',
-AutomaticSize=Enum.AutomaticSize.Y,BackgroundColor3=Color3.fromRGB(255,0,68),
-BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
-LayoutOrder=1,Size=UDim2.fromScale(1,0),g'Frame'{Name='TitleContainer',
+Image='rbxassetid://89151647333378',Size=UDim2.fromScale(1,1),__dynamicKeys={
+ImageColor3=b.Theme.Text.Primary[1],ImageTransparency=b.Theme.Text.Primary[2]}}}
+,g'TextLabel'{Name='Label',AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=
+Color3.fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.
+fromRGB(0,0,0),BorderSizePixel=0,FontFace=Font.new'rbxassetid://12187365364',
+RichText=true,Text='None',TextSize=15,TextTransparency=0.15,TextTruncate=Enum.
+TextTruncate.AtEnd,__dynamicKeys={TextColor3=b.Theme.Text.Primary[1],
+TextTransparency=b.Theme.Text.Primary[2]}}}))k.PopUpIndicator=(k.Body:
+FindFirstChild'PopUpIndicator')k.CurrentTab=(k.Body:FindFirstChild'Label')local
+o,p=(f.new(b,k,{Name='PopUpMenu',Anchor=c.Anchor,AnchorMode='SelectedLabel',
+ShowsCheckmarks=true,MaxHeight=239,OnSelected=function(o,p)if o.Maximum and o.
+Maximum>1 then local q=o.Value or{}if typeof(q)~='table'then q=q and{q}or{}else
+q=table.clone(q)end local r for s,t in ipairs(q)do if t==p then r=s break end
+end if r then table.remove(q,r)else if#q<o.Maximum then table.insert(q,p)else
+table.remove(q,1)table.insert(q,p)end end o.Value=q else o.Expanded=false task.
+wait(0.2)o.Value=p end end}))local q=function(q,r)local s=p and p.Maximum and p.
+Maximum>1 o:SetAnchorMode(s and'BelowButton'or'SelectedLabel')o:SetValue(q)if s
+then local t=n(q)if#t==0 then k.CurrentTab.Text='None'else k.CurrentTab.Text=l(
+table.concat(t,', '))end o:SetSelectedMap(m(q))else local t=q and k.Options[q]
+and k.Options[q]:FindFirstChild'Label'if not t then k.CurrentTab.Text='None'else
+k.CurrentTab.Text=l(t.Text)end o:SetSelectedMap(m(q))end if r and c.ValueChanged
+then c.Value=q task.spawn(c.ValueChanged,p,q)end end local r={Anchor=function(r)
+o:SetAnchor(r)end,Options=function(r)o:ClearOptions()for s,t in ipairs(r)do o:
+AddOption(t,s)end if p then q(p.Value,false)end end,Expanded=function(r)o:
+SetAnchorMode(p and p.Maximum and p.Maximum>1 and'BelowButton'or'SelectedLabel')
+o:SetExpanded(r)end,Value=function(r)q(r,true)end}p=e.Wrap(c,r,k.Body)o:
+SetObject(p)p.Type='PopUpButton'p.Theme=b.Theme p.Structures=k p.Option=function
+(s,t)local u=#k.Options+1 local v=o:AddOption(t,u)table.insert(p.Options,t)q(p.
+Value,false)return v end p.Remove=function(s,t)if t then o:RemoveOption(t)p.
+Options[t]=nil q(p.Value,false)end end e.Apply(c,p)q(p.Value,false)return p end
+end function a.I()local c=a.cache.I if not c then c={c=b()}a.cache.I=c end
+return c.c end end do local b=function()a.b()return function(b,c)local d,e,f=a.
+d(),a.c(),a.H()local g,h,i,j=d.Create,b.__container or b.__instance or b,b.Theme
+.Controls.MenuButton,{Options={}}c=c or{}c.Expanded=c.Expanded or false c.
+Options=c.Options or{}j.Body=(e.Apply(c,g'TextButton'{Name='PullDownButton',
 AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=Color3.fromRGB(255,255,255)
 ,BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
-LayoutOrder=1,g'UIListLayout'{Name='UIListLayout',FillDirection=Enum.
-FillDirection.Horizontal,Padding=UDim.new(0,5),SortOrder=Enum.SortOrder.
-LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.Center},g'ImageLabel'{Name=
-'Icon',BackgroundTransparency=1,LayoutOrder=1,Size=UDim2.fromOffset(18,18),
-Visible=false,__dynamicKeys={ImageColor3=b.Theme.Text.Primary[1]},__contextKeys=
-{ImageTransparency=function()return d.Age>=(e-1)and 1 or b.Theme.Text.Primary[2]
-.Value end}},g'TextLabel'{Name='Title',AutomaticSize=Enum.AutomaticSize.Y,
+Selectable=false,Text='',Parent=h,g'UIPadding'{Name='UIPadding',PaddingBottom=
+UDim.new(0,3),PaddingLeft=UDim.new(0,7),PaddingRight=UDim.new(0,3),PaddingTop=
+UDim.new(0,3)},g'UIListLayout'{Name='UIListLayout',FillDirection=Enum.
+FillDirection.Horizontal,Padding=UDim.new(0,7),SortOrder=Enum.SortOrder.
+LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.Center},g'Frame'{Name=
+'PullDownIndicator',BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
+LayoutOrder=1,Selectable=true,Size=UDim2.fromOffset(16,16),__dynamicKeys={
+BackgroundColor3=i.IndicatorBackground[1],BackgroundTransparency=i.
+IndicatorBackground[2]},g'UICorner'{Name='UICorner',CornerRadius=UDim.new(0,4)},
+g'ImageLabel'{Name='Indicators',BackgroundColor3=Color3.fromRGB(255,255,255),
+BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
+Image='rbxassetid://86693411280110',Size=UDim2.fromScale(1,1),__dynamicKeys={
+ImageColor3=b.Theme.Text.Primary[1],ImageTransparency=b.Theme.Text.Primary[2]}}}
+,g'TextLabel'{Name='Label',AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=
+Color3.fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.
+fromRGB(0,0,0),BorderSizePixel=0,FontFace=Font.new'rbxassetid://12187365364',
+RichText=true,TextSize=15,TextTransparency=0.15,TextTruncate=Enum.TextTruncate.
+AtEnd,Visible=false,__dynamicKeys={TextColor3=b.Theme.Text.Primary[1],
+TextTransparency=b.Theme.Text.Primary[2]}}}))j.PullDownIndicator=(j.Body:
+FindFirstChild'PullDownIndicator')j.CurrentTab=(j.Body:FindFirstChild'Label')
+local k,l=(f.new(b,j,{Name='PullDownMenu',Anchor=c.Anchor,AnchorMode=
+'BelowButton',Gap=6,MaxHeight=239,AutoScroll=false,OnSelected=function(k,l)k.
+Expanded=false k.Value=l end}))local m={Anchor=function(m)k:SetAnchor(m)end,
+Options=function(m)k:ClearOptions()for n,o in ipairs(m)do k:AddOption(o,n)end
+end,Expanded=function(m)k:SetExpanded(m)end,Label=function(m)if type(m)==
+'string'then j.CurrentTab.Visible=true j.CurrentTab.Text=m end end,Value=
+function(m)k:SetValue(m)if c.ValueChanged then c.Value=m task.spawn(c.
+ValueChanged,l,m)end end}l=e.Wrap(c,m,j.Body)k:SetObject(l)l.Type=
+'PullDownButton'l.Theme=b.Theme l.Structures=j l.Option=function(n,o)local p=#j.
+Options+1 local q=k:AddOption(o,p)table.insert(l.Options,o)return q end l.Remove
+=function(n,o)if o then k:RemoveOption(o)l.Options[o]=nil end end e.Apply(c,l)k:
+SetValue(l.Value)return l end end function a.J()local c=a.cache.J if not c then
+c={c=b()}a.cache.J=c end return c.c end end do local b=function()return function
+(b,c)local d=a.d()local e,f,g=d.Create,b.__container or b.__instance or b,b.
+Theme local h,i=g.Controls.MenuButton,{Options={}}i.Body=(e'Frame'{Name=
+'ComboBox',BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1
+,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Size=UDim2.fromOffset(180,
+23),Parent=f,e'UICorner'{Name='UICorner',CornerRadius=UDim.new(0,5)},e'UIStroke'
+{Name='UIStroke',ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Thickness=1,
+__dynamicKeys={Color=g.Controls.ViewBorder[1],Transparency=g.Controls.ViewBorder
+[2]},__contextKeys={Color=function()if c.Focused or c.Expanded then return g.
+Controls.SelectionStroke[1].Value end return g.Controls.ViewBorder[1].Value end,
+Transparency=function()if c.Focused or c.Expanded then return g.Controls.
+SelectionStroke[2].Value end return g.Controls.ViewBorder[2].Value end}},e
+'TextBox'{Name='Field',BackgroundColor3=Color3.fromRGB(255,255,255),
+BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
+ClearTextOnFocus=false,FontFace=Font.new'rbxassetid://12187365364',
+PlaceholderText='',Position=UDim2.fromOffset(6,0),Size=UDim2.new(1,-28,1,0),Text
+='',TextEditable=true,TextSize=15,TextTruncate=Enum.TextTruncate.AtEnd,
+TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.
+Center,__dynamicKeys={PlaceholderColor3=g.Text.Tertiary[1],TextColor3=g.Text.
+Primary[1],TextTransparency=g.Text.Tertiary[2]},__contextKeys={_general=function
+()local j=i.Field if not j then return end if j.Text==''then j.PlaceholderColor3
+=g.Text.Tertiary[1].Value j.TextTransparency=g.Text.Tertiary[2].Value else j.
+TextColor3=g.Text.Primary[1].Value j.TextTransparency=g.Text.Primary[2].Value
+end end}},e'TextButton'{Name='Indicator',AnchorPoint=Vector2.new(1,0.5),
+AutoButtonColor=false,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
+Position=UDim2.new(1,-3,0.5,0),Selectable=true,Size=UDim2.fromOffset(16,16),Text
+='',ZIndex=2,__dynamicKeys={BackgroundColor3=h.IndicatorBackground[1],
+BackgroundTransparency=h.IndicatorBackground[2]},e'UICorner'{Name='UICorner',
+CornerRadius=UDim.new(0,4)},e'ImageLabel'{Name='Icon',BackgroundColor3=Color3.
+fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0)
+,BorderSizePixel=0,Image='rbxassetid://86693411280110',Size=UDim2.fromScale(1,1)
+,__dynamicKeys={ImageColor3=g.Text.Primary[1],ImageTransparency=g.Text.Primary[2
+]}}}})i.Corner=(i.Body:FindFirstChild'UICorner')i.Stroke=(i.Body:FindFirstChild
+'UIStroke')i.Field=(i.Body:FindFirstChild'Field')i.Indicator=(i.Body:
+FindFirstChild'Indicator')i.Icon=i.Indicator and(i.Indicator:FindFirstChild
+'Icon')return i end end function a.K()local c=a.cache.K if not c then c={c=b()}a
+.cache.K=c end return c.c end end do local aa=function()a.b()return function(b,c
+)local d,e,f,g=a.c(),a.H(),a.e(),a.K()local h,i,j,k=f.TweenService,f.
+UserInputService,f.GuiService,30 c=c or{}if c.Placeholder==nil then c.
+Placeholder='Select'end if c.Expanded==nil then c.Expanded=false end if c.
+Editable==nil then c.Editable=true end if c.Filter==nil then c.Filter=true end
+if c.Maximum==nil then c.Maximum=1 end if c.Options==nil then c.Options={}end
+local l={Expanded=false,Focused=false}local m,n,o,p,q,r,s,t,u,v,w,x,y,z,A,B,C,D,
+E,F,G,H,I,J=g(b,l),false,false,false,false,false,false,false,false,false,false,
+false,false,{},function()return(c.Maximum or 1)>1 end,function()if typeof(c.
+Value)=='string'then return c.Value end return''end,function(m)local n,o={},{}
+local p=function(p)if typeof(p)=='number'and not o[p]then o[p]=true table.
+insert(n,p)end end if typeof(m)=='table'then for q,r in ipairs(m)do p(r)end else
+p(m)end return n end,function(m)local n={}for o,p in ipairs(m)do n[p]=true end
+return n end,function(m,n)if typeof(m)~='table'then return nil end for o,p in
+ipairs(m)do if p==n then return o end end return nil end local K=function(K)if
+typeof(K)~='number'then return nil end local L=c.Options if typeof(L)=='table'
+and typeof(L[K])=='string'then return L[K]end local M=m.Options[K]if typeof(M)~=
+'Instance'then return nil end local N=M:FindFirstChild'Label'if N and N:IsA
+'TextLabel'then return N.Text end return nil end local L,M=function(L)local M={}
+for N,O in ipairs(L)do local P=K(O)if P then table.insert(M,P)end end if#M==0
+then return''end local N=table.concat(M,', ')if#N>k then return string.sub(N,1,k
+)..'...'end return N end,function(L)for M,N in pairs(m.Options)do if typeof(N)==
+'Instance'then L(N)end end end local N,O,P=function()M(function(N)N.Visible=true
+end)J:Resize()end,function(N)local O,P=string.lower(N or''),0 M(function(Q)local
+R=(Q:FindFirstChild'Label')local S=(R and{(string.lower(R.Text))}or{''})[1]local
+T=O==''or string.find(S,O,1,true)~=nil Q.Visible=T if T then P+=1 end end)J:
+Resize()local Q=J:GetHighlightedIndex()local R=Q and m.Options[Q]if Q and(not R
+or R.Visible==false)then J:SetHighlightedIndex(nil)end return P end,function()
+local N=m.Field if N.Text==''then N.PlaceholderColor3=b.Theme.Text.Tertiary[1].
+Value N.TextTransparency=b.Theme.Text.Tertiary[2].Value else N.TextColor3=b.
+Theme.Text.Primary[1].Value N.TextTransparency=b.Theme.Text.Primary[2].Value end
+end local Q,R,S,T=function(Q)local R=m.Field if R.Text~=Q then n=true if R:
+IsFocused()then R.SelectionStart=-1 end R.Text=Q n=false end P()end,function()
+local Q=l.Focused or l.Expanded local R=(Q and{(b.Theme.Controls.SelectionStroke
+)}or{(b.Theme.Controls.ViewBorder)})[1]if H then H:Cancel()end H=h:Create(m.
+Stroke,TweenInfo.new(Q and 0.13 or 0.2,Enum.EasingStyle.Sine,Enum.
+EasingDirection.Out),{Color=R[1].Value,Transparency=R[2].Value,Thickness=Q and 3
+or 1})H:Play()end,function()m.Field.TextEditable=c.Editable~=false m.Field.
+ClearTextOnFocus=false end,function()local Q=m.Field task.defer(function()if Q:
+IsFocused()and not y then Q.SelectionStart=1 Q.CursorPosition=#Q.Text+1 end end)
+end local U,V=function(U)if y then return end Q(L(U or C(c.Value)))if m.Field:
+IsFocused()then T()end end,function()local U=math.huge for V,W in pairs(m.
+Options)do if typeof(V)=='number'and typeof(W)=='Instance'and W.Visible~=false
+and V<U then U=V end end if U==math.huge then return nil end return U end local
+aa,ab,W,X,Y,Z=function()local W=J:GetHighlightedIndex()local X=W and m.Options[W
+]if X and X.Visible~=false then return end local Y=V()J:SetHighlightedIndex(Y,Y
+~=nil)end,function(W)if typeof(W)~='Instance'then return false end local X,Y,Z,_
+=i:GetMouseLocation(),j:GetGuiInset(),W.AbsolutePosition,W.AbsoluteSize local aa
+=function(aa,ab)return aa>=Z.X and aa<=Z.X+_.X and ab>=Z.Y and ab<=Z.Y+_.Y end
+return aa(X.X,X.Y)or aa(X.X,X.Y-Y.Y)end,function()if typeof(F)=='string'then
+return F end if typeof(G)=='string'then return G end return B()end,function(aa)
+local ab=C(c.Value)local W,X=table.find(ab,aa),c.Maximum or 1 if W then table.
+remove(ab,W)elseif#ab<X then table.insert(ab,aa)else table.remove(ab,1)table.
+insert(ab,aa)end I.Value=ab end,function()local aa=J:GetHighlightedIndex()if not
+aa then return false end y=false if I.Selected~=aa then I.Selected=aa end return
+true end,function()if I.Expanded then I.Expanded=false end end local _=function(
+)local _=W()y=false if c.Value~=_ then I.Value=_ else Q(_)end end local ac,ad,ae
+=function()q=true y=false if A()then U()else _()end Z()task.defer(function()q=
+false if A()then T()end end)end,function(ac)if A()then if not ac and ab(m.Menu)
+then if y and c.Editable~=false then m.Field:CaptureFocus()end R()return end if
+ac and I.Expanded then local ad=J:GetHighlightedIndex()if ad then X(ad)end if c.
+Editable~=false then m.Field:CaptureFocus()end if not y then T()end R()return
+end y=false U()Z()R()return end if not ac and ab(m.Menu)then R()return end local
+ad=(ac and I.Expanded and{(J:GetHighlightedIndex())}or{nil})[1]if ad then Y()end
+Z()R()if not ad and I.Value~=m.Field.Text then y=false I.Value=m.Field.Text else
+y=false end end,function(ac)if z[ac]then return false end z[ac]=true return true
+end J=e.new(b,m,{Name='ComboBoxMenu',Anchor=c.Anchor,AnchorMode='BelowButton',
+Gap=6,MaxHeight=239,AutoScroll=false,ShowsCheckmarks=true,ToggleOnBodyClick=
+false,OnSelected=function(af,ag)if(af.Maximum or 1)>1 then X(ag)else y=false if
+af.Selected~=ag then af.Selected=ag end af.Expanded=false end end})local af={
+Anchor=function(af)J:SetAnchor(af)end,Placeholder=function(af)m.Field.
+PlaceholderText=af or''end,Editable=function(af)c.Editable=af~=false S()end,
+Maximum=function(af)c.Maximum=(typeof(af)=='number'and{af}or{1})[1]S()if A()then
+local ag=C(c.Value)if typeof(c.Value)~='table'then task.defer(function()if A()
+and typeof(I.Value)~='table'then I.Value=ag end end)end J:SetValue(ag)J:
+SetSelectedMap(D(ag))U()else local ag=(typeof(c.Value)=='string'and{(c.Value)}or
+{(K(C(c.Value)[1])or'')})[1]if typeof(c.Value)~='string'then task.defer(function
+()if not A()and typeof(I.Value)~='string'then I.Value=ag end end)end Q(ag)end
+end,Options=function(af)J:ClearOptions()if typeof(af)~='table'then return end
+for ag,ah in ipairs(af)do J:AddOption(ah,ag)end if A()then local ag=C(c.Value)J:
+SetValue(ag)J:SetSelectedMap(D(ag))U()else local ag=E(af,B())c.Selected=ag J:
+SetValue(ag)J:SetSelectedMap(D(ag and{ag}or{}))end end,Expanded=function(af)
+local ag,ah=af==true,l.Expanded==true if ag==ah then return end l.Expanded=ag if
+ag then if not A()then F=B()elseif not s then y=false U()end if s and c.Filter~=
+false and c.Editable~=false then O(m.Field.Text)else N()end end J:SetExpanded(ag
+)if ag and A()and s then aa()elseif ag and(r or(y and not s))then J:
+SetHighlightedIndex(nil)end if not ag then F=nil if A()then y=false U()end end
+R()end,Value=function(af)if A()then local ag=C(af)c.Value=ag if typeof(af)~=
+'table'then task.defer(function()if A()and typeof(I.Value)~='table'then I.Value=
+ag end end)end J:SetValue(ag)J:SetSelectedMap(D(ag))U(ag)if c.ValueChanged then
+task.spawn(c.ValueChanged,I,ag)end return end if typeof(af)~='string'then task.
+defer(function()if not A()and typeof(I.Value)~='string'then I.Value=''end end)af
+=''end y=false Q(af)if not o then local ag=E(c.Options,af)if c.Selected~=ag then
+c.Selected=ag J:SetValue(ag)J:SetSelectedMap(D(ag and{ag}or{}))if c.
+SelectionChanged then task.spawn(c.SelectionChanged,I,ag)end end end if c.
+ValueChanged then task.spawn(c.ValueChanged,I,af)end end,Selected=function(af)if
+A()then return end local ag=(typeof(af)=='number'and{af}or{nil})[1]J:SetValue(ag
+)J:SetSelectedMap(D(ag and{ag}or{}))local ah=K(ag)if ah and c.Value~=ah then o=
+true I.Value=ah o=false end if c.SelectionChanged then task.spawn(c.
+SelectionChanged,I,ag)end end}I=d.Wrap(c,af,m.Body)J:SetObject(I)I.Type=
+'ComboBox'I.Theme=b.Theme I.Structures=m I.Option=function(ag,ah)local ai=#m.
+Options+1 local aj=J:AddOption(ah,ai)table.insert(I.Options,ah)if A()then J:
+SetSelectedMap(D(C(I.Value)))else J:SetSelectedMap(D(typeof(I.Selected)==
+'number'and{I.Selected}or{}))end return aj end I.Remove=function(ag,ah)if not ah
+then return end J:RemoveOption(ah)I.Options[ah]=nil if A()then local ai=C(I.
+Value)local aj=table.find(ai,ah)if aj then table.remove(ai,aj)I.Value=ai else J:
+SetSelectedMap(D(ai))U()end else J:SetSelectedMap(D(typeof(I.Selected)=='number'
+and{I.Selected}or{}))end end m.Indicator.MouseButton1Down:Connect(function()u=
+true v=false w=m.Field:IsFocused()and c.Editable~=false end)m.Indicator.
+MouseButton1Click:Connect(function()u=true v=true I.Expanded=not I.Expanded task
+.defer(function()u=false v=false if w then w=false x=true m.Field:CaptureFocus()
+task.defer(function()x=false if A()then T()end end)end end)end)m.Field.Focused:
+Connect(function()l.Focused=true if not A()and c.Editable~=false then G=B()end
+R()if c.Editable==false then p=true I.Expanded=not I.Expanded task.defer(
+function()m.Field:ReleaseFocus()p=false end)return end if x then return end if
+A()and not y then if not I.Expanded then I.Expanded=true end T()end end)m.Field.
+FocusLost:Connect(function(ag)l.Focused=false if p or q or u then R()return end
+t=true task.defer(function()t=false if q or p or u then R()return end ad(ag)end)
+end)local ag,ah=i.InputBegan:Connect(function(ag)local ah,ai=m.Field:IsFocused()
+,I.Expanded==true if not ah and not ai then return end local aj=ag.KeyCode local
+ak=aj==Enum.KeyCode.Return or aj==Enum.KeyCode.KeypadEnter if aj==Enum.KeyCode.
+Up or aj==Enum.KeyCode.Down then if not ai then s=y I.Expanded=true s=false end
+J:MoveHighlight(aj==Enum.KeyCode.Down and 1 or-1)elseif aj==Enum.KeyCode.Escape
+and(ai or(ah and(y or(not A()and m.Field.Text~=B()))))then ac()elseif aj==Enum.
+KeyCode.Space and ai and A()and ah and not y and c.Editable~=false then if not
+ae(aj)then return end local al=J:GetHighlightedIndex()if al then X(al)end elseif
+aj==Enum.KeyCode.Space and ai and A()and not(ah and c.Editable~=false)then if
+not ae(aj)then return end local al=J:GetHighlightedIndex()if al then X(al)end
+elseif aj==Enum.KeyCode.Backspace and A()and ah and c.Editable~=false and(not y
+or(ai and m.Field.Text==''))then if not ae(aj)then return end local al=C(c.Value
+)if#al>0 then table.remove(al,#al)I.Value=al end elseif ak and ai and not ah and
+not t then if not ae(aj)then return end if A()then local al=J:
+GetHighlightedIndex()if al then X(al)end else Y()Z()end end end),i.InputEnded:
+Connect(function(ag)z[ag.KeyCode]=nil if ag.UserInputType==Enum.UserInputType.
+MouseButton1 and u and not v then task.defer(function()if not(u and not v)then
+return end u=false if m.Field:IsFocused()then return end if A()and y then y=
+false U()elseif not A()and m.Field.Text~=B()then _()end end)end end)m.Field:
+GetPropertyChangedSignal'Text':Connect(function()P()if c.TextChanged then task.
+spawn(c.TextChanged,I,m.Field.Text or'')end if n or not m.Field:IsFocused()then
+return end if c.Editable==false then return end if A()and not y then local ai,aj
+=L(C(c.Value)),m.Field.Text or''local ak=ai~=''and#aj>#ai and string.sub(aj,1,#
+ai)==ai and string.match(string.sub(aj,#ai+1),'^%s+$')~=nil if aj==ai or aj==''
+or string.match(aj,'^%s+$')~=nil or ak then U()return end end if c.Filter==false
+then if A()then U()end return end y=true local ai,aj=I.Expanded==true,O(m.Field.
+Text)if A()then if not ai then s=true I.Expanded=true s=false end aa()elseif aj
+==0 then Z()elseif not ai then s=true r=true I.Expanded=true s=false r=false end
+end)m.Body.Destroying:Connect(function()ag:Disconnect()ah:Disconnect()local ai=m
+.MenuContainer if typeof(ai)=='Instance'then ai:Destroy()end end)if A()then c.
+Selected=nil if typeof(c.Value)~='table'then c.Value={}end else local ai=c.
+Selected c.Selected=nil if c.Value==nil then c.Value=''end if typeof(ai)==
+'number'and typeof(c.Options)=='table'then local aj=c.Options[ai]if typeof(aj)==
+'string'then c.Value=aj end end end d.Apply(c,I)P()return I end end function a.L
+()local ab=a.cache.L if not ab then ab={c=aa()}a.cache.L=ab end return ab.c end
+end do local aa=function()local aa,ab={},a.e()local ac,ad,ae,af,ag=ab.
+TweenService,{},4,-12,0.05 function aa.AddNotification(ah,ai)if#ad>=ae then
+local aj=table.remove(ad,1)if aj and aj.Object and aj.Object.Close then aj.
+Object:Close()end end table.insert(ad,{Object=ah,Frame=ai})aa.UpdateStack()end
+function aa.UpdateStack()local ah=#ad for ai=1,ah do local aj=ad[ai]local ak=aj.
+Frame.__instance if not ak or not ak.Parent then continue end local al=ah-ai
+local b,c=1-(al*ag),(al*af)ak.ZIndex=100-al local d,e=-162.5,0 local f,g=e+c,ak:
+FindFirstChild'UIScale'if al>0 then if g then ac:Create(g,TweenInfo.new(0.4,Enum
+.EasingStyle.Exponential,Enum.EasingDirection.Out),{Scale=b}):Play()end ac:
+Create(ak,TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection.
+Out),{Position=UDim2.new(1,d,1,f)}):Play()if aj.Object.UpdateState then aj.
+Object:UpdateState(al)end else if g then ac:Create(g,TweenInfo.new(0.4,Enum.
+EasingStyle.Exponential,Enum.EasingDirection.Out),{Scale=1}):Play()end ac:
+Create(ak,TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection.
+Out),{Position=UDim2.new(1,d,1,e)}):Play()if aj.Object.UpdateState then aj.
+Object:UpdateState(al)end end end end function aa.RemoveNotification(ah)for ai,
+aj in ipairs(ad)do if aj.Object==ah then table.remove(ad,ai)break end end aa.
+UpdateStack()end return aa end function a.M()local ab=a.cache.M if not ab then
+ab={c=aa()}a.cache.M=ab end return ab.c end end do local aa=function()a.b()
+return function(aa,ab,ac,ad)local ae=a.d()local af,ag=ae.Create,aa.__instance:
+FindFirstChild'Notifications'if not ag then ag=af'Frame'{Name='Notifications',
 BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
-BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,LayoutOrder=2,FontFace=Font
-.new('rbxassetid://12187365364',Enum.FontWeight.Bold,Enum.FontStyle.Normal),
-LineHeight=0,Size=UDim2.new(1,0,0,20),Text=c.Title,TextColor3=b.Theme.Text.
-Primary[1].Value,TextSize=13,TextTransparency=b.Theme.Text.Primary[2].Value,
+BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Size=UDim2.fromScale(1,1),
+ZIndex=200,Parent=aa.__instance,af'UIPadding'{Name='UIPadding',PaddingBottom=
+UDim.new(0,15),PaddingRight=UDim.new(0,15)}}.__instance end local ah=(af'Frame'{
+Name='Notification',AnchorPoint=Vector2.new(0.5,1),AutomaticSize=Enum.
+AutomaticSize.Y,BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),
+BorderSizePixel=0,Position=UDim2.new(1,-162.5,1,0),Size=UDim2.fromOffset(325,0),
+Parent=ag,af'Frame'{Name='Canvas',AnchorPoint=Vector2.new(0,0),AutomaticSize=
+Enum.AutomaticSize.Y,BackgroundColor3=aa.Theme.Controls.Sidebar[1].Value,
+BackgroundTransparency=0.1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
+Position=UDim2.fromScale(0,0),Size=UDim2.fromScale(1,0),__dynamicKeys={
+BackgroundColor3=aa.Theme.Controls.Sidebar[1]},__contextKeys={
+BackgroundTransparency=function()return ac.Age>=(ad-1)and 1 or 0.1 end},af
+'UICorner'{Name='UICorner',CornerRadius=UDim.new(0,12)},af'UIShadow'{Name=
+'Dropshadow',ZIndex=-1,__dynamicKeys={Color=aa.Theme.Controls.Notification.
+Dropshadow.Color,Transparency=aa.Theme.Controls.Notification.Dropshadow.
+Transparency,BlurRadius=aa.Theme.Controls.Notification.Dropshadow.BlurRadius,
+Offset=aa.Theme.Controls.Notification.Dropshadow.Offset,Spread=aa.Theme.Controls
+.Notification.Dropshadow.Spread}},af'UIShadow'{Name='DropshadowSoft',ZIndex=-2,
+__dynamicKeys={Color=aa.Theme.Controls.Notification.DropshadowSoft.Color,
+Transparency=aa.Theme.Controls.Notification.DropshadowSoft.Transparency,
+BlurRadius=aa.Theme.Controls.Notification.DropshadowSoft.BlurRadius,Offset=aa.
+Theme.Controls.Notification.DropshadowSoft.Offset,Spread=aa.Theme.Controls.
+Notification.DropshadowSoft.Spread}},af'UIListLayout'{Name='UIListLayout',
+Padding=UDim.new(0,5),SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=
+Enum.VerticalAlignment.Center},af'Frame'{Name='Content',AutomaticSize=Enum.
+AutomaticSize.Y,BackgroundColor3=Color3.fromRGB(255,0,68),BackgroundTransparency
+=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,LayoutOrder=1,Size=UDim2
+.fromScale(1,0),af'Frame'{Name='TitleContainer',AutomaticSize=Enum.AutomaticSize
+.XY,BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
+BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,LayoutOrder=1,af
+'UIListLayout'{Name='UIListLayout',FillDirection=Enum.FillDirection.Horizontal,
+Padding=UDim.new(0,5),SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=
+Enum.VerticalAlignment.Center},af'ImageLabel'{Name='Icon',BackgroundTransparency
+=1,LayoutOrder=1,Size=UDim2.fromOffset(18,18),Visible=false,__dynamicKeys={
+ImageColor3=aa.Theme.Text.Primary[1]},__contextKeys={ImageTransparency=function(
+)return ac.Age>=(ad-1)and 1 or aa.Theme.Text.Primary[2].Value end}},af
+'TextLabel'{Name='Title',AutomaticSize=Enum.AutomaticSize.Y,BackgroundColor3=
+Color3.fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.
+fromRGB(0,0,0),BorderSizePixel=0,LayoutOrder=2,FontFace=Font.new(
+'rbxassetid://12187365364',Enum.FontWeight.Bold,Enum.FontStyle.Normal),
+LineHeight=0,Size=UDim2.new(1,0,0,20),Text=ab.Title,TextColor3=aa.Theme.Text.
+Primary[1].Value,TextSize=13,TextTransparency=aa.Theme.Text.Primary[2].Value,
 TextWrapped=true,RichText=true,TextXAlignment=Enum.TextXAlignment.Left,
-__dynamicKeys={TextColor3=b.Theme.Text.Primary[1],TextTransparency=b.Theme.Text.
-Primary[2]},__contextKeys={TextTransparency=function()return d.Age>=(e-1)and 1
-or b.Theme.Text.Primary[2].Value end}}},g'UIListLayout'{Name='UIListLayout',
-SortOrder=Enum.SortOrder.LayoutOrder},g'TextLabel'{Name='Subtitle',AutomaticSize
-=Enum.AutomaticSize.Y,BackgroundColor3=Color3.fromRGB(255,255,255),
-BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
-FontFace=Font.new'rbxassetid://12187365364',LayoutOrder=1,Position=UDim2.
-fromScale(0,0.147),RichText=true,Size=UDim2.fromScale(1,0),Text=c.Subtitle,
-TextColor3=b.Theme.Text.Secondary[1].Value,TextSize=13,TextTransparency=b.Theme.
-Text.Secondary[2].Value,TextWrapped=true,TextXAlignment=Enum.TextXAlignment.Left
-,Visible=c.Subtitle~='',__dynamicKeys={TextColor3=b.Theme.Text.Secondary[1],
-TextTransparency=b.Theme.Text.Secondary[2]},__contextKeys={TextTransparency=
-function()return d.Age>=(e-1)and 1 or b.Theme.Text.Secondary[2].Value end}},g
-'UIPadding'{Name='UIPadding',PaddingBottom=UDim.new(0,12),PaddingLeft=UDim.new(0
-,12),PaddingRight=UDim.new(0,12)}},g'Frame'{Name='Topbar',AutomaticSize=Enum.
-AutomaticSize.Y,BackgroundColor3=Color3.fromRGB(255,255,255),
-BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
-Size=UDim2.fromScale(1,0),Visible=(c.App~=nil)or(c.AppIcon~=nil),g'UIListLayout'
-{Name='UIListLayout',FillDirection=Enum.FillDirection.Horizontal,Padding=UDim.
-new(0,5),SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=Enum.
-VerticalAlignment.Center},g'TextLabel'{Name='App',AutomaticSize=Enum.
-AutomaticSize.X,BackgroundColor3=Color3.fromRGB(255,255,255),
+__dynamicKeys={TextColor3=aa.Theme.Text.Primary[1],TextTransparency=aa.Theme.
+Text.Primary[2]},__contextKeys={TextTransparency=function()return ac.Age>=(ad-1)
+and 1 or aa.Theme.Text.Primary[2].Value end}}},af'UIListLayout'{Name=
+'UIListLayout',SortOrder=Enum.SortOrder.LayoutOrder},af'TextLabel'{Name=
+'Subtitle',AutomaticSize=Enum.AutomaticSize.Y,BackgroundColor3=Color3.fromRGB(
+255,255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),
+BorderSizePixel=0,FontFace=Font.new'rbxassetid://12187365364',LayoutOrder=1,
+Position=UDim2.fromScale(0,0.147),RichText=true,Size=UDim2.fromScale(1,0),Text=
+ab.Subtitle,TextColor3=aa.Theme.Text.Secondary[1].Value,TextSize=13,
+TextTransparency=aa.Theme.Text.Secondary[2].Value,TextWrapped=true,
+TextXAlignment=Enum.TextXAlignment.Left,Visible=ab.Subtitle~='',__dynamicKeys={
+TextColor3=aa.Theme.Text.Secondary[1],TextTransparency=aa.Theme.Text.Secondary[2
+]},__contextKeys={TextTransparency=function()return ac.Age>=(ad-1)and 1 or aa.
+Theme.Text.Secondary[2].Value end}},af'UIPadding'{Name='UIPadding',PaddingBottom
+=UDim.new(0,12),PaddingLeft=UDim.new(0,12),PaddingRight=UDim.new(0,12)}},af
+'Frame'{Name='Topbar',AutomaticSize=Enum.AutomaticSize.Y,BackgroundColor3=Color3
+.fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0
+),BorderSizePixel=0,Size=UDim2.fromScale(1,0),Visible=(ab.App~=nil)or(ab.AppIcon
+~=nil),af'UIListLayout'{Name='UIListLayout',FillDirection=Enum.FillDirection.
+Horizontal,Padding=UDim.new(0,5),SortOrder=Enum.SortOrder.LayoutOrder,
+VerticalAlignment=Enum.VerticalAlignment.Center},af'TextLabel'{Name='App',
+AutomaticSize=Enum.AutomaticSize.X,BackgroundColor3=Color3.fromRGB(255,255,255),
 BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
 FontFace=Font.new('rbxassetid://12187365364',Enum.FontWeight.Medium,Enum.
-FontStyle.Normal),LayoutOrder=1,LineHeight=0,Size=UDim2.fromOffset(0,14),Text=c.
-App or'',TextColor3=b.Theme.Text.Primary[1].Value,TextSize=13,TextTransparency=
-0.5,TextXAlignment=Enum.TextXAlignment.Left,RichText=true,Visible=c.App~=nil,
-__dynamicKeys={TextColor3=b.Theme.Text.Primary[1]}},g'ImageLabel'{Name='Icon',
+FontStyle.Normal),LayoutOrder=1,LineHeight=0,Size=UDim2.fromOffset(0,14),Text=ab
+.App or'',TextColor3=aa.Theme.Text.Primary[1].Value,TextSize=13,TextTransparency
+=0.5,TextXAlignment=Enum.TextXAlignment.Left,RichText=true,Visible=ab.App~=nil,
+__dynamicKeys={TextColor3=aa.Theme.Text.Primary[1]}},af'ImageLabel'{Name='Icon',
 BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
-BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Image=c.AppIcon or'',
-ImageColor3=b.Theme.Text.Primary[1].Value,Size=UDim2.fromOffset(20,20),Visible=c
-.AppIcon~=nil,__dynamicKeys={ImageColor3=b.Theme.Text.Primary[1]}},g'UIPadding'{
-Name='UIPadding',PaddingLeft=UDim.new(0,12),PaddingRight=UDim.new(0,12),
-PaddingTop=UDim.new(0,12)}}},g'Folder'{Name='LayoutIgnore',g'TextButton'{Name=
-'Exit',AnchorPoint=Vector2.new(0.5,0.5),AutoButtonColor=false,BackgroundColor3=b
-.Theme.Controls.View[1].Value,BackgroundTransparency=0.1,BorderColor3=Color3.
-fromRGB(0,0,0),BorderSizePixel=0,FontFace=Font.new'rbxassetid://12187365364',
-Position=UDim2.fromOffset(3,3),Size=UDim2.fromOffset(20,20),Text='',TextColor3=b
-.Theme.Text.Primary[1].Value,TextSize=14,TextTransparency=0.5,__dynamicKeys={
-BackgroundColor3=b.Theme.Controls.View[1]},g'UICorner'{Name='UICorner',
-CornerRadius=UDim.new(1,0)},g'ImageLabel'{Name='Icon',AnchorPoint=Vector2.new(
-0.5,0.5),BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
-BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Image=
-'rbxassetid://72660323302468',ImageColor3=b.Theme.Text.Primary[1].Value,
-ImageTransparency=0.5,Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(20
-,20),__dynamicKeys={ImageColor3=b.Theme.Text.Primary[1]}},g'Frame'{Name='Shadow'
-,BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
-BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Size=UDim2.fromScale(1,1),g
-'UIStroke'{Name='UIStroke',ApplyStrokeMode=Enum.ApplyStrokeMode.Border,
-Transparency=0.9},g'UICorner'{Name='UICorner',CornerRadius=UDim.new(1,0)}},g
-'UIStroke'{Name='UIStroke',ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=b.
-Theme.Text.Primary[1].Value,Thickness=2,Transparency=0.96,__dynamicKeys={Color=b
-.Theme.Text.Primary[1]}}}},g'UIScale'{Name='UIScale',Scale=0.85}})local j,k=i.
-LayoutIgnore.Exit,i.Canvas local l,m=k.Content,k.Topbar return i,j,k,l,m end end
-function a.M()local c=a.cache.M if not c then c={c=b()}a.cache.M=c end return c.
-c end end do local b=function()a.b()return function(b,c)local d,e,f,g=a.e(),a.c(
-),a.L(),a.M()local h=d.TweenService c=c or{}c.Title=c.Title or'Notification'c.
-Subtitle=c.Subtitle or''c.Duration=c.Duration or 6 if c.App then c.App=string.
-upper(c.App)end local i,j,k=false,4,{Age=0}local l,m,n,o,p=g(b,c,k,j)local q={
-Title=function(q)o.TitleContainer.Title.Text=q end,Subtitle=function(q)o.
-Subtitle.Text=q o.Subtitle.Visible=q~=''end,App=function(q)local r=string.upper(
-q or'')p.App.Text=r p.App.Visible=q~=nil p.Visible=(q~=nil)or(c.AppIcon~=nil)if
-c.App~=r then c.App=r end end,AppIcon=function(q)p.Icon.Image=q or''p.Icon.
-Visible=q~=nil p.Visible=(c.App~=nil)or(q~=nil)end,Icon=function(q)if q then o.
-TitleContainer.Icon.Image=q end o.TitleContainer.Icon.Visible=q~=nil end}local r
-=e.Wrap(c,q,l,{'App','Icon'})r.Type='Notification'r.Theme=b.Theme e.Apply(c,r)
-local s=function(s)if i then return end i=true if not l.Parent then return end
-if c.Closed then task.spawn(c.Closed,r,s)end local t=h:Create(r.__instance,
-TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),{
-Position=r.__instance.Position+UDim2.fromOffset(350,0)})r:UpdateState(j,false)
-local u=r.__instance:FindFirstChild'UIScale'if u then h:Create(u,TweenInfo.new(
-0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),{Scale=0.85}):Play()
-end t:Play()t.Completed:Connect(function()if l.Parent then f.RemoveNotification(
-r)l:Destroy()end end)end m.MouseButton1Click:Connect(function()s(true)end)
-function r:Close(t)s(t)end function r:UpdateState(t,u)k.Age=t local v,w=t>=(j-1)
-,t==0 local x,y,z,A=w and 0.1 or 1,w and 0.96 or 1,w and 0.9 or 1,w and 0.5 or 1
-if v then x=1 y=1 z=1 A=1 end local B,C=v and 1 or 0.1,function(B,C)if u then
-for D,E in pairs(C)do B[D]=E end else h:Create(B,TweenInfo.new(0.4,Enum.
-EasingStyle.Exponential,Enum.EasingDirection.Out),C):Play()end end C(n,{
-BackgroundTransparency=B})for D,E in ipairs(n:GetDescendants())do if E:IsA
-'TextLabel'then local F=1 if not v then if E.Name=='Title'then F=self.Theme.Text
-.Primary[2].Value elseif E.Name=='Subtitle'then F=self.Theme.Text.Secondary[2].
-Value elseif E.Name=='App'then F=0.5 end end C(E,{TextTransparency=F})elseif E:
-IsA'ImageLabel'and E.Name~='Icon'then C(E,{ImageTransparency=v and 1 or 0})end
-end if o:FindFirstChild'TitleContainer'and o.TitleContainer:FindFirstChild'Icon'
-then C(o.TitleContainer.Icon,{ImageTransparency=v and 1 or 0})end if p:
-FindFirstChild'Icon'then C(p.Icon,{ImageTransparency=v and 1 or 0})end C(m,{
-BackgroundTransparency=x})C(m.Icon,{ImageTransparency=A})C(m.UIStroke,{
-Transparency=y})local D=m:FindFirstChild'Shadow'if D and D:FindFirstChild
-'UIStroke'then C(D.UIStroke,{Transparency=z})end end l.Position=UDim2.new(1,
-187.5,1,0)r:UpdateState(0,true)f.AddNotification(r,l)if l:FindFirstChild
-'UIScale'then l.UIScale.Scale=0.85 h:Create(l.UIScale,TweenInfo.new(0.4,Enum.
-EasingStyle.Exponential,Enum.EasingDirection.Out),{Scale=1}):Play()end h:Create(
-l.__instance,TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection
-.Out),{Position=UDim2.new(1,-162.5,1,0)}):Play()if c.Duration>0 then task.delay(
-c.Duration,function()s()end)end return r end end function a.N()local c=a.cache.N
-if not c then c={c=b()}a.cache.N=c end return c.c end end do local b=function()
-return function(b)local c=a.d()local d,e=c.Create,b.__container or b.__instance
-or b local f=(d'Frame'{Name='ImageSurface',BackgroundColor3=Color3.fromRGB(255,
-255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),
-BorderSizePixel=0,Size=UDim2.fromOffset(26,26),Parent=e,d'Frame'{Name='Surface',
-AnchorPoint=Vector2.new(0.5,0.5),BackgroundColor3=Color3.fromRGB(200,200,200),
-BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Position=UDim2.fromScale(
-0.5,0.5),Size=UDim2.fromOffset(24,24),d'ImageLabel'{Name='Image',AnchorPoint=
-Vector2.new(0.5,0.5),BackgroundColor3=Color3.fromRGB(255,255,255),
+BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Image=ab.AppIcon or'',
+ImageColor3=aa.Theme.Text.Primary[1].Value,Size=UDim2.fromOffset(20,20),Visible=
+ab.AppIcon~=nil,__dynamicKeys={ImageColor3=aa.Theme.Text.Primary[1]}},af
+'UIPadding'{Name='UIPadding',PaddingLeft=UDim.new(0,12),PaddingRight=UDim.new(0,
+12),PaddingTop=UDim.new(0,12)}}},af'Folder'{Name='LayoutIgnore',af'TextButton'{
+Name='Exit',AnchorPoint=Vector2.new(0.5,0.5),AutoButtonColor=false,
+BackgroundColor3=aa.Theme.Controls.View[1].Value,BackgroundTransparency=0.1,
+BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,FontFace=Font.new
+'rbxassetid://12187365364',Position=UDim2.fromOffset(3,3),Size=UDim2.fromOffset(
+20,20),Text='',TextColor3=aa.Theme.Text.Primary[1].Value,TextSize=14,
+TextTransparency=0.5,__dynamicKeys={BackgroundColor3=aa.Theme.Controls.View[1]},
+af'UICorner'{Name='UICorner',CornerRadius=UDim.new(1,0)},af'ImageLabel'{Name=
+'Icon',AnchorPoint=Vector2.new(0.5,0.5),BackgroundColor3=Color3.fromRGB(255,255,
+255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel
+=0,Image='rbxassetid://72660323302468',ImageColor3=aa.Theme.Text.Primary[1].
+Value,ImageTransparency=0.5,Position=UDim2.fromScale(0.5,0.5),Size=UDim2.
+fromOffset(20,20),__dynamicKeys={ImageColor3=aa.Theme.Text.Primary[1]}},af
+'UIShadow'{Name='ExitShadow',ZIndex=-1,__dynamicKeys={Color=aa.Theme.Controls.
+Notification.ExitShadow.Color,Transparency=aa.Theme.Controls.Notification.
+ExitShadow.Transparency,BlurRadius=aa.Theme.Controls.Notification.ExitShadow.
+BlurRadius,Offset=aa.Theme.Controls.Notification.ExitShadow.Offset,Spread=aa.
+Theme.Controls.Notification.ExitShadow.Spread}},af'UIStroke'{Name='UIStroke',
+ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=aa.Theme.Text.Primary[1].Value
+,Thickness=2,Transparency=0.96,__dynamicKeys={Color=aa.Theme.Text.Primary[1]}}}}
+,af'UIScale'{Name='UIScale',Scale=0.85}})local ai,aj=ah.LayoutIgnore.Exit,ah.
+Canvas local ak,al=aj.Content,aj.Topbar return ah,ai,aj,ak,al end end function a
+.N()local ab=a.cache.N if not ab then ab={c=aa()}a.cache.N=ab end return ab.c
+end end do local aa=function()a.b()return function(aa,ab)local ac,ad,ae,af=a.e()
+,a.c(),a.M(),a.N()local ag=ac.TweenService ab=ab or{}ab.Title=ab.Title or
+'Notification'ab.Subtitle=ab.Subtitle or''ab.Duration=ab.Duration or 6 if ab.App
+then ab.App=string.upper(ab.App)end local ah,ai,aj=false,4,{Age=0}local ak,al,b,
+c,d=af(aa,ab,aj,ai)local e={Title=function(e)c.TitleContainer.Title.Text=e end,
+Subtitle=function(e)c.Subtitle.Text=e c.Subtitle.Visible=e~=''end,App=function(e
+)local f=string.upper(e or'')d.App.Text=f d.App.Visible=e~=nil d.Visible=(e~=nil
+)or(ab.AppIcon~=nil)if ab.App~=f then ab.App=f end end,AppIcon=function(e)d.Icon
+.Image=e or''d.Icon.Visible=e~=nil d.Visible=(ab.App~=nil)or(e~=nil)end,Icon=
+function(e)if e then c.TitleContainer.Icon.Image=e end c.TitleContainer.Icon.
+Visible=e~=nil end}local f=ad.Wrap(ab,e,ak,{'App','Icon'})f.Type='Notification'f
+.Theme=aa.Theme ad.Apply(ab,f)local g=function(g)if ah then return end ah=true
+if not ak.Parent then return end if ab.Closed then task.spawn(ab.Closed,f,g)end
+local h=ag:Create(f.__instance,TweenInfo.new(0.4,Enum.EasingStyle.Exponential,
+Enum.EasingDirection.Out),{Position=f.__instance.Position+UDim2.fromOffset(350,0
+)})f:UpdateState(ai,false)local i=f.__instance:FindFirstChild'UIScale'if i then
+ag:Create(i,TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection.
+Out),{Scale=0.85}):Play()end h:Play()h.Completed:Connect(function()if ak.Parent
+then ae.RemoveNotification(f)ak:Destroy()end end)end al.MouseButton1Click:
+Connect(function()g(true)end)function f:Close(h)g(h)end function f:UpdateState(h
+,i)aj.Age=h local j,k,l=h>=(ai-1),h==0,self.Theme.Controls.Notification local m,
+n,o,p=k and 0.1 or 1,k and 0.96 or 1,k and l.ExitShadow.Transparency.Value or 1,
+k and 0.5 or 1 if j then m=1 n=1 o=1 p=1 end local q,r=j and 1 or 0.1,function(q
+,r)if i then for s,t in pairs(r)do q[s]=t end else ag:Create(q,TweenInfo.new(0.4
+,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),r):Play()end end r(b,{
+BackgroundTransparency=q})for s,t in ipairs(b:GetDescendants())do if t:IsA
+'TextLabel'then local u=1 if not j then if t.Name=='Title'then u=self.Theme.Text
+.Primary[2].Value elseif t.Name=='Subtitle'then u=self.Theme.Text.Secondary[2].
+Value elseif t.Name=='App'then u=0.5 end end r(t,{TextTransparency=u})elseif t:
+IsA'ImageLabel'and t.Name~='Icon'then r(t,{ImageTransparency=j and 1 or 0})end
+end if c:FindFirstChild'TitleContainer'and c.TitleContainer:FindFirstChild'Icon'
+then r(c.TitleContainer.Icon,{ImageTransparency=j and 1 or 0})end if d:
+FindFirstChild'Icon'then r(d.Icon,{ImageTransparency=j and 1 or 0})end r(al,{
+BackgroundTransparency=m})r(al.Icon,{ImageTransparency=p})r(al.UIStroke,{
+Transparency=n})local s=al:FindFirstChild'ExitShadow'if s then r(s,{Transparency
+=o})end local t=b:FindFirstChild'Dropshadow'if t then r(t,{Transparency=j and 1
+or l.Dropshadow.Transparency.Value})end local u=b:FindFirstChild'DropshadowSoft'
+if u then r(u,{Transparency=j and 1 or l.DropshadowSoft.Transparency.Value})end
+end ak.Position=UDim2.new(1,187.5,1,0)f:UpdateState(0,true)ae.AddNotification(f,
+ak)if ak:FindFirstChild'UIScale'then ak.UIScale.Scale=0.85 ag:Create(ak.UIScale,
+TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),{Scale=
+1}):Play()end ag:Create(ak.__instance,TweenInfo.new(0.4,Enum.EasingStyle.
+Exponential,Enum.EasingDirection.Out),{Position=UDim2.new(1,-162.5,1,0)}):Play()
+if ab.Duration>0 then task.delay(ab.Duration,function()g()end)end return f end
+end function a.O()local ab=a.cache.O if not ab then ab={c=aa()}a.cache.O=ab end
+return ab.c end end do local aa=function()return function(aa)local ab=a.d()local
+ac,ad=ab.Create,aa.__container or aa.__instance or aa local ae=(ac'Frame'{Name=
+'ImageSurface',BackgroundColor3=Color3.fromRGB(255,255,255),
 BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,
-LayoutOrder=1,Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(20,20)},d
-'UICorner'{Name='UICorner',CornerRadius=UDim.new(0,5)},d'UIGradient'{Name=
-'UIGradient',Rotation=90,Enabled=true,__dynamicKeys={Color=b.Theme.Controls.
-ImageSurface.Gradient}}}})local g={Body=f}g.Surface=(f:FindFirstChild'Surface')g
-.Image=g.Surface and(g.Surface:FindFirstChild'Image')g.Gradient=g.Surface and(g.
-Surface:FindFirstChild'UIGradient')return g end end function a.O()local c=a.
-cache.O if not c then c={c=b()}a.cache.O=c end return c.c end end do local b=
-function()a.b()return function(b,c)local d,e=a.c(),a.O()local f=e(b)c=c or{}c.
-SurfaceColor=c.SurfaceColor or Color3.fromRGB(200,200,200)c.ImageColor=c.
-ImageColor or Color3.fromRGB(255,255,255)c.Gradient=c.Gradient~=false local g,h=
-{Image=function(g)f.Image.Image=g end,Gradient=function(g)f.Gradient.Enabled=g
-end,SurfaceColor=function(g)f.Surface.BackgroundColor3=g end,ImageColor=function
-(g)f.Image.ImageColor3=g end}h=d.Wrap(c,g,f.Body)h.Type='ImageSurface'h.Theme=b.
-Theme h.Structures=f d.Apply(c,h)return h end end function a.P()local c=a.cache.
-P if not c then c={c=b()}a.cache.P=c end return c.c end end do local b=function(
-)local b,c,d,e=a.c(),a.f(),{Window=a.n(),Section=a.o(),Tab=a.q(),PageSection=a.
-s(),Form=a.t(),Row=a.u(),HStack=a.v(),VStack=a.w(),TitleStack=a.x(),Label=a.y(),
-Symbol=a.z(),Toggle=a.A(),TextField=a.B(),KeybindField=a.C(),Slider=a.D(),Button
-=a.E(),Stepper=a.F(),RadioButtonGroup=a.G(),PopUpButton=a.J(),PullDownButton=a.
-K(),Page=a.p(),Notification=a.N(),ImageSurface=a.P()},function(b)if debug and
-debug.traceback then return debug.traceback(b)end return tostring(b)end local f=
-function(f,g)return function(h,...)local i,j=table.pack(...),c.FromContext(h)
-local k,l,m,n=j and j:_Begin(h,f,i[1]),xpcall(function()return g(h,table.unpack(
-i,1,i.n))end,e)if not l then if j then j:_Cancel(k)end error(m,2)end if typeof(m
-)=='Instance'or(typeof(m)=='table'and getmetatable(m)and typeof(getmetatable(m))
-=='Instance')then n=m m=b.Wrap({},{},m)end if typeof(m)=='table'then if m.Type==
-nil then m.Type=f end if m.Theme==nil and h and h.Theme then m.Theme=h.Theme end
-end b.Apply(d,m)local o=n or(typeof(m)=='table'and pcall(function()return m.
-__instance end)and m.__instance)if o~=nil then table.insert(__SH.COMPINDEXES,o)
-if j then j:_Commit(k,m,o)end return m,o end if j then j:_Commit(k,m,nil)end
-return m end end for g,h in pairs(d)do d[g]=f(g,h)end function d.register(g,h)d[
-g]=f(g,h)end return d end function a.Q()local c=a.cache.Q if not c then c={c=b()
-}a.cache.Q=c end return c.c end end do local b=function()local b=a.d()local c=b.
-Value local d=function(d,e)local f=(typeof(d)=='Color3'and d)or(typeof(d)==
-'string'and Color3.fromHex(d))return{c(f),c(1-(e/100))}end return{_id='Dark',
-Text={Primary=d('FFFFFF',85),Secondary=d('FFFFFF',55),Tertiary=d('FFFFFF',25),
-Quaternary=d('FFFFFF',10),Quinary=d('FFFFFF',5),SelectionPrimary=d('FFFFFF',100)
-,PrimaryAccent=d('FFFFFF',38)},Accents={Red=d('FF453A',100)},Controls={
-Background=d('1C1C1E',100),View=d('1F1F21',100),ViewBorder=d('FFFFFF',5),
-WindowControlDisabled=d('FFFFFF',20),WindowControlIcon=d('000000',50),
-WindowControlStroke=d('FFFFFF',10),Exit=d('FF5F57',100),Minimize=d('FEBC2E',100)
-,Zoom=d('28C840',100),SwitchAccent=d('478CF6',100),Selection=d('007AFF',100),
-SelectionStroke=d('007AFF',60),SelectionFocused=d('0A82FF',100),
-SelectionFocusedAccent=d('FFFFFF',85),Sidebar=d('202023',84),ScrollBar=d(
-'FFFFFF',35),Separator={Background=d('000000',50),Shadow=d('FFFFFF',0)},Titlebar
-=d('363636',100),TitlebarShadow={Background=d('000000',0),Color=c(ColorSequence.
-new{ColorSequenceKeypoint.new(0,Color3.fromRGB(0,0,0)),ColorSequenceKeypoint.
-new(1,Color3.fromRGB(255,255,255))}),Transparency=c(NumberSequence.new{
-NumberSequenceKeypoint.new(0,0.5),NumberSequenceKeypoint.new(1,1)})},Toggle={
-Knob=d('FFFFFF',100),KnobEffects=d('FFFFFF',100),SwitchOff=d('7a7a7a',40),
-SwitchOn=d('478cf6',100),DepthEffect=c(ColorSequence.new{ColorSequenceKeypoint.
-new(0,Color3.fromRGB(225,225,225)),ColorSequenceKeypoint.new(0.68,Color3.
-fromRGB(255,255,255)),ColorSequenceKeypoint.new(1,Color3.fromRGB(255,255,255))})
-},Slider={Track=d('2C2C2E',100),TrackEffects=d('000000',10),Thumb=d('FFFFFF',100
-),ThumbStroke=d('000000',20),ThumbEffects=d('FFFFFF',80)},Button={Shadow=c(
-Color3.fromRGB(0,0,0)),FillPrimary=c(ColorSequence.new{ColorSequenceKeypoint.
-new(0,Color3.fromRGB(72,148,255)),ColorSequenceKeypoint.new(1,Color3.fromRGB(10,
-110,255))}),FillSecondary=c(ColorSequence.new{ColorSequenceKeypoint.new(0,Color3
-.fromRGB(60,60,60)),ColorSequenceKeypoint.new(1,Color3.fromRGB(55,55,55))})},
-Stepper={Background=d('373737',100),Dropshadow=d('000000',100),Separator=d(
-'FFFFFF',10),Filler=d('FFFFFF',4),SegmentShadow=c(ColorSequence.new{
-ColorSequenceKeypoint.new(0,Color3.fromRGB(0,0,0)),ColorSequenceKeypoint.new(1,
-Color3.fromRGB(0,0,0))})},RadioButtonGroup={Background=d('373737',100),Dot=d(
-'FFFFFF',100),Stroke=d('000000',20),Overlay=d('FFFFFF',8),InnerShadow=d('FFFFFF'
-,10)},MenuButton={IndicatorBackground=d('FFFFFF',10),MenuBackground=d('2C2C2E',
-95)},ImageSurface={Gradient=c(ColorSequence.new{ColorSequenceKeypoint.new(0,
-Color3.fromRGB(255,255,255)),ColorSequenceKeypoint.new(1,Color3.fromRGB(190,190,
-190))})}}}end function a.R()local c=a.cache.R if not c then c={c=b()}a.cache.R=c
-end return c.c end end do local b=function()local b=a.d()local c=b.Value local d
-=function(d,e)local f=(typeof(d)=='Color3'and d)or(typeof(d)=='string'and Color3
-.fromHex(d))return{c(f),c(1-(e/100))}end return{_id='Light',Text={Primary=d(
-'000000',85),Secondary=d('000000',50),Tertiary=d('000000',25),Quaternary=d(
-'000000',10),Quinary=d('000000',5),SelectionPrimary=d('FFFFFF',100),
-PrimaryAccent=d('4D4D4D',100)},Accents={Red=d('FF3B30',100)},Controls={
-Background=d('FFFFFF',100),View=d('FCFCFC',100),ViewBorder=d('000000',5),
-WindowControlDisabled=d('000000',20),WindowControlIcon=d('000000',50),
-WindowControlStroke=d('000000',20),Exit=d('FF5F57',100),Minimize=d('FEBC2E',100)
-,Zoom=d('28C840',100),SwitchAccent=d('478CF6',100),Selection=d('007AFF',100),
-SelectionStroke=d('007AFF',50),SelectionFocused=d('0A82FF',100),
-SelectionFocusedAccent=d('FFFFFF',85),Sidebar=d('EAEAEA',84),ScrollBar=d(
-'000000',40),Separator={Background=d('000000',18),Shadow=d('000000',10)},
-Titlebar=d('EEEEEE',100),TitlebarShadow={Background=d('EAEAEA',25),Color=c(
-ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(255,255,255)),
-ColorSequenceKeypoint.new(1,Color3.fromRGB(0,0,0))}),Transparency=c(
-NumberSequence.new{NumberSequenceKeypoint.new(0,0.35),NumberSequenceKeypoint.
-new(1,0.35)})},Toggle={Knob=d('FFFFFF',100),KnobEffects=d('FFFFFF',100),
-SwitchOff=d('000000',9),SwitchOn=d('478CF6',100),DepthEffect=c(ColorSequence.new
-{ColorSequenceKeypoint.new(0,Color3.fromRGB(225,225,225)),ColorSequenceKeypoint.
+Size=UDim2.fromOffset(26,26),Parent=ad,ac'Frame'{Name='Surface',AnchorPoint=
+Vector2.new(0.5,0.5),BackgroundColor3=Color3.fromRGB(200,200,200),BorderColor3=
+Color3.fromRGB(0,0,0),BorderSizePixel=0,Position=UDim2.fromScale(0.5,0.5),Size=
+UDim2.fromOffset(24,24),ac'ImageLabel'{Name='Image',AnchorPoint=Vector2.new(0.5,
+0.5),BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
+BorderColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,LayoutOrder=1,Position=
+UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(20,20)},ac'UICorner'{Name=
+'UICorner',CornerRadius=UDim.new(0,5)},ac'UIGradient'{Name='UIGradient',Rotation
+=90,Enabled=true,__dynamicKeys={Color=aa.Theme.Controls.ImageSurface.Gradient}}}
+})local af={Body=ae}af.Surface=(ae:FindFirstChild'Surface')af.Image=af.Surface
+and(af.Surface:FindFirstChild'Image')af.Gradient=af.Surface and(af.Surface:
+FindFirstChild'UIGradient')return af end end function a.P()local ab=a.cache.P if
+not ab then ab={c=aa()}a.cache.P=ab end return ab.c end end do local aa=function
+()a.b()return function(aa,ab)local ac,ad=a.c(),a.P()local ae=ad(aa)ab=ab or{}ab.
+SurfaceColor=ab.SurfaceColor or Color3.fromRGB(200,200,200)ab.ImageColor=ab.
+ImageColor or Color3.fromRGB(255,255,255)ab.Gradient=ab.Gradient~=false local af
+,ag={Image=function(af)ae.Image.Image=af end,Gradient=function(af)ae.Gradient.
+Enabled=af end,SurfaceColor=function(af)ae.Surface.BackgroundColor3=af end,
+ImageColor=function(af)ae.Image.ImageColor3=af end}ag=ac.Wrap(ab,af,ae.Body)ag.
+Type='ImageSurface'ag.Theme=aa.Theme ag.Structures=ae ac.Apply(ab,ag)return ag
+end end function a.Q()local ab=a.cache.Q if not ab then ab={c=aa()}a.cache.Q=ab
+end return ab.c end end do local aa=function()local aa,ab=a.c(),{Window=a.m(),
+Section=a.n(),Tab=a.p(),PageSection=a.r(),Form=a.s(),Row=a.t(),HStack=a.u(),
+VStack=a.v(),TitleStack=a.w(),Label=a.x(),Symbol=a.y(),Toggle=a.z(),TextField=a.
+A(),KeybindField=a.B(),Slider=a.C(),Button=a.D(),Stepper=a.E(),RadioButtonGroup=
+a.F(),PopUpButton=a.I(),PullDownButton=a.J(),ComboBox=a.L(),Page=a.o(),
+Notification=a.O(),ImageSurface=a.Q()}local ac=function(ac,ad)return function(ae
+,...)local af,ag=ad(ae,...)if typeof(af)=='Instance'or(typeof(af)=='table'and
+getmetatable(af)and typeof(getmetatable(af))=='Instance')then ag=af af=aa.Wrap({
+},{},af)end if typeof(af)=='table'then if af.Type==nil then af.Type=ac end if af
+.Theme==nil and ae and ae.Theme then af.Theme=ae.Theme end end aa.Apply(ab,af)
+local ah=ag or(typeof(af)=='table'and pcall(function()return af.__instance end)
+and af.__instance)if ah~=nil then table.insert(__SH.COMPINDEXES,ah)return af,ah
+end return af end end for ad,ae in pairs(ab)do ab[ad]=ac(ad,ae)end function ab.
+register(ad,ae)ab[ad]=ac(ad,ae)end return ab end function a.R()local ab=a.cache.
+R if not ab then ab={c=aa()}a.cache.R=ab end return ab.c end end do local aa=
+function()local aa=a.d()local ab=aa.Value local ac,ad=function(ac,ad)local ae=(
+typeof(ac)=='Color3'and ac)or(typeof(ac)=='string'and Color3.fromHex(ac))return{
+ab(ae),ab(1-(ad/100))}end,function(ac,ad,ae,af,ag,ah)return{Color=ab((typeof(ag)
+=='string'and{(Color3.fromHex(ag))}or{(Color3.new(0,0,0))})[1]),Transparency=ab(
+ad),BlurRadius=ab(UDim.new(0,ac)),Offset=ab(UDim2.fromOffset(0,ae or 0)),Spread=
+ab(UDim2.fromOffset(0,af or 0)),Inset=ab(ah==true)}end return{_id='Dark',Text={
+Primary=ac('FFFFFF',85),Secondary=ac('FFFFFF',55),Tertiary=ac('FFFFFF',25),
+Quaternary=ac('FFFFFF',10),Quinary=ac('FFFFFF',5),SelectionPrimary=ac('FFFFFF',
+100),PrimaryAccent=ac('FFFFFF',38)},Accents={Red=ac('FF453A',100)},Controls={
+Background=ac('1C1C1E',100),View=ac('1F1F21',100),ViewBorder=ac('FFFFFF',5),
+WindowControlDisabled=ac('FFFFFF',20),WindowControlIcon=ac('000000',50),
+WindowControlStroke=ac('FFFFFF',10),Exit=ac('FF5F57',100),Minimize=ac('FEBC2E',
+100),Zoom=ac('28C840',100),SwitchAccent=ac('478CF6',100),Selection=ac('007AFF',
+100),SelectionStroke=ac('007AFF',60),SelectionFocused=ac('0A82FF',100),
+SelectionFocusedAccent=ac('FFFFFF',85),Sidebar=ac('202023',84),ScrollBar=ac(
+'FFFFFF',35),Separator={Background=ac('000000',50),Shadow=ac('FFFFFF',0)},
+Titlebar=ac('363636',100),TitlebarShadow={Background=ac('000000',0),Color=ab(
+ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(0,0,0)),
+ColorSequenceKeypoint.new(1,Color3.fromRGB(255,255,255))}),Transparency=ab(
+NumberSequence.new{NumberSequenceKeypoint.new(0,0.5),NumberSequenceKeypoint.new(
+1,1)})},Toggle={Knob=ac('FFFFFF',100),KnobEffects=ac('FFFFFF',100),SwitchOff=ac(
+'7a7a7a',40),SwitchOn=ac('478cf6',100),DepthEffect=ab(ColorSequence.new{
+ColorSequenceKeypoint.new(0,Color3.fromRGB(225,225,225)),ColorSequenceKeypoint.
 new(0.68,Color3.fromRGB(255,255,255)),ColorSequenceKeypoint.new(1,Color3.
-fromRGB(255,255,255))})},Slider={Track=d('000000',5),TrackEffects=d('000000',0),
-Thumb=d('FFFFFF',100),ThumbStroke=d('000000',2),ThumbEffects=d('FFFFFF',100)},
-Button={Shadow=c(Color3.new(0,0,0)),FillPrimary=c(ColorSequence.new{
-ColorSequenceKeypoint.new(0,Color3.fromRGB(43,145,255)),ColorSequenceKeypoint.
-new(1,Color3.fromRGB(0,122,255))}),FillSecondary=c(ColorSequence.new{
+fromRGB(255,255,255))})},Slider={Track=ac('2C2C2E',100),TrackEffects=ac('000000'
+,10),Thumb=ac('FFFFFF',100),ThumbStroke=ac('000000',20),ThumbEffects=ac('FFFFFF'
+,80)},Button={Shadow=ad(3,0.7,1),Hover=ac('FFFFFF',12),Push=ac('000000',24),
+FillPrimary=ab(ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(72,
+148,255)),ColorSequenceKeypoint.new(1,Color3.fromRGB(10,110,255))}),
+FillSecondary=ab(ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(60
+,60,60)),ColorSequenceKeypoint.new(1,Color3.fromRGB(55,55,55))})},Stepper={
+Background=ac('373737',100),Hover=ac('FFFFFF',14),Push=ac('000000',28),
+Dropshadow=ad(2,0.7,1),Separator=ac('FFFFFF',10),Filler=ac('FFFFFF',4),
+SegmentShadow=ab(ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(0,
+0,0)),ColorSequenceKeypoint.new(1,Color3.fromRGB(0,0,0))})},RadioButtonGroup={
+Background=ac('373737',100),Dot=ac('FFFFFF',100),Stroke=ac('FFFFFF',15),Overlay=
+ac('FFFFFF',8),Hover=ac('FFFFFF',18),Push=ac('000000',32),Dropshadow=ad(3,0.76,0
+,1,'007AFF'),OffShadow=ad(2,1,1),OffShadowInset=ad(2,1,0,0,nil,true)},Window={
+Dropshadow=ad(100,0.6,36),DropshadowTight=ad(3,0.75)},Notification={Dropshadow=
+ad(2,0.75),DropshadowSoft=ad(9,0.8),ExitShadow=ad(2,0.75,1)},MenuButton={
+IndicatorBackground=ac('FFFFFF',10),MenuBackground=ac('2C2C2E',95),Dropshadow=
+ad(16,0.8,4)},ImageSurface={Gradient=ab(ColorSequence.new{ColorSequenceKeypoint.
+new(0,Color3.fromRGB(255,255,255)),ColorSequenceKeypoint.new(1,Color3.fromRGB(
+190,190,190))})}}}end function a.S()local ab=a.cache.S if not ab then ab={c=aa()
+}a.cache.S=ab end return ab.c end end do local aa=function()local aa=a.d()local
+ab=aa.Value local ac,ad=function(ac,ad)local ae=(typeof(ac)=='Color3'and ac)or(
+typeof(ac)=='string'and Color3.fromHex(ac))return{ab(ae),ab(1-(ad/100))}end,
+function(ac,ad,ae,af,ag,ah)return{Color=ab((typeof(ag)=='string'and{(Color3.
+fromHex(ag))}or{(Color3.new(0,0,0))})[1]),Transparency=ab(ad),BlurRadius=ab(UDim
+.new(0,ac)),Offset=ab(UDim2.fromOffset(0,ae or 0)),Spread=ab(UDim2.fromOffset(0,
+af or 0)),Inset=ab(ah==true)}end return{_id='Light',Text={Primary=ac('000000',85
+),Secondary=ac('000000',50),Tertiary=ac('000000',25),Quaternary=ac('000000',10),
+Quinary=ac('000000',5),SelectionPrimary=ac('FFFFFF',100),PrimaryAccent=ac(
+'4D4D4D',100)},Accents={Red=ac('FF3B30',100)},Controls={Background=ac('FFFFFF',
+100),View=ac('FCFCFC',100),ViewBorder=ac('000000',5),WindowControlDisabled=ac(
+'000000',20),WindowControlIcon=ac('000000',50),WindowControlStroke=ac('000000',
+20),Exit=ac('FF5F57',100),Minimize=ac('FEBC2E',100),Zoom=ac('28C840',100),
+SwitchAccent=ac('478CF6',100),Selection=ac('007AFF',100),SelectionStroke=ac(
+'007AFF',50),SelectionFocused=ac('0A82FF',100),SelectionFocusedAccent=ac(
+'FFFFFF',85),Sidebar=ac('EAEAEA',84),ScrollBar=ac('000000',40),Separator={
+Background=ac('000000',18),Shadow=ac('000000',10)},Titlebar=ac('EEEEEE',100),
+TitlebarShadow={Background=ac('EAEAEA',25),Color=ab(ColorSequence.new{
 ColorSequenceKeypoint.new(0,Color3.fromRGB(255,255,255)),ColorSequenceKeypoint.
-new(1,Color3.fromRGB(255,255,255))})},Stepper={Background=d('FFFFFF',100),
-Dropshadow=d('000000',100),Separator=d('000000',22),Filler=d('000000',5),
-SegmentShadow=c(ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(0,0
-,0)),ColorSequenceKeypoint.new(1,Color3.fromRGB(255,255,255))})},
-RadioButtonGroup={Background=d('FFFFFF',100),Dot=d('FFFFFF',100),Stroke=d(
-'000000',8),Overlay=d('FFFFFF',17),InnerShadow=d('000000',10)},MenuButton={
-IndicatorBackground=d('000000',5),MenuBackground=d('F6F6F6',95)},ImageSurface={
-Gradient=c(ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(255,255,
-255)),ColorSequenceKeypoint.new(1,Color3.fromRGB(190,190,190))})}}}end function
-a.S()local c=a.cache.S if not c then c={c=b()}a.cache.S=c end return c.c end end
-do local b=function()return{Dark=a.R(),Light=a.S()}end function a.T()local c=a.
-cache.T if not c then c={c=b()}a.cache.T=c end return c.c end end do local b=
-function()local b=function(b,c)return ColorSequence.new{ColorSequenceKeypoint.
-new(0,Color3.fromHex(b)),ColorSequenceKeypoint.new(1,Color3.fromHex(c))}end
-return{Blue={_id='Blue',Dark={SwitchAccent=Color3.fromHex'#0A84FF',Selection=
-Color3.fromHex'#007AFF',SelectionFocused=Color3.fromHex'#0A82FF',Toggle={
-SwitchOn=Color3.fromHex'#0A84FF'},Button={FillPrimary=ColorSequence.new{
-ColorSequenceKeypoint.new(0,Color3.fromRGB(72,148,255)),ColorSequenceKeypoint.
-new(1,Color3.fromRGB(10,110,255))}}},Light={SwitchAccent=Color3.fromHex'#0A84FF'
-,Selection=Color3.fromHex'#007AFF',SelectionFocused=Color3.fromHex'#0A82FF',
-Toggle={SwitchOn=Color3.fromHex'#0A84FF'},Button={FillPrimary=ColorSequence.new{
-ColorSequenceKeypoint.new(0,Color3.fromRGB(43,145,255)),ColorSequenceKeypoint.
-new(1,Color3.fromRGB(0,122,255))}}}},Purple={_id='Purple',Dark={SwitchAccent=
-Color3.fromHex'#BF5AF2',Selection=Color3.fromHex'#9B35D4',SelectionFocused=
-Color3.fromHex'#AE4FE0',Toggle={SwitchOn=Color3.fromHex'#BF5AF2'},Button={
-FillPrimary=b('#AE4FE0','#7A18B8')}},Light={SwitchAccent=Color3.fromHex'#AF52DE'
-,Selection=Color3.fromHex'#8C2EC0',SelectionFocused=Color3.fromHex'#9E42CA',
-Toggle={SwitchOn=Color3.fromHex'#AF52DE'},Button={FillPrimary=b('#9E42CA',
-'#7010A8')}}},Pink={_id='Pink',Dark={SwitchAccent=Color3.fromHex'#FF375F',
+new(1,Color3.fromRGB(0,0,0))}),Transparency=ab(NumberSequence.new{
+NumberSequenceKeypoint.new(0,0.35),NumberSequenceKeypoint.new(1,0.35)})},Toggle=
+{Knob=ac('FFFFFF',100),KnobEffects=ac('FFFFFF',100),SwitchOff=ac('000000',9),
+SwitchOn=ac('478CF6',100),DepthEffect=ab(ColorSequence.new{ColorSequenceKeypoint
+.new(0,Color3.fromRGB(225,225,225)),ColorSequenceKeypoint.new(0.68,Color3.
+fromRGB(255,255,255)),ColorSequenceKeypoint.new(1,Color3.fromRGB(255,255,255))})
+},Slider={Track=ac('000000',5),TrackEffects=ac('000000',0),Thumb=ac('FFFFFF',100
+),ThumbStroke=ac('000000',2),ThumbEffects=ac('FFFFFF',100)},Button={Shadow=ad(3,
+0.7,1),Hover=ac('000000',8),Push=ac('000000',20),FillPrimary=ab(ColorSequence.
+new{ColorSequenceKeypoint.new(0,Color3.fromRGB(43,145,255)),
+ColorSequenceKeypoint.new(1,Color3.fromRGB(0,122,255))}),FillSecondary=ab(
+ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(255,255,255)),
+ColorSequenceKeypoint.new(1,Color3.fromRGB(255,255,255))})},Stepper={Background=
+ac('FFFFFF',100),Hover=ac('000000',12),Push=ac('000000',24),Dropshadow=ad(2,0.7,
+1),Separator=ac('000000',22),Filler=ac('000000',5),SegmentShadow=ab(
+ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(0,0,0)),
+ColorSequenceKeypoint.new(1,Color3.fromRGB(255,255,255))})},RadioButtonGroup={
+Background=ac('FFFFFF',100),Dot=ac('FFFFFF',100),Stroke=ac('000000',15),Overlay=
+ac('FFFFFF',17),Hover=ac('000000',16),Push=ac('000000',32),Dropshadow=ad(3,0.76,
+0,1,'007AFF'),OffShadow=ad(2,0.9,1),OffShadowInset=ad(2,0.9,0,0,nil,true)},
+Window={Dropshadow=ad(100,0.6,36),DropshadowTight=ad(3,0.75)},Notification={
+Dropshadow=ad(2,0.75),DropshadowSoft=ad(9,0.8),ExitShadow=ad(2,0.75,1)},
+MenuButton={IndicatorBackground=ac('000000',5),MenuBackground=ac('F6F6F6',95),
+Dropshadow=ad(16,0.8,4)},ImageSurface={Gradient=ab(ColorSequence.new{
+ColorSequenceKeypoint.new(0,Color3.fromRGB(255,255,255)),ColorSequenceKeypoint.
+new(1,Color3.fromRGB(190,190,190))})}}}end function a.T()local ab=a.cache.T if
+not ab then ab={c=aa()}a.cache.T=ab end return ab.c end end do local aa=function
+()return{Dark=a.S(),Light=a.T()}end function a.U()local ab=a.cache.U if not ab
+then ab={c=aa()}a.cache.U=ab end return ab.c end end do local aa=function()local
+aa=function(aa,ab)return ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.
+fromHex(aa)),ColorSequenceKeypoint.new(1,Color3.fromHex(ab))}end return{Blue={
+_id='Blue',Dark={SwitchAccent=Color3.fromHex'#0A84FF',Selection=Color3.fromHex
+'#007AFF',SelectionFocused=Color3.fromHex'#0A82FF',Toggle={SwitchOn=Color3.
+fromHex'#0A84FF'},Button={FillPrimary=ColorSequence.new{ColorSequenceKeypoint.
+new(0,Color3.fromRGB(72,148,255)),ColorSequenceKeypoint.new(1,Color3.fromRGB(10,
+110,255))}},RadioButtonGroup={Dropshadow={Color=Color3.fromHex'#007AFF'}}},Light
+={SwitchAccent=Color3.fromHex'#0A84FF',Selection=Color3.fromHex'#007AFF',
+SelectionFocused=Color3.fromHex'#0A82FF',Toggle={SwitchOn=Color3.fromHex
+'#0A84FF'},Button={FillPrimary=ColorSequence.new{ColorSequenceKeypoint.new(0,
+Color3.fromRGB(43,145,255)),ColorSequenceKeypoint.new(1,Color3.fromRGB(0,122,255
+))}},RadioButtonGroup={Dropshadow={Color=Color3.fromHex'#007AFF'}}}},Purple={_id
+='Purple',Dark={SwitchAccent=Color3.fromHex'#BF5AF2',Selection=Color3.fromHex
+'#9B35D4',SelectionFocused=Color3.fromHex'#AE4FE0',Toggle={SwitchOn=Color3.
+fromHex'#BF5AF2'},Button={FillPrimary=aa('#AE4FE0','#7A18B8')},RadioButtonGroup=
+{Dropshadow={Color=Color3.fromHex'#9B35D4'}}},Light={SwitchAccent=Color3.fromHex
+'#AF52DE',Selection=Color3.fromHex'#8C2EC0',SelectionFocused=Color3.fromHex
+'#9E42CA',Toggle={SwitchOn=Color3.fromHex'#AF52DE'},Button={FillPrimary=aa(
+'#9E42CA','#7010A8')},RadioButtonGroup={Dropshadow={Color=Color3.fromHex
+'#8C2EC0'}}}},Pink={_id='Pink',Dark={SwitchAccent=Color3.fromHex'#FF375F',
 Selection=Color3.fromHex'#D4163E',SelectionFocused=Color3.fromHex'#E83058',
-Toggle={SwitchOn=Color3.fromHex'#FF375F'},Button={FillPrimary=b('#E83058',
-'#C00030')}},Light={SwitchAccent=Color3.fromHex'#FF2D55',Selection=Color3.
-fromHex'#C8103A',SelectionFocused=Color3.fromHex'#DC2A50',Toggle={SwitchOn=
-Color3.fromHex'#FF2D55'},Button={FillPrimary=b('#DC2A50','#B4002C')}}},Red={_id=
-'Red',Dark={SwitchAccent=Color3.fromHex'#FF453A',Selection=Color3.fromHex
-'#D4201A',SelectionFocused=Color3.fromHex'#E83830',Toggle={SwitchOn=Color3.
-fromHex'#FF453A'},Button={FillPrimary=b('#E83830','#BC0E08')}},Light={
-SwitchAccent=Color3.fromHex'#FF3B30',Selection=Color3.fromHex'#C81A10',
-SelectionFocused=Color3.fromHex'#DC2E24',Toggle={SwitchOn=Color3.fromHex
-'#FF3B30'},Button={FillPrimary=b('#DC2E24','#B00808')}}},Orange={_id='Orange',
-Dark={SwitchAccent=Color3.fromHex'#FF9F0A',Selection=Color3.fromHex'#C86800',
-SelectionFocused=Color3.fromHex'#E07C00',Toggle={SwitchOn=Color3.fromHex
-'#FF9F0A'},Button={FillPrimary=b('#E07C00','#A85000')}},Light={SwitchAccent=
-Color3.fromHex'#FF9500',Selection=Color3.fromHex'#BC6000',SelectionFocused=
-Color3.fromHex'#D47000',Toggle={SwitchOn=Color3.fromHex'#FF9500'},Button={
-FillPrimary=b('#D47000','#A04800')}}},Yellow={_id='Yellow',Dark={SwitchAccent=
-Color3.fromHex'#FFD60A',Selection=Color3.fromHex'#A87800',SelectionFocused=
-Color3.fromHex'#C49000',Toggle={SwitchOn=Color3.fromHex'#FFD60A'},Button={
-FillPrimary=b('#C49000','#8C6000')}},Light={SwitchAccent=Color3.fromHex'#FFCC00'
-,Selection=Color3.fromHex'#9C7000',SelectionFocused=Color3.fromHex'#B88400',
-Toggle={SwitchOn=Color3.fromHex'#FFCC00'},Button={FillPrimary=b('#B88400',
-'#845800')}}},Green={_id='Green',Dark={SwitchAccent=Color3.fromHex'#32D74B',
-Selection=Color3.fromHex'#1A9030',SelectionFocused=Color3.fromHex'#24A83C',
-Toggle={SwitchOn=Color3.fromHex'#32D74B'},Button={FillPrimary=b('#24A83C',
-'#0E7020')}},Light={SwitchAccent=Color3.fromHex'#28CD41',Selection=Color3.
-fromHex'#148428',SelectionFocused=Color3.fromHex'#1E9C34',Toggle={SwitchOn=
-Color3.fromHex'#28CD41'},Button={FillPrimary=b('#1E9C34','#0C6818')}}},Graphite=
-{_id='Graphite',Dark={SwitchAccent=Color3.fromHex'#98989D',Selection=Color3.
-fromHex'#58585C',SelectionFocused=Color3.fromHex'#6E6E72',Toggle={SwitchOn=
-Color3.fromHex'#98989D'},Button={FillPrimary=b('#6E6E72','#404044')}},Light={
-SwitchAccent=Color3.fromHex'#8E8E93',Selection=Color3.fromHex'#4E4E52',
-SelectionFocused=Color3.fromHex'#626266',Toggle={SwitchOn=Color3.fromHex
-'#8E8E93'},Button={FillPrimary=b('#626266','#383838')}}}}end function a.U()local
-c=a.cache.U if not c then c={c=b()}a.cache.U=c end return c.c end end end local
-b,c,d,e,f,g,h,i,j,k=a.a(),a.b(),a.d(),a.c(),a.e(),a.f(),a.g(),a.Q(),a.T(),a.U()
-local l,m,n,o,p=d.Create,f.TweenService,{Themes=j,Accents=k,Symbols=h,Creator=d,
-Binder=e,Components=i,AppRecorder=g},(TweenInfo.new(0.4,Enum.EasingStyle.
-Exponential,Enum.EasingDirection.Out))local function q(r,s)local t={}for u,v in
-pairs(r)do local w=typeof(v)if w=='table'then if v.Value~=nil and v.Connect and
-typeof(v.Connect)=='function'then t[u]=d.Value(v.Value)else t[u]=q(v)end else t[
-u]=v end end if s and not r._id then r._id=s end return t end local function r(s
-,t)for u,v in pairs(t)do local w=s[u]if not w and type(s)=='table'and type(s.
-Controls)=='table'then w=s.Controls[u]end if not w then continue end if type(w)
-=='table'and w.Connect then w.Value=v elseif type(w)=='table'and w[1]and w[1].
-Connect and typeof(v)=='Color3'then w[1].Value=v elseif type(w)=='table'and
-type(v)=='table'then r(w,v)end end end local s=function(s,t,u)local function v(w
-,x)for y,z in pairs(x)do if type(z)=='table'and type(w[y])=='table'and not z.
-Value then v(w[y],z)elseif w[y]and z and z.Value~=nil then w[y].Value=z.Value
-end end end v(s,t)if u and u[t._id]then r(s,u[t._id])end end n.New=function(t)if
-not game:IsLoaded()then game.Loaded:Wait()end t=t or{}local u,v=t.Theme or j.
-Light,t.Accent or k.Blue local w=u t.Theme=q(u)t.Accent=q(v)s(t.Theme,u,v)local
-x=(b.ProtectUI(l'ScreenGui'{Name='Cascade',IgnoreGuiInset=true,ResetOnSpawn=
-false,ZIndexBehavior=Enum.ZIndexBehavior.Sibling,DisplayOrder=200,
-OnTopOfCoreBlur=true}))local y=(l'ImageButton'{Name='WindowPill',AnchorPoint=
-Vector2.new(0.5,0),AutoButtonColor=false,BackgroundColor3=Color3.fromRGB(255,255
-,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0),
-BorderSizePixel=0,Image='rbxassetid://93520763686656',ImageTransparency=0.5,
-Position=UDim2.new(0.5,0,0,10),Size=UDim2.fromOffset(180,5),Parent=x.__instance,
-l'UICorner'{Name='UICorner',CornerRadius=UDim.new(1,0)}})y.MouseEnter:Connect(
-function()if p then p:Cancel()end p=m:Create(y.__instance,o,{ImageTransparency=
-0.15})if p then p:Play()end end)y.MouseLeave:Connect(function()if p then p:
-Cancel()end p=m:Create(y.__instance,o,{ImageTransparency=0.5})if p then p:Play()
-end end)local z=e.Wrap(t,{WindowPill=function(z)y.Visible=z end,Theme=function(z
-)w=z s(t.Theme,z,t.Accent)end,Accent=function(z)t.Accent=q(z,z._id)s(t.Theme,w,z
-)end},x,{'Theme','Accent'})z.Structures={WindowPill=y}setmetatable(t,{__index=i}
-)e.Apply(t,z)task.defer(e.Apply,t,z)return z end n.Component=function(t)t=t or{}
-local u,v=t.Theme or j.Light,t.Accent or k.Blue local w=u t.Theme=q(u)t.Accent=
-q(v)s(t.Theme,u,v)local x=e.Wrap(t,{Theme=function(x)w=x s(t.Theme,x,t.Accent)
-end,Accent=function(x)t.Accent=q(x,x._id)s(t.Theme,w,x)end},nil,{'Theme',
-'Accent'})if t.Parent then x.__container=t.Parent end setmetatable(t,{__index=i}
-)e.Apply(t,x)task.defer(e.Apply,t,x)return x end n.RegisterComponent=function(t,
-u)i.register(t,u)end n.AppDump=function(t,u)return g.DumpApp(t,u)end return n
+Toggle={SwitchOn=Color3.fromHex'#FF375F'},Button={FillPrimary=aa('#E83058',
+'#C00030')},RadioButtonGroup={Dropshadow={Color=Color3.fromHex'#D4163E'}}},Light
+={SwitchAccent=Color3.fromHex'#FF2D55',Selection=Color3.fromHex'#C8103A',
+SelectionFocused=Color3.fromHex'#DC2A50',Toggle={SwitchOn=Color3.fromHex
+'#FF2D55'},Button={FillPrimary=aa('#DC2A50','#B4002C')},RadioButtonGroup={
+Dropshadow={Color=Color3.fromHex'#C8103A'}}}},Red={_id='Red',Dark={SwitchAccent=
+Color3.fromHex'#FF453A',Selection=Color3.fromHex'#D4201A',SelectionFocused=
+Color3.fromHex'#E83830',Toggle={SwitchOn=Color3.fromHex'#FF453A'},Button={
+FillPrimary=aa('#E83830','#BC0E08')},RadioButtonGroup={Dropshadow={Color=Color3.
+fromHex'#D4201A'}}},Light={SwitchAccent=Color3.fromHex'#FF3B30',Selection=Color3
+.fromHex'#C81A10',SelectionFocused=Color3.fromHex'#DC2E24',Toggle={SwitchOn=
+Color3.fromHex'#FF3B30'},Button={FillPrimary=aa('#DC2E24','#B00808')},
+RadioButtonGroup={Dropshadow={Color=Color3.fromHex'#C81A10'}}}},Orange={_id=
+'Orange',Dark={SwitchAccent=Color3.fromHex'#FF9F0A',Selection=Color3.fromHex
+'#C86800',SelectionFocused=Color3.fromHex'#E07C00',Toggle={SwitchOn=Color3.
+fromHex'#FF9F0A'},Button={FillPrimary=aa('#E07C00','#A85000')},RadioButtonGroup=
+{Dropshadow={Color=Color3.fromHex'#C86800'}}},Light={SwitchAccent=Color3.fromHex
+'#FF9500',Selection=Color3.fromHex'#BC6000',SelectionFocused=Color3.fromHex
+'#D47000',Toggle={SwitchOn=Color3.fromHex'#FF9500'},Button={FillPrimary=aa(
+'#D47000','#A04800')},RadioButtonGroup={Dropshadow={Color=Color3.fromHex
+'#BC6000'}}}},Yellow={_id='Yellow',Dark={SwitchAccent=Color3.fromHex'#FFD60A',
+Selection=Color3.fromHex'#A87800',SelectionFocused=Color3.fromHex'#C49000',
+Toggle={SwitchOn=Color3.fromHex'#FFD60A'},Button={FillPrimary=aa('#C49000',
+'#8C6000')},RadioButtonGroup={Dropshadow={Color=Color3.fromHex'#A87800'}}},Light
+={SwitchAccent=Color3.fromHex'#FFCC00',Selection=Color3.fromHex'#9C7000',
+SelectionFocused=Color3.fromHex'#B88400',Toggle={SwitchOn=Color3.fromHex
+'#FFCC00'},Button={FillPrimary=aa('#B88400','#845800')},RadioButtonGroup={
+Dropshadow={Color=Color3.fromHex'#9C7000'}}}},Green={_id='Green',Dark={
+SwitchAccent=Color3.fromHex'#32D74B',Selection=Color3.fromHex'#1A9030',
+SelectionFocused=Color3.fromHex'#24A83C',Toggle={SwitchOn=Color3.fromHex
+'#32D74B'},Button={FillPrimary=aa('#24A83C','#0E7020')},RadioButtonGroup={
+Dropshadow={Color=Color3.fromHex'#1A9030'}}},Light={SwitchAccent=Color3.fromHex
+'#28CD41',Selection=Color3.fromHex'#148428',SelectionFocused=Color3.fromHex
+'#1E9C34',Toggle={SwitchOn=Color3.fromHex'#28CD41'},Button={FillPrimary=aa(
+'#1E9C34','#0C6818')},RadioButtonGroup={Dropshadow={Color=Color3.fromHex
+'#148428'}}}},Graphite={_id='Graphite',Dark={SwitchAccent=Color3.fromHex
+'#98989D',Selection=Color3.fromHex'#58585C',SelectionFocused=Color3.fromHex
+'#6E6E72',Toggle={SwitchOn=Color3.fromHex'#98989D'},Button={FillPrimary=aa(
+'#6E6E72','#404044')},RadioButtonGroup={Dropshadow={Color=Color3.fromHex
+'#58585C'}}},Light={SwitchAccent=Color3.fromHex'#8E8E93',Selection=Color3.
+fromHex'#4E4E52',SelectionFocused=Color3.fromHex'#626266',Toggle={SwitchOn=
+Color3.fromHex'#8E8E93'},Button={FillPrimary=aa('#626266','#383838')},
+RadioButtonGroup={Dropshadow={Color=Color3.fromHex'#4E4E52'}}}}}end function a.V
+()local ab=a.cache.V if not ab then ab={c=aa()}a.cache.V=ab end return ab.c end
+end end local aa,ab,ac,ad,ae,af,ag,ah,ai=a.a(),a.b(),a.d(),a.c(),a.e(),a.f(),a.
+R(),a.U(),a.V()local aj,ak,al,b,c=ac.Create,ae.TweenService,{Themes=ah,Accents=
+ai,Symbols=af,Creator=ac,Binder=ad,Components=ag},(TweenInfo.new(0.4,Enum.
+EasingStyle.Exponential,Enum.EasingDirection.Out))local function d(e,f)local g={
+}for h,i in pairs(e)do local j=typeof(i)if j=='table'then if i.Value~=nil and i.
+Connect and typeof(i.Connect)=='function'then g[h]=ac.Value(i.Value)else g[h]=d(
+i)end else g[h]=i end end if f and not e._id then e._id=f end return g end
+local function e(f,g)for h,i in pairs(g)do local j=f[h]if not j and type(f)==
+'table'and type(f.Controls)=='table'then j=f.Controls[h]end if not j then
+continue end if type(j)=='table'and j.Connect then j.Value=i elseif type(j)==
+'table'and j[1]and j[1].Connect and typeof(i)=='Color3'then j[1].Value=i elseif
+type(j)=='table'and type(i)=='table'then e(j,i)end end end local f=function(f,g,
+h)local function i(j,k)for l,m in pairs(k)do if type(m)=='table'and type(j[l])==
+'table'and not m.Value then i(j[l],m)elseif j[l]and m and m.Value~=nil then j[l]
+.Value=m.Value end end end i(f,g)if h and h[g._id]then e(f,h[g._id])end end al.
+New=function(g)if not game:IsLoaded()then game.Loaded:Wait()end g=g or{}local h,
+i=g.Theme or ah.Light,g.Accent or ai.Blue local j=h g.Theme=d(h)g.Accent=d(i)f(g
+.Theme,h,i)local k=(aa.ProtectUI(aj'ScreenGui'{Name='Cascade',IgnoreGuiInset=
+true,ResetOnSpawn=false,ZIndexBehavior=Enum.ZIndexBehavior.Sibling,DisplayOrder=
+200,OnTopOfCoreBlur=true}))local l=(aj'ImageButton'{Name='WindowPill',
+AnchorPoint=Vector2.new(0.5,0),AutoButtonColor=false,BackgroundColor3=Color3.
+fromRGB(255,255,255),BackgroundTransparency=1,BorderColor3=Color3.fromRGB(0,0,0)
+,BorderSizePixel=0,Image='rbxassetid://93520763686656',ImageTransparency=0.5,
+Position=UDim2.new(0.5,0,0,10),Size=UDim2.fromOffset(180,5),Parent=k.__instance,
+aj'UICorner'{Name='UICorner',CornerRadius=UDim.new(1,0)}})l.MouseEnter:Connect(
+function()if c then c:Cancel()end c=ak:Create(l.__instance,b,{ImageTransparency=
+0.15})if c then c:Play()end end)l.MouseLeave:Connect(function()if c then c:
+Cancel()end c=ak:Create(l.__instance,b,{ImageTransparency=0.5})if c then c:Play(
+)end end)local m=ad.Wrap(g,{WindowPill=function(m)l.Visible=m end,Theme=function
+(m)j=m f(g.Theme,m,g.Accent)end,Accent=function(m)g.Accent=d(m,m._id)f(g.Theme,j
+,m)end},k,{'Theme','Accent'})m.Structures={WindowPill=l}setmetatable(g,{__index=
+ag})ad.Apply(g,m)task.defer(ad.Apply,g,m)return m end al.Component=function(g)g=
+g or{}local h,i=g.Theme or ah.Light,g.Accent or ai.Blue local j=h g.Theme=d(h)g.
+Accent=d(i)f(g.Theme,h,i)local k=ad.Wrap(g,{Theme=function(k)j=k f(g.Theme,k,g.
+Accent)end,Accent=function(k)g.Accent=d(k,k._id)f(g.Theme,j,k)end},nil,{'Theme',
+'Accent'})if g.Parent then k.__container=g.Parent end setmetatable(g,{__index=ag
+})ad.Apply(g,k)task.defer(ad.Apply,g,k)return k end al.RegisterComponent=
+function(g,h)ag.register(g,h)end return al

@@ -3,10 +3,28 @@
   "description": "<!-- markdownlint-disable MD024 -->",
   "releases": [
     {
+      "version": "2.4.0",
+      "tags": [
+        "UNRELEASED"
+      ],
+      "changes": {
+        "added": [
+          "[Standards] `getconnections` now checks deferred calls, waiting threads, argument forwarding, and connection lists."
+        ],
+        "changed": [
+          "Migrated the UI Library to cascade `v1.5.0-experimental.1`",
+          "Settings combo boxes now use the official cascade `ComboBox` component",
+          "Changed the appearance and layout of the window settings view.",
+          "Checks now use a colored status bar, whereas cases still use icons to display status."
+        ]
+      }
+    },
+    {
       "version": "2.3.0",
       "tags": [
         "STABLE"
       ],
+      "link": "https:\/\/github.com\/Standard-2\/Myriad\/compare\/v2.2.1...v2.3.0",
       "changes": {
         "added": [
           "Added new status code; `201`, designating a `Warning` (This is seldomly used, and as of now, only used in the below `ProtoProxy` check warning if the `ProtoProxy` is not a `userdata` object)"
@@ -827,6 +845,7 @@
     "2.0.1": "https:\/\/github.com\/Standard-2\/Myriad\/compare\/v2.0.0...v2.0.1",
     "2.1.0": "https:\/\/github.com\/Standard-2\/Myriad\/compare\/v2.0.1...v2.1.0",
     "2.2.0": "https:\/\/github.com\/Standard-2\/Myriad\/compare\/v2.1.0...v2.2.0",
-    "2.2.1": "https:\/\/github.com\/Standard-2\/Myriad\/compare\/v2.2.0...v2.2.1"
+    "2.2.1": "https:\/\/github.com\/Standard-2\/Myriad\/compare\/v2.2.0...v2.2.1",
+    "2.3.0": "https:\/\/github.com\/Standard-2\/Myriad\/compare\/v2.2.1...v2.3.0"
   }
 }

@@ -35,6 +35,41 @@ local function checkProperty(self, prop)
 	}
 end
 
+local function report(status, message)
+	return {
+		status = status,
+		message = message,
+	}
+end
+
+local function capture(...)
+	return { n = select("#", ...), ... }
+end
+
+local function drop(event)
+	event:Destroy()
+end
+
+local function unblock(event)
+	pcall(function()
+		event:Fire()
+	end)
+	event:Destroy()
+end
+
+local function park(event)
+	local waiter
+	local got
+	task.spawn(function()
+		waiter = coroutine.running()
+		got = capture(event.Event:Wait())
+	end)
+	task.wait()
+	return waiter, function()
+		return got
+	end
+end
+
 return {
 	global = "getconnections",
 	type = "function",
@@ -594,6 +629,640 @@ return {
 					status = 200,
 					message = "Passed",
 				}
+			end,
+		},
+		{
+			id = "defer",
+			run = function()
+				local event = Instance.new("BindableEvent")
+				local got
+				local function handler(...)
+					got = capture(...)
+				end
+
+				event.Event:Connect(handler)
+				local ok, list = pcall(getconnections, event.Event)
+				if not ok then
+					drop(event)
+					return report(0, `Ambiguous error: {list}`)
+				end
+
+				local proxy = type(list) == "table" and list[1] or nil
+				if type(proxy) ~= "table" and type(proxy) ~= "userdata" then
+					drop(event)
+					return report(500, "Defer had no connection to call")
+				end
+
+				local called, err = pcall(function()
+					proxy:Defer("brine", 9)
+				end)
+				if not called then
+					drop(event)
+					return report(500, `Errored calling ConnectionProxy:Defer() - {err}`)
+				end
+				if got ~= nil then
+					drop(event)
+					return report(500, "Defer ran the callback before the caller yielded")
+				end
+
+				task.wait()
+				drop(event)
+				if got == nil or got.n ~= 2 or got[1] ~= "brine" or got[2] ~= 9 then
+					return report(500, "Defer did not deliver the arguments")
+				end
+
+				return report(200, "Passed")
+			end,
+		},
+		{
+			id = "defer-arity",
+			run = function()
+				local event = Instance.new("BindableEvent")
+				local logs = {}
+				local function handler(...)
+					table.insert(logs, capture(...))
+				end
+
+				event.Event:Connect(handler)
+				local ok, list = pcall(getconnections, event.Event)
+				if not ok then
+					drop(event)
+					return report(0, `Ambiguous error: {list}`)
+				end
+
+				local proxy = type(list) == "table" and list[1] or nil
+				if type(proxy) ~= "table" and type(proxy) ~= "userdata" then
+					drop(event)
+					return report(500, "Defer had no connection to call")
+				end
+
+				local called, err = pcall(function()
+					proxy:Defer()
+					proxy:Defer(nil)
+				end)
+				if not called then
+					drop(event)
+					return report(500, `Errored calling ConnectionProxy:Defer() - {err}`)
+				end
+				if #logs ~= 0 then
+					drop(event)
+					return report(500, "Defer ran the callback before the caller yielded")
+				end
+
+				task.wait()
+				drop(event)
+				if #logs ~= 2 or logs[1].n ~= 0 or logs[2].n ~= 1 or logs[2][1] ~= nil then
+					return report(500, "Defer did not preserve the argument count")
+				end
+
+				return report(200, "Passed")
+			end,
+		},
+		{
+			id = "defer-queue",
+			run = function()
+				local event = Instance.new("BindableEvent")
+				local logs = {}
+				local words = { "slate", "amber", "pebble", "mica", "brine" }
+				local function handler(word)
+					table.insert(logs, word)
+				end
+
+				event.Event:Connect(handler)
+				local ok, list = pcall(getconnections, event.Event)
+				if not ok then
+					drop(event)
+					return report(0, `Ambiguous error: {list}`)
+				end
+
+				local proxy = type(list) == "table" and list[1] or nil
+				if type(proxy) ~= "table" and type(proxy) ~= "userdata" then
+					drop(event)
+					return report(500, "Defer had no connection to call")
+				end
+
+				for _, word in words do
+					local called, err = pcall(function()
+						proxy:Defer(word)
+					end)
+					if not called then
+						drop(event)
+						return report(500, `Errored calling ConnectionProxy:Defer() - {err}`)
+					end
+				end
+				if #logs ~= 0 then
+					drop(event)
+					return report(500, "Defer ran the callback before the caller yielded")
+				end
+
+				task.wait()
+				drop(event)
+				if #logs ~= #words then
+					return report(500, "Defer did not deliver the queued arguments")
+				end
+				for index, word in words do
+					if logs[index] ~= word then
+						return report(500, "Defer did not keep the queued order")
+					end
+				end
+
+				return report(200, "Passed")
+			end,
+		},
+		{
+			id = "fire-args",
+			run = function()
+				local event = Instance.new("BindableEvent")
+				local got
+				local function handler(...)
+					got = capture(...)
+				end
+
+				event.Event:Connect(handler)
+				local ok, list = pcall(getconnections, event.Event)
+				if not ok then
+					drop(event)
+					return report(0, `Ambiguous error: {list}`)
+				end
+
+				local proxy = type(list) == "table" and list[1] or nil
+				if type(proxy) ~= "table" and type(proxy) ~= "userdata" then
+					drop(event)
+					return report(500, "Fire had no connection to call")
+				end
+
+				local called, err = pcall(function()
+					proxy:Fire("mica", nil, 4)
+				end)
+				drop(event)
+				if not called then
+					return report(500, `Errored calling ConnectionProxy:Fire() - {err}`)
+				end
+				if got == nil then
+					return report(500, "Fire did not run the callback before it returned")
+				end
+				if got.n ~= 3 or got[1] ~= "mica" or got[2] ~= nil or got[3] ~= 4 then
+					return report(500, "Fire did not deliver the arguments")
+				end
+
+				return report(200, "Passed")
+			end,
+		},
+		{
+			id = "wait-listed",
+			run = function()
+				local event = Instance.new("BindableEvent")
+				local waiter = park(event)
+				local ok, list = pcall(getconnections, event.Event)
+				if not ok then
+					unblock(event)
+					return report(0, `Ambiguous error: {list}`)
+				end
+
+				local proxy
+				if type(list) == "table" then
+					for _, item in list do
+						if item.Thread == waiter then
+							proxy = item
+						end
+					end
+				end
+				if not proxy then
+					unblock(event)
+					return report(500, "The waiting connection was not listed")
+				end
+				if proxy.Function ~= nil then
+					unblock(event)
+					return report(500, "The waiting connection had a callback")
+				end
+				if proxy.Thread ~= waiter then
+					unblock(event)
+					return report(500, "The waiting connection thread was not the parked thread")
+				end
+				if proxy.ForeignState ~= false then
+					unblock(event)
+					return report(500, "The waiting connection was marked foreign")
+				end
+				if proxy.Enabled ~= true then
+					unblock(event)
+					return report(500, "The waiting connection was not enabled")
+				end
+
+				unblock(event)
+				return report(200, "Passed")
+			end,
+		},
+		{
+			id = "wait-fire",
+			run = function()
+				local event = Instance.new("BindableEvent")
+				local waiter, read = park(event)
+				local ok, list = pcall(getconnections, event.Event)
+				if not ok then
+					unblock(event)
+					return report(0, `Ambiguous error: {list}`)
+				end
+
+				local proxy
+				if type(list) == "table" then
+					for _, item in list do
+						if item.Thread == waiter then
+							proxy = item
+						end
+					end
+				end
+				if not proxy then
+					unblock(event)
+					return report(500, "The waiting connection was not listed")
+				end
+
+				local called, err = pcall(function()
+					proxy:Fire("quartz", 3)
+				end)
+				local got = read()
+				if got == nil then
+					unblock(event)
+				else
+					drop(event)
+				end
+				if not called then
+					return report(500, `Errored calling ConnectionProxy:Fire() - {err}`)
+				end
+				if got == nil or got.n ~= 2 or got[1] ~= "quartz" or got[2] ~= 3 then
+					return report(500, "Fire did not resume the waiting thread")
+				end
+
+				return report(200, "Passed")
+			end,
+		},
+		{
+			id = "wait-defer",
+			run = function()
+				local event = Instance.new("BindableEvent")
+				local waiter, read = park(event)
+				local ok, list = pcall(getconnections, event.Event)
+				if not ok then
+					unblock(event)
+					return report(0, `Ambiguous error: {list}`)
+				end
+
+				local proxy
+				if type(list) == "table" then
+					for _, item in list do
+						if item.Thread == waiter then
+							proxy = item
+						end
+					end
+				end
+				if not proxy then
+					unblock(event)
+					return report(500, "The waiting connection was not listed")
+				end
+
+				local called, err = pcall(function()
+					proxy:Defer("kelp", 5)
+				end)
+				if not called then
+					unblock(event)
+					return report(500, `Errored calling ConnectionProxy:Defer() - {err}`)
+				end
+				if read() ~= nil then
+					drop(event)
+					return report(500, "Defer resumed the waiting thread before yielding")
+				end
+
+				task.wait()
+				local got = read()
+				if got == nil then
+					unblock(event)
+				else
+					drop(event)
+				end
+				if got == nil or got.n ~= 2 or got[1] ~= "kelp" or got[2] ~= 5 then
+					return report(500, "Defer did not resume the waiting thread")
+				end
+
+				return report(200, "Passed")
+			end,
+		},
+		{
+			id = "wait-one",
+			run = function()
+				local event = Instance.new("BindableEvent")
+				local firstWaiter
+				local firstGot
+				local secondWaiter
+				local secondGot
+				task.spawn(function()
+					firstWaiter = coroutine.running()
+					firstGot = capture(event.Event:Wait())
+				end)
+				task.spawn(function()
+					secondWaiter = coroutine.running()
+					secondGot = capture(event.Event:Wait())
+				end)
+				task.wait()
+
+				local ok, list = pcall(getconnections, event.Event)
+				if not ok then
+					unblock(event)
+					return report(0, `Ambiguous error: {list}`)
+				end
+
+				local firstProxy
+				local secondProxy
+				if type(list) == "table" then
+					for _, item in list do
+						if item.Thread == firstWaiter then
+							firstProxy = item
+						elseif item.Thread == secondWaiter then
+							secondProxy = item
+						end
+					end
+				end
+				if not firstProxy or not secondProxy then
+					unblock(event)
+					return report(500, "The waiting connection was not listed")
+				end
+
+				local called, err = pcall(function()
+					firstProxy:Fire("pebble")
+				end)
+				if not called then
+					unblock(event)
+					return report(500, `Errored calling ConnectionProxy:Fire() - {err}`)
+				end
+				if secondGot ~= nil then
+					pcall(function()
+						secondProxy:Fire()
+					end)
+					drop(event)
+					return report(500, "Fire resumed a different waiting thread")
+				end
+				if firstGot == nil or firstGot.n ~= 1 or firstGot[1] ~= "pebble" then
+					unblock(event)
+					return report(500, "Fire did not resume the waiting thread")
+				end
+
+				pcall(function()
+					secondProxy:Fire()
+				end)
+				drop(event)
+				return report(200, "Passed")
+			end,
+		},
+		{
+			id = "many",
+			run = function()
+				local event = Instance.new("BindableEvent")
+				local handlers = {}
+				for _ = 1, 16 do
+					local function handler() end
+					table.insert(handlers, handler)
+					event.Event:Connect(handler)
+				end
+
+				local ok, list = pcall(getconnections, event.Event)
+				if not ok then
+					drop(event)
+					return report(0, `Ambiguous error: {list}`)
+				end
+				if type(list) ~= "table" or #list ~= 16 then
+					local found = type(list) == "table" and #list or 0
+					drop(event)
+					return report(500, `Expected 16 connections but found {found}`)
+				end
+
+				local present = {}
+				for _, item in list do
+					present[item.Function] = true
+				end
+				for _, handler in handlers do
+					if not present[handler] then
+						drop(event)
+						return report(500, "getconnections did not return every connection")
+					end
+				end
+
+				drop(event)
+				return report(200, "Passed")
+			end,
+		},
+		{
+			id = "empty",
+			run = function()
+				local event = Instance.new("BindableEvent")
+				local ok, list = pcall(getconnections, event.Event)
+				if not ok then
+					drop(event)
+					return report(0, `Ambiguous error: {list}`)
+				end
+
+				local count = 0
+				if type(list) == "table" then
+					for _ in list do
+						count += 1
+					end
+				end
+				drop(event)
+				if type(list) ~= "table" or count ~= 0 then
+					return report(500, "getconnections did not return an empty list")
+				end
+
+				return report(200, "Passed")
+			end,
+		},
+		{
+			id = "disconnect-gone",
+			run = function()
+				local event = Instance.new("BindableEvent")
+				local called = false
+				local function handler()
+					called = true
+				end
+
+				event.Event:Connect(handler)
+				local ok, list = pcall(getconnections, event.Event)
+				if not ok then
+					drop(event)
+					return report(0, `Ambiguous error: {list}`)
+				end
+
+				local proxy = type(list) == "table" and list[1] or nil
+				if type(proxy) ~= "table" and type(proxy) ~= "userdata" then
+					drop(event)
+					return report(500, "Disconnect had no connection to call")
+				end
+
+				local discs, disce = pcall(function()
+					proxy:Disconnect()
+				end)
+				if not discs then
+					drop(event)
+					return report(500, `Errored calling ConnectionProxy:Disconnect() - {disce}`)
+				end
+
+				local againOk, again = pcall(getconnections, event.Event)
+				local count = 0
+				if againOk and type(again) == "table" then
+					for _ in again do
+						count += 1
+					end
+				end
+				if not againOk or count ~= 0 then
+					drop(event)
+					return report(500, "Disconnect left the connection on the signal")
+				end
+
+				event:Fire()
+				task.wait()
+				drop(event)
+				if called then
+					return report(500, "Handler was called after being disconnected")
+				end
+
+				return report(200, "Passed")
+			end,
+		},
+		{
+			id = "refetch",
+			run = function()
+				local event = Instance.new("BindableEvent")
+				local function handler() end
+				event.Event:Connect(handler)
+
+				local ok, list = pcall(getconnections, event.Event)
+				if not ok then
+					drop(event)
+					return report(0, `Ambiguous error: {list}`)
+				end
+
+				local againOk, again = pcall(getconnections, event.Event)
+				drop(event)
+				if not againOk then
+					return report(0, `Ambiguous error: {again}`)
+				end
+
+				local first = type(list) == "table" and list[1] or nil
+				local second = type(again) == "table" and again[1] or nil
+				local firstOk = type(first) == "table" or type(first) == "userdata"
+				local secondOk = type(second) == "table" or type(second) == "userdata"
+				if not firstOk or not secondOk or first.Function ~= handler or second.Function ~= handler then
+					return report(500, "A later getconnections did not return the same callback")
+				end
+
+				return report(200, "Passed")
+			end,
+		},
+		{
+			id = "disabled-listed",
+			run = function()
+				local event = Instance.new("BindableEvent")
+				local called = false
+				local function handler()
+					called = true
+				end
+
+				event.Event:Connect(handler)
+				local ok, list = pcall(getconnections, event.Event)
+				if not ok then
+					drop(event)
+					return report(0, `Ambiguous error: {list}`)
+				end
+
+				local proxy = type(list) == "table" and list[1] or nil
+				if type(proxy) ~= "table" and type(proxy) ~= "userdata" then
+					drop(event)
+					return report(500, "Disable had no connection to call")
+				end
+
+				local disabled, err = pcall(function()
+					proxy:Disable()
+				end)
+				if not disabled then
+					drop(event)
+					return report(500, `Errored calling ConnectionProxy:Disable() - {err}`)
+				end
+
+				local againOk, again = pcall(getconnections, event.Event)
+				if not againOk then
+					drop(event)
+					return report(0, `Ambiguous error: {again}`)
+				end
+
+				local found
+				if type(again) == "table" then
+					for _, item in again do
+						if item.Function == handler then
+							found = item
+						end
+					end
+				end
+				if not found then
+					drop(event)
+					return report(500, "Disable dropped the connection")
+				end
+				if found.Enabled ~= false then
+					drop(event)
+					return report(500, "Enabled property not set to false after calling Disable()")
+				end
+
+				event:Fire()
+				task.wait()
+				drop(event)
+				if called then
+					return report(500, "A disabled connection still received the signal")
+				end
+
+				return report(200, "Passed")
+			end,
+		},
+		{
+			id = "both",
+			run = function()
+				local event = Instance.new("BindableEvent")
+				local function handler() end
+				event.Event:Connect(handler)
+				local waiter = park(event)
+
+				local ok, list = pcall(getconnections, event.Event)
+				if not ok then
+					unblock(event)
+					return report(0, `Ambiguous error: {list}`)
+				end
+
+				local sawCallback = false
+				local sawWaiter = false
+				if type(list) == "table" then
+					for _, item in list do
+						if item.Function == handler then
+							sawCallback = true
+						end
+						if item.Thread == waiter then
+							sawWaiter = true
+						end
+					end
+				end
+				unblock(event)
+				if not sawCallback or not sawWaiter then
+					return report(500, "getconnections did not list both the callback and the waiting thread")
+				end
+
+				return report(200, "Passed")
+			end,
+		},
+		{
+			id = "non-signal",
+			run = function()
+				local event = Instance.new("BindableEvent")
+				local acceptedInstance = pcall(getconnections, event)
+				local acceptedMissing = pcall(getconnections)
+				drop(event)
+				if acceptedInstance or acceptedMissing then
+					return report(500, "getconnections accepted a value that is not a signal")
+				end
+
+				return report(200, "Passed")
 			end,
 		},
 	},

@@ -2,6 +2,19 @@
 
 # Changelog
 
+## [2.4.0] - `UNRELEASED`
+
+### Added
+
+- [Standards] `getconnections` now checks deferred calls, waiting threads, argument forwarding, and connection lists.
+
+### Changed
+
+- Migrated the UI Library to cascade `v1.5.0-experimental.1`
+- Settings combo boxes now use the official cascade `ComboBox` component
+- Changed the appearance and layout of the window settings view.
+- Checks now use a colored status bar, whereas cases still use icons to display status.
+
 ## [2.3.0] - `STABLE`
 
 ### Added
