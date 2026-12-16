@@ -4,6 +4,8 @@ return function(_, app: _types.App, window: _types.Window, root: _types.BaseComp
 	--// Imports
 	local config = require("@config")
 	local keybind = require("@modules/keybind")
+	local seasonal = require("@modules/seasonal")
+	local snowfall = require("@modules/snowfall")
 
 	--// Privates
 	local function titledRow(parent: any, title: string, subtitle: string?)
@@ -30,6 +32,7 @@ return function(_, app: _types.App, window: _types.Window, root: _types.BaseComp
 
 	do -- Appearance
 		local form = root:PageSection({ Title = "Appearance" }):Form()
+		local applySnow = snowfall(app, window)
 
 		do -- Appearance
 			local row = titledRow(form, "Appearance", "Customize the application appearance.")
@@ -39,12 +42,15 @@ return function(_, app: _types.App, window: _types.Window, root: _types.BaseComp
 				Value = app.Theme._id == "Dark" and 1,
 				ValueChanged = function(self, value: number)
 					app.Theme = cascade.Themes[self.Options[value]]
+					applySnow()
 				end,
 			})
 		end
 
 		do -- Color
 			local row = titledRow(form, "Color", "Customize the application color.")
+
+			seasonal.register(cascade)
 
 			local flattenedAccents = {}
 			for accent, _ in pairs(cascade.Accents) do
@@ -58,8 +64,11 @@ return function(_, app: _types.App, window: _types.Window, root: _types.BaseComp
 				Options = flattenedAccents,
 				ValueChanged = function(self, value: number)
 					app.Accent = cascade.Accents[self.Options[value]]
+					applySnow()
 				end,
 			})
+
+			applySnow()
 		end
 	end
 

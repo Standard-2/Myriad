@@ -395,12 +395,6 @@ return function(name: string, tab: types.Tab, titledRow: types.Row, app: types.A
 	end
 
 	--// Initialize
-	do -- About
-		local form = tab:Form()
-
-		titledRow(form, "Scope", "Formally named 'Myriad Environment Specification'. It is an adaptation of the original UNC standard specification.")
-	end
-
 	do -- Test Options
 		local form = tab:PageSection({ Title = "Test Options", Subtitle = "Configure the tests" }):Form()
 

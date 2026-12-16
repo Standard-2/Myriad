@@ -7,11 +7,20 @@ local types = require("@packages/cascade/types")
 local views = require("@views")
 local tests = require("@tests")
 local ui = require("@ui")
+local seasonal = require("@modules/seasonal")
 
 --// Variables
-local app = cascade.New({
+seasonal.register(cascade)
+
+local appOptions = {
 	Theme = cascade.Themes.Dark,
-}) :: types.App
+}
+local seasonalAccent = seasonal.forMonth(cascade)
+if seasonalAccent then
+	appOptions.Accent = seasonalAccent
+end
+
+local app = cascade.New(appOptions) :: types.App
 local gameId = 79035306837882
 
 --// Private Methods

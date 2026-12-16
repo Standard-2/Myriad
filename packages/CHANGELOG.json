@@ -9,13 +9,16 @@
       ],
       "changes": {
         "added": [
-          "[Standards] `getconnections` now checks deferred calls, waiting threads, argument forwarding, and connection lists."
+          "[Standards] `getconnections` now checks deferred calls, waiting threads, argument forwarding, and connection lists.",
+          "Added Winter and Spooky themes to the color dropdown. October opens on Spooky, and December opens on Winter.",
+          "Winter uses a 2D particle snowfall with the snowflake image."
         ],
         "changed": [
           "Migrated the UI Library to cascade `v1.5.0-experimental.1`",
           "Settings combo boxes now use the official cascade `ComboBox` component",
           "Changed the appearance and layout of the window settings view.",
-          "Checks now use a colored status bar, whereas cases still use icons to display status."
+          "Checks now use a colored status bar, whereas cases still use icons to display status.",
+          "Other minor UI Tweaks"
         ]
       }
     },

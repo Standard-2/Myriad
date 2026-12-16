@@ -7,6 +7,7 @@
 ### Added
 
 - [Standards] `getconnections` now checks deferred calls, waiting threads, argument forwarding, and connection lists.
+- New seasonal themes like `Winter` and `Spooky`.
 
 ### Changed
 

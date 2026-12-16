@@ -6413,7 +6413,8 @@ E)if E.UserInputType==Enum.UserInputType.MouseMovement or E.UserInputType==Enum.
 UserInputType.Touch then if u then local F=E.Position-B local G=UDim2.new(C.X.
 Scale,C.X.Offset+F.X,C.Y.Scale,C.Y.Offset+F.Y)p.Body.Position=G end end end)end
 g.Apply(c,z)local A=function()for A,B in pairs(p.Body:GetDescendants())do if not
-pcall(function()return B.Size end)then continue end local C=B.Size B.Size=UDim2.
+B:IsA'GuiObject'then continue end if not pcall(function()return B.Size end)then
+continue end local C=B.Size if typeof(C)~='UDim2'then continue end B.Size=UDim2.
 fromOffset(0,0)B.Size=C end end task.defer(A)task.delay(1,A)return z end end
 function a.m()local c=a.cache.m if not c then c={c=b()}a.cache.m=c end return c.
 c end end do local b=function()a.b()return function(b,c)local d,e,f=a.d(),a.c(),
@@ -7987,11 +7988,11 @@ function()if c then c:Cancel()end c=ak:Create(l.__instance,b,{ImageTransparency=
 0.15})if c then c:Play()end end)l.MouseLeave:Connect(function()if c then c:
 Cancel()end c=ak:Create(l.__instance,b,{ImageTransparency=0.5})if c then c:Play(
 )end end)local m=ad.Wrap(g,{WindowPill=function(m)l.Visible=m end,Theme=function
-(m)j=m f(g.Theme,m,g.Accent)end,Accent=function(m)g.Accent=d(m,m._id)f(g.Theme,j
-,m)end},k,{'Theme','Accent'})m.Structures={WindowPill=l}setmetatable(g,{__index=
+(m)if m~=g.Theme then j=m end f(g.Theme,j,g.Accent)end,Accent=function(m)g.
+Accent=d(m,m._id)f(g.Theme,j,m)end},k,{'Theme','Accent'})m.Structures={WindowPill=l}setmetatable(g,{__index=
 ag})ad.Apply(g,m)task.defer(ad.Apply,g,m)return m end al.Component=function(g)g=
 g or{}local h,i=g.Theme or ah.Light,g.Accent or ai.Blue local j=h g.Theme=d(h)g.
-Accent=d(i)f(g.Theme,h,i)local k=ad.Wrap(g,{Theme=function(k)j=k f(g.Theme,k,g.
+Accent=d(i)f(g.Theme,h,i)local k=ad.Wrap(g,{Theme=function(k)if k~=g.Theme then j=k end f(g.Theme,j,g.
 Accent)end,Accent=function(k)g.Accent=d(k,k._id)f(g.Theme,j,k)end},nil,{'Theme',
 'Accent'})if g.Parent then k.__container=g.Parent end setmetatable(g,{__index=ag
 })ad.Apply(g,k)task.defer(ad.Apply,g,k)return k end al.RegisterComponent=
